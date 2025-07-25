@@ -35,7 +35,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 	//std := &Std[error, Res]{
 	//	Req:     request.NewStdParam[error]("", "", body.NewStatic(err), receiver.ErrorHandler.Decoders()),
 	//	Res:     receiver.ErrorHandler.Response(),
-	//	Value: receiver.ErrorHandler.Handle,
+	//	Get: receiver.ErrorHandler.Handle,
 	//}
 
 	//Request := receiver.Request()
@@ -62,7 +62,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 	return err
 
 	//
-	//err := receiver.Value.Handle(writer, req)
+	//err := receiver.Get.Handle(writer, req)
 	//if err == nil {
 	//	return nil
 	//}
@@ -71,7 +71,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 	//
 	//for _, handler := range receiver.ErrorHandler {
 	//
-	//	reqBody, err := receiver.Value.Request().Handle(req)
+	//	reqBody, err := receiver.Get.Request().Handle(req)
 	//	if err != nil {
 	//
 	//		//receiver.ServerResponse.Errors.ResponseErrorHandler(err, writer, r)
@@ -79,7 +79,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 	//		return err
 	//	}
 	//
-	//	encoder, resBody, err := receiver.Value.Response().Handle(req)
+	//	encoder, resBody, err := receiver.Get.Response().Handle(req)
 	//	if err != nil {
 	//		panic(err)
 	//		return err

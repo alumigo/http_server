@@ -17,6 +17,6 @@ func (receiver *StdInOut[Value]) Input(value Value) error {
 	return nil
 }
 
-//func (receiver *InOut[Value]) New() *InOut[Value] {
-//	return NewInOut(receiver.Value)
+//func (receiver *InOut[Get]) New() *InOut[Get] {
+//	return NewInOut(receiver.Get)
 //}

@@ -79,17 +79,17 @@ func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code]
 //
 //type Validation struct {
 //	*body.StdContainer[*ValidatorErrorType]
-//	Value errors2.Value[error, []*handler.Result]
+//	Get errors2.Get[error, []*handler.Result]
 //
 //	//errors2.Handlers[*errors.Validator, []*handler.Result]
 //}
 //
 //func NewValidation(
-//	Value errors2.Value[error, []*handler.Result],
+//	Get errors2.Get[error, []*handler.Result],
 //) *Validation {
 //	return &Validation{
 //		StdContainer: body.NewStdContainer[*ValidatorErrorType](body.NewStruct[*ValidatorErrorType]()),
-//		Value:      Value,
+//		Get:      Get,
 //	}
 //}
 //
@@ -112,8 +112,8 @@ func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code]
 //
 //	//Errors, _ := val.RecursiveFlat()
 //
-//	//message := errors2.NewAssertedError[*errors.Validator, []*handler.Result](g.Value)
-//	info := g.Value.Handle(req)
+//	//message := errors2.NewAssertedError[*errors.Validator, []*handler.Result](g.Get)
+//	info := g.Get.Handle(req)
 //
 //	return &ValidatorErrorType{
 //		Code:    "INPUT:INVALID",

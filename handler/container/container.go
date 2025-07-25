@@ -11,7 +11,7 @@ type HandlerContainer[Req any, Res any] interface {
 	HandlerGetter[Req, Res]
 }
 
-// HandlerSetter is a generic interface for mutating and setting a Value of a specified type Req.
+// HandlerSetter is a generic interface for mutating and setting a Get of a specified type Req.
 type HandlerSetter[Req any, Res any] interface {
 	SetHandler(handler.Handler[Req, Res])
 }

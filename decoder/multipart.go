@@ -2,7 +2,6 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/decoder/types"
-	"github.com/aeralia/http_server/io"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"github.com/samber/lo"
@@ -75,7 +74,7 @@ func (receiver *Multipart) Type() types.Type {
 	return types.Body
 }
 
-func (receiver *Multipart) Decode(req *http.Request, data io.Input[accessor.Value]) (io.Input[accessor.Value], error) {
+func (receiver *Multipart) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
 
 	err := req.ParseMultipartForm(receiver.MaxMemory)
 
@@ -96,7 +95,7 @@ func (receiver *Multipart) Decode(req *http.Request, data io.Input[accessor.Valu
 
 	//result := parsed.NewResult(req, accessors, receiver.reflection())
 
-	err = data.Input(accessors)
+	err = data.Set(accessors)
 
 	return data, err
 

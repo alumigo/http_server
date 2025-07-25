@@ -48,7 +48,7 @@ func (receiver *HeaderLanguage[Type]) Criteria(http.Request) bool {
 	return true
 }
 
-//func (receiver HeaderLanguage) Value(req *http.Request) (accessor.Accessor, error) {
+//func (receiver HeaderLanguage) Get(req *http.Request) (accessor.Accessor, error) {
 //
 //	maps := accessor.UrlValue(req.URL.HeaderLanguage())
 //	accessors := accessor.FromFormValue(receiver.Affixes, maps)

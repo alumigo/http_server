@@ -2,7 +2,6 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/decoder/types"
-	"github.com/aeralia/http_server/io"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
@@ -37,7 +36,7 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Query) Decode(req *http.Request, data io.Input[accessor.Value]) (io.Input[accessor.Value], error) {
+func (receiver *Query) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
 
 	maps := accessor.UrlValue(req.URL.Query())
 
@@ -45,7 +44,7 @@ func (receiver *Query) Decode(req *http.Request, data io.Input[accessor.Value]) 
 
 	//result := parsed.NewResult(req, accessors, receiver.reflection())
 
-	err := data.Input(accessors)
+	err := data.Set(accessors)
 
 	return data, err
 }

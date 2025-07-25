@@ -2,7 +2,6 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/decoder/types"
-	"github.com/aeralia/http_server/io"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
@@ -38,7 +37,7 @@ func (receiver *UrlEncoded) Type() types.Type {
 	return types.Body
 }
 
-func (receiver *UrlEncoded) Decode(req *http.Request, data io.Input[accessor.Value]) (io.Input[accessor.Value], error) {
+func (receiver *UrlEncoded) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
 
 	err := req.ParseForm()
 	if err != nil {
@@ -51,7 +50,7 @@ func (receiver *UrlEncoded) Decode(req *http.Request, data io.Input[accessor.Val
 
 	//result := parsed.NewResult(req, accessors, receiver.reflection())
 
-	err = data.Input(accessors)
+	err = data.Set(accessors)
 
 	return data, err
 

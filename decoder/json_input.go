@@ -2,7 +2,6 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/decoder/types"
-	"github.com/aeralia/http_server/io"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"github.com/tidwall/gjson"
@@ -32,7 +31,7 @@ func (receiver *JsonInput) Type() types.Type {
 	return types.Body
 }
 
-func (receiver *JsonInput) Decode(req *http.Request, data io.Input[accessor.Value]) (io.Input[accessor.Value], error) {
+func (receiver *JsonInput) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
@@ -41,6 +40,6 @@ func (receiver *JsonInput) Decode(req *http.Request, data io.Input[accessor.Valu
 
 	src := accessor.NewGjson(gjson.ParseBytes(bytes))
 
-	err = data.Input(src)
+	err = data.Set(src)
 	return data, err
 }

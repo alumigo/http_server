@@ -8,13 +8,13 @@ import (
 
 type Result struct {
 	Request *http.Request
-	Data    accessor.Value
+	Data    accessor.Get
 	Types   types.Type
 }
 
 func NewResult(
 	request *http.Request,
-	data accessor.Value,
+	data accessor.Get,
 	types types.Type,
 ) Result {
 

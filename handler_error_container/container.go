@@ -6,25 +6,25 @@ package handler_error_container
 //type Container[Req error, Res any] interface {
 //	Mutator[Req, Res]
 //	Accessor[Req, Res]
-//	Value[Req, Res]
+//	Get[Req, Res]
 //}
 //
 //// Mutator is an interface defining a contract to set a handler for processing requests and responses.
 //type Mutator[Req error, Res any] interface {
-//	SetHandler(handler.Value[Req, Res])
+//	SetHandler(handler.Get[Req, Res])
 //}
 //
 //// Accessor is a generic interface that provides a method to retrieve a handler for processing requests and responses.
 //type Accessor[Req error, Res any] interface {
-//	Value() handler.Value[Req, Res]
+//	Get() handler.Get[Req, Res]
 //}
 //
-//// Value represents a generic interface for handling requests and producing responses with possible errors.
-//type Value[Req error, Res any] interface {
+//// Get represents a generic interface for handling requests and producing responses with possible errors.
+//type Get[Req error, Res any] interface {
 //	Handle(context.Context, Req, Res) (Res, error)
 //}
 //
-//// HandlerErrorContainer is a type alias for Container, combining Mutator, Accessor, and Value interfaces.
+//// HandlerErrorContainer is a type alias for Container, combining Mutator, Accessor, and Get interfaces.
 //type HandlerErrorContainer[Req error, Res any] = Container[Req, Res]
 //
 //// HandlerErrorMutator is a type alias for Mutator, representing an interface to set a handler with request and response types.
@@ -33,5 +33,5 @@ package handler_error_container
 //// HandlerErrorAccessor is a type alias for Accessor, parameterized by request and response types.
 //type HandlerErrorAccessor[Req error, Res any] = Accessor[Req, Res]
 //
-//// HandlerErrorHandler is a type alias for Value, defining a generic interface to handle requests and responses.
-//type HandlerErrorHandler[Req error, Res any] = Value[Req, Res]
+//// HandlerErrorHandler is a type alias for Get, defining a generic interface to handle requests and responses.
+//type HandlerErrorHandler[Req error, Res any] = Get[Req, Res]

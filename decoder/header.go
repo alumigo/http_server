@@ -2,7 +2,6 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/decoder/types"
-	"github.com/aeralia/http_server/io"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
@@ -28,9 +27,9 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Header) Decode(req *http.Request, data io.Input[accessor.Value]) (io.Input[accessor.Value], error) {
+func (receiver *Header) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
 
 	accessors := accessor.NewHeader(req.Header)
-	err := data.Input(accessors)
+	err := data.Set(accessors)
 	return data, err
 }

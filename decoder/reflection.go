@@ -3,7 +3,6 @@ package decoder
 import (
 	"errors"
 	"github.com/aeralia/conversion/conversion"
-	"github.com/aeralia/http_server/io"
 	reflection "github.com/aeralia/reflection/reflection_value"
 	accessor "github.com/aeralia/value/value"
 	"github.com/gookit/goutil/arrutil"
@@ -13,14 +12,14 @@ import (
 //type Reflection2Extraction[Decoders any] func(*http.Request, Decoder[Decoders]) (accessor.ValueI, error)
 
 type Reflection[Target any] struct {
-	Decoder[io.Input[accessor.Value]]
+	Decoder[accessor.TSet[accessor.Get]]
 	parsers    []conversion.Convertible
 	reflection reflection.ReflectSettable
 }
 
 func NewReflection[Target any](
 	tag string,
-	decoder Decoder[io.Input[accessor.Value]],
+	decoder Decoder[accessor.TSet[accessor.Get]],
 	convertable []conversion.Convertible,
 	opt ...reflection.Opt,
 ) *Reflection[Target] {
@@ -38,7 +37,7 @@ func NewReflection[Target any](
 		if err != nil {
 			panic(err)
 		}
-		value := reflect.Value()
+		value := reflect.Get()
 		if containers, ok := value.(conversion.Containers); ok {
 
 			opt = append([]reflection.Opt{reflection.OptConversion(containers.Convertibles())}, opt...)
@@ -77,9 +76,11 @@ func (s *Reflection[Target]) Reflection() reflection.ReflectValue {
 
 func (s *Reflection[Target]) Decode(req *http.Request, target Target) (Target, error) {
 
-	io := io.NewStdInOut[accessor.Value](nil)
+	//io := io.NewStdInOut[accessor.Get](nil)
 
-	_, err := s.Decoder.Decode(req, io)
+	container := accessor.NewValue[accessor.Get](nil)
+
+	_, err := s.Decoder.Decode(req, container)
 	if err != nil {
 		return target, err
 	}
@@ -89,18 +90,18 @@ func (s *Reflection[Target]) Decode(req *http.Request, target Target) (Target, e
 	if err != nil {
 		return target, err
 	}
-	err = reflection.MergeValue(io.Value)
+	err = reflection.MergeValue(container.Get())
 	if err != nil {
 		return target, err
 	}
 	//reflection.
 
-	//assigned, err := s.reflection.AssignValue(target, io.Value)
+	//assigned, err := s.reflection.AssignValue(target, io.Get)
 	//if err != nil {
 	//	return target, err
 	//}
 
-	asserted, ok := reflection.Value().(Target)
+	asserted, ok := reflection.Get().(Target)
 	if !ok {
 		return target, errors.New("TODO assigned value is not Target")
 	}

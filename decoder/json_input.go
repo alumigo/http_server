@@ -31,6 +31,10 @@ func (receiver *JsonInput) Type() types.Type {
 	return types.Body
 }
 
+func (receiver *JsonInput) Initialize(target accessor.TSet[accessor.Get]) {
+
+}
+
 func (receiver *JsonInput) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
 
 	bytes, err := io2.ReadAll(req.Body)

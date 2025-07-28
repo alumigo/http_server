@@ -78,6 +78,40 @@ func (receiver *Json[Body, Data]) Encode(
 ) error {
 
 	d := parameter.Data
+	parameter.Writer.Header().Set("content-type", receiver.mediaType.String())
+
+	//h := http.Header{}
+
+	if header, ok := any(d).(body.Header); ok {
+
+		for k, hhh := range header.Header() {
+			for _, z := range hhh {
+				parameter.Writer.Header().Add(k, z)
+			}
+		}
+
+	}
+
+	err := StatusEncode(parameter.Writer, parameter.StatusCode)
+	if err != nil {
+		return err
+	}
+
+	//errz := HeaderEncode(parameter.Writer, h)
+	//if errz != nil {
+	//	return err
+	//}
+
+	encoder := json.NewEncoder(parameter.Writer)
+	return encoder.EncodeContext(parameter.Context, d.Output(), receiver.EncodeOption...)
+
+}
+
+func (receiver *Json[Body, Data]) Encode2(
+	parameter Parameter[Body],
+) error {
+
+	d := parameter.Data
 
 	if header, ok := any(d).(body.Header); ok {
 		err := HeaderEncode(parameter.Writer, header.Header())
@@ -91,8 +125,6 @@ func (receiver *Json[Body, Data]) Encode(
 	if err != nil {
 		return err
 	}
-
-	parameter.Writer.Header().Set("content-type", receiver.mediaType.String())
 
 	encoder := json.NewEncoder(parameter.Writer)
 	return encoder.EncodeContext(parameter.Context, d.Output(), receiver.EncodeOption...)

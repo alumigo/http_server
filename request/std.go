@@ -44,20 +44,26 @@ func NewStdParam[Data any](
 ) *Std[Data] {
 
 	result := &Std[Data]{}
+	result.SetBody(body)
 	result.SetDecoders(decoders)
 	result.SetPath(path)
 	result.SetMethod(method)
-	result.SetBody(body)
 	return result
 }
 
 func (receiver *Std[Data]) SetDecoders(decoders []decoder.Decoder[Data]) {
+
+	data := receiver.Body()
+	for _, Decoder := range decoders {
+		Decoder.Initialize(data)
+	}
 
 	receiver.decoders = decoders
 	receiver.acceptable = decoder.NewAcceptable[Data](decoders)
 	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](decoders, nil, func(item decoder.Decoder[Data]) bool {
 		return item.Type() == types.Body
 	}) != nil
+
 }
 
 func (receiver *Std[Data]) Decoders() []decoder.Decoder[Data] {

@@ -23,6 +23,10 @@ func (this *Any[Target]) Unwrap() any {
 	return this.Decoder
 }
 
+func (this *Any[Target]) Initialize(a any) {
+
+}
+
 func (this *Any[Target]) Decode(r *http.Request, a any) (any, error) {
 
 	asserted, ok := a.(Target)

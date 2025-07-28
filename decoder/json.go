@@ -26,12 +26,16 @@ func (receiver *Json) ContentTypes() []contenttype.MediaType {
 	}
 }
 
+func (receiver *Json) Initialize(target accessor.TSet[accessor.KeyValue]) {
+
+}
+
 func (receiver *Json) Type() types.Type {
 
 	return types.Body
 }
 
-func (receiver *Json) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
+func (receiver *Json) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {

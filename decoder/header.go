@@ -27,7 +27,11 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Header) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
+func (receiver *Header) Initialize(target accessor.TSet[accessor.KeyValue]) {
+
+}
+
+func (receiver *Header) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
 
 	accessors := accessor.NewHeader(req.Header)
 	err := data.Set(accessors)

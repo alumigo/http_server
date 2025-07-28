@@ -36,7 +36,11 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Query) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
+func (receiver *Query) Initialize(target accessor.TSet[accessor.KeyValue]) {
+
+}
+
+func (receiver *Query) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
 
 	maps := accessor.UrlValue(req.URL.Query())
 

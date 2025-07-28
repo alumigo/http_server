@@ -11,18 +11,18 @@ import (
 
 //type Reflection2Extraction[Decoders any] func(*http.Request, Decoder[Decoders]) (accessor.ValueI, error)
 
-type Reflection[Target any] struct {
-	Decoder[accessor.TSet[accessor.Get]]
+type Reflection[Target any, Src accessor.Get] struct {
+	Decoder[accessor.TSet[Src]]
 	parsers    []conversion.Convertible
 	reflection reflection.ReflectSettable
 }
 
-func NewReflection[Target any](
+func NewReflection[Target any, Src accessor.Get](
 	tag string,
-	decoder Decoder[accessor.TSet[accessor.Get]],
+	decoder Decoder[accessor.TSet[Src]],
 	convertable []conversion.Convertible,
 	opt ...reflection.Opt,
-) *Reflection[Target] {
+) *Reflection[Target, Src] {
 
 	//target := reflection.AutoType[Target](tag, nil, "", false).New().Interface()
 
@@ -56,7 +56,7 @@ func NewReflection[Target any](
 		panic(err)
 	}
 
-	result := &Reflection[Target]{
+	result := &Reflection[Target, Src]{
 		Decoder:    decoder,
 		reflection: reflect,
 		//reflection: reflection.AutoType[Target](tag, convertable, "", false),
@@ -65,27 +65,34 @@ func NewReflection[Target any](
 	return result
 }
 
-func (s *Reflection[Target]) Unwrap() any {
-	return s.Decoder
+func (this *Reflection[Target, Src]) Initialize(target Target) {
+
+	var tmp Src
+	container := accessor.NewValue[Src](tmp)
+	this.Decoder.Initialize(container)
 }
 
-func (s *Reflection[Target]) Reflection() reflection.ReflectValue {
-
-	return s.reflection
+func (this *Reflection[Target, Src]) Unwrap() any {
+	return this.Decoder
 }
 
-func (s *Reflection[Target]) Decode(req *http.Request, target Target) (Target, error) {
+func (this *Reflection[Target, Src]) Reflection() reflection.ReflectValue {
+
+	return this.reflection
+}
+
+func (this *Reflection[Target, Src]) Decode(req *http.Request, target Target) (Target, error) {
 
 	//io := io.NewStdInOut[accessor.Get](nil)
+	var tmp Src
+	container := accessor.NewValue[Src](tmp)
 
-	container := accessor.NewValue[accessor.Get](nil)
-
-	_, err := s.Decoder.Decode(req, container)
+	_, err := this.Decoder.Decode(req, container)
 	if err != nil {
 		return target, err
 	}
 
-	reflection := s.reflection.Clone().(reflection.ReflectSettable)
+	reflection := this.reflection.Clone().(reflection.ReflectSettable)
 	err = reflection.Set(target)
 	if err != nil {
 		return target, err
@@ -96,7 +103,7 @@ func (s *Reflection[Target]) Decode(req *http.Request, target Target) (Target, e
 	}
 	//reflection.
 
-	//assigned, err := s.reflection.AssignValue(target, io.Get)
+	//assigned, err := this.reflection.AssignValue(target, io.Get)
 	//if err != nil {
 	//	return target, err
 	//}

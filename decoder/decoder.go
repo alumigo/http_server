@@ -11,6 +11,7 @@ type Decoders[Target any] []Decoder[Target]
 
 type Decoder[Target any] interface {
 	Base
+	Initialize(Target)
 	Decode(*http.Request, Target) (Target, error)
 }
 

@@ -31,13 +31,16 @@ func (receiver *UrlEncoded) ContentTypes() []contenttype.MediaType {
 		contenttype.NewMediaType(UrlEncodedType),
 	}
 }
+func (receiver *UrlEncoded) Initialize(target accessor.TSet[accessor.KeyValue]) {
+
+}
 
 func (receiver *UrlEncoded) Type() types.Type {
 
 	return types.Body
 }
 
-func (receiver *UrlEncoded) Decode(req *http.Request, data accessor.TSet[accessor.Get]) (accessor.TSet[accessor.Get], error) {
+func (receiver *UrlEncoded) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
 
 	err := req.ParseForm()
 	if err != nil {

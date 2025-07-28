@@ -31,7 +31,7 @@ func (receiver *UrlEncoded) ContentTypes() []contenttype.MediaType {
 		contenttype.NewMediaType(UrlEncodedType),
 	}
 }
-func (receiver *UrlEncoded) Initialize(target accessor.TSet[accessor.KeyValue]) {
+func (receiver *UrlEncoded) Initialize(target func(accessor.KeyValue) error) {
 
 }
 
@@ -40,7 +40,10 @@ func (receiver *UrlEncoded) Type() types.Type {
 	return types.Body
 }
 
-func (receiver *UrlEncoded) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
+func (receiver *UrlEncoded) Decode(
+	req *http.Request,
+	data func(accessor.KeyValue) error,
+) (func(accessor.KeyValue) error, error) {
 
 	err := req.ParseForm()
 	if err != nil {
@@ -53,8 +56,8 @@ func (receiver *UrlEncoded) Decode(req *http.Request, data accessor.TSet[accesso
 
 	//result := parsed.NewResult(req, accessors, receiver.reflection())
 
-	err = data.Set(accessors)
+	//err = data.Set(accessors)
 
-	return data, err
+	return data, data(accessors)
 
 }

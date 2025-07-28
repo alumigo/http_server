@@ -12,14 +12,14 @@ import (
 //type Reflection2Extraction[Decoders any] func(*http.Request, Decoder[Decoders]) (accessor.ValueI, error)
 
 type Reflection[Target any, Src accessor.Get] struct {
-	Decoder[accessor.TSet[Src]]
+	Decoder[func(Src) error]
 	parsers    []conversion.Convertible
 	reflection reflection.ReflectSettable
 }
 
 func NewReflection[Target any, Src accessor.Get](
 	tag string,
-	decoder Decoder[accessor.TSet[Src]],
+	decoder Decoder[func(Src) error],
 	convertable []conversion.Convertible,
 	opt ...reflection.Opt,
 ) *Reflection[Target, Src] {
@@ -67,9 +67,12 @@ func NewReflection[Target any, Src accessor.Get](
 
 func (this *Reflection[Target, Src]) Initialize(target Target) {
 
-	var tmp Src
-	container := accessor.NewValue[Src](tmp)
-	this.Decoder.Initialize(container)
+	//var tmp Src
+	//container := accessor.NewValue[Src](tmp)
+	this.Decoder.Initialize(func(s Src) error {
+
+		return nil
+	})
 }
 
 func (this *Reflection[Target, Src]) Unwrap() any {
@@ -84,20 +87,24 @@ func (this *Reflection[Target, Src]) Reflection() reflection.ReflectValue {
 func (this *Reflection[Target, Src]) Decode(req *http.Request, target Target) (Target, error) {
 
 	//io := io.NewStdInOut[accessor.Get](nil)
-	var tmp Src
-	container := accessor.NewValue[Src](tmp)
-
-	_, err := this.Decoder.Decode(req, container)
-	if err != nil {
-		return target, err
-	}
+	//var tmp Src
+	//container := accessor.NewValue[Src](tmp)
+	//
+	//_, err := this.Decoder.Decode(req, container)
+	//if err != nil {
+	//	return target, err
+	//}
+	var err error
 
 	reflection := this.reflection.Clone().(reflection.ReflectSettable)
 	err = reflection.Set(target)
 	if err != nil {
 		return target, err
 	}
-	err = reflection.MergeValue(container.Get())
+	_, err = this.Decoder.Decode(req, func(s Src) error {
+
+		return reflection.MergeValue(s)
+	})
 	if err != nil {
 		return target, err
 	}

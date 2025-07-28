@@ -26,7 +26,7 @@ func (receiver *Json) ContentTypes() []contenttype.MediaType {
 	}
 }
 
-func (receiver *Json) Initialize(target accessor.TSet[accessor.KeyValue]) {
+func (receiver *Json) Initialize(target func(accessor.KeyValue) error) {
 
 }
 
@@ -35,7 +35,10 @@ func (receiver *Json) Type() types.Type {
 	return types.Body
 }
 
-func (receiver *Json) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
+func (receiver *Json) Decode(
+	req *http.Request,
+	data func(accessor.KeyValue) error,
+) (func(accessor.KeyValue) error, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
@@ -46,6 +49,5 @@ func (receiver *Json) Decode(req *http.Request, data accessor.TSet[accessor.KeyV
 
 	//result := parsed.NewResult(req, src, receiver.reflection())
 
-	err = data.Set(src)
-	return data, err
+	return data, data(src)
 }

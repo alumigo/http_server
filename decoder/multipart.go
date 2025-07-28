@@ -69,7 +69,7 @@ func (receiver *Multipart) ContentTypes() []contenttype.MediaType {
 	}
 }
 
-func (receiver *Multipart) Initialize(target accessor.TSet[accessor.KeyValue]) {
+func (receiver *Multipart) Initialize(target func(accessor.KeyValue) error) {
 
 }
 
@@ -78,7 +78,10 @@ func (receiver *Multipart) Type() types.Type {
 	return types.Body
 }
 
-func (receiver *Multipart) Decode(req *http.Request, data accessor.TSet[accessor.KeyValue]) (accessor.TSet[accessor.KeyValue], error) {
+func (receiver *Multipart) Decode(
+	req *http.Request,
+	data func(accessor.KeyValue) error,
+) (func(accessor.KeyValue) error, error) {
 
 	err := req.ParseMultipartForm(receiver.MaxMemory)
 
@@ -99,8 +102,8 @@ func (receiver *Multipart) Decode(req *http.Request, data accessor.TSet[accessor
 
 	//result := parsed.NewResult(req, accessors, receiver.reflection())
 
-	err = data.Set(accessors)
+	//err = data.Set(accessors)
 
-	return data, err
+	return data, data(accessors)
 
 }

@@ -32,7 +32,7 @@ func NewReflection[Target any, Src accessor.Get](
 		opt = append(opt, reflection.OptTypeGeneric[Target]())
 		opt = append(opt, reflection.OptStructTagIterator(tag))
 		opt = append(opt, reflection.OptConversion(convertable))
-		reflect, err := reflection.Auto[reflection.ReflectSettable](opt, nil)
+		reflect, err := reflection.Auto[reflection.ReflectSettable](reflection.Opts(opt).ToOption())
 
 		if err != nil {
 			panic(err)
@@ -41,7 +41,7 @@ func NewReflection[Target any, Src accessor.Get](
 		if containers, ok := value.(conversion.Containers); ok {
 
 			opt = append([]reflection.Opt{reflection.OptConversion(containers.Convertibles())}, opt...)
-			//option.OptionConversion
+			//option.OptConversionReceiver
 			//convertable = append(containers.Convertibles(), convertable...)
 		}
 	}
@@ -50,7 +50,7 @@ func NewReflection[Target any, Src accessor.Get](
 		//reflection.OptReflectionType[Target](),
 		//reflection.OptConversion(convertable),
 		//reflection.OptTag(tag),
-		opt, nil,
+		reflection.Opts(opt).ToOption(),
 	)
 	if err != nil {
 		panic(err)

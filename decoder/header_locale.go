@@ -2,7 +2,7 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/body"
-	"github.com/aeralia/http_server/decoder/types"
+	"github.com/aeralia/http_server/http_server_source"
 	"github.com/elnormous/contenttype"
 	"golang.org/x/text/language"
 	"net/http"
@@ -33,9 +33,9 @@ func NewHeaderLanguageParameter[Type body.Language](
 	}
 }
 
-func (receiver *HeaderLanguage[Type]) Type() types.Type {
+func (receiver *HeaderLanguage[Type]) Source() http_server_source.Source {
 
-	return types.Header
+	return http_server_source.Header
 }
 func (receiver *HeaderLanguage[Type]) ContentTypes() []contenttype.MediaType {
 

@@ -1,7 +1,7 @@
 package decoder
 
 import (
-	"github.com/aeralia/http_server/decoder/types"
+	"github.com/aeralia/http_server/http_server_source"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"github.com/tidwall/gjson"
@@ -26,9 +26,9 @@ func (receiver *JsonV2) ContentTypes() []contenttype.MediaType {
 	}
 }
 
-func (receiver *JsonV2) Type() types.Type {
+func (receiver *JsonV2) Source() http_server_source.Source {
 
-	return types.Body
+	return http_server_source.Body
 }
 
 func (receiver *JsonV2) Decode(req *http.Request, data accessor.Settable) (accessor.Settable, error) {
@@ -39,8 +39,6 @@ func (receiver *JsonV2) Decode(req *http.Request, data accessor.Settable) (acces
 	}
 
 	src := accessor.NewGjson(gjson.ParseBytes(bytes))
-
-	//result := parsed.NewResult(req, src, receiver.reflection())
 
 	err = data.SetValue(src)
 	return data, err

@@ -3,7 +3,7 @@ package request
 import (
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/http_server/decoder"
-	"github.com/aeralia/http_server/decoder/types"
+	"github.com/aeralia/http_server/http_server_source"
 	"github.com/samber/lo"
 	"net/http"
 )
@@ -16,11 +16,12 @@ type StdOption[Data any] struct {
 }
 
 type Std[Data any] struct {
-	method         string
-	path           string
-	body           factory.Factory[Data]
-	decoders       []decoder.Decoder[Data]
-	acceptable     *decoder.Acceptable[Data]
+	method string
+	path   string
+	body   factory.Factory[Data]
+	//decoders       []decoder.Decoder[Data]
+	decoders *decoder.CachedDecoders[Data]
+	//acceptable     *decoder.Acceptable[Data]
 	hasBodyDecoder bool
 }
 
@@ -58,17 +59,17 @@ func (receiver *Std[Data]) SetDecoders(decoders []decoder.Decoder[Data]) {
 		Decoder.Initialize(data)
 	}
 
-	receiver.decoders = decoders
-	receiver.acceptable = decoder.NewAcceptable[Data](decoders)
+	receiver.decoders = decoder.NewCachedDecoder(decoders)
+	//receiver.decoders = decoder.NewAcceptable[Data](decoders)
 	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](decoders, nil, func(item decoder.Decoder[Data]) bool {
-		return item.Type() == types.Body
+		return item.Source() == http_server_source.Body
 	}) != nil
 
 }
 
 func (receiver *Std[Data]) Decoders() []decoder.Decoder[Data] {
 
-	return receiver.decoders
+	return receiver.decoders.Decoders()
 }
 
 func (receiver *Std[Data]) SetBody(body factory.Factory[Data]) {
@@ -101,14 +102,16 @@ func (receiver *Std[Body]) Path() string {
 	return receiver.path
 }
 
-func (receiver *Std[Req]) Handle(req *http.Request) (Req, error) {
+func (receiver *Std[Req]) Handle(req *http.Request) (result Req, err error) {
 
-	data := receiver.Body()
+	result = receiver.Body()
 
-	decoders, err := receiver.acceptable.Decoder(req)
+	result, err = receiver.decoders.Decode(req, result)
 	if err != nil {
-		return data, err
+		return
 	}
 
-	return decoder.Decodes(decoders, req, data)
+	return
+
+	//return decoder.Decodes(decoders, req, data)
 }

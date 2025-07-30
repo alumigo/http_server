@@ -1,7 +1,7 @@
 package decoder
 
 import (
-	"github.com/aeralia/http_server/decoder/types"
+	"github.com/aeralia/http_server/http_server_source"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"github.com/samber/lo"
@@ -21,21 +21,18 @@ func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
 	}
 }
 
+var multipartContentTypes = []contenttype.MediaType{
+	contenttype.NewMediaType("multipart/form-data"),
+}
+
 type Multipart struct {
+	ComposeInitializeNoop[func(accessor.KeyValue) error]
+
 	Affixes   accessor.Affixes
 	MaxMemory int64
 }
 
-//func NewMultipartDefault(
-//	maxMemory int64,
-//) *Multipart {
-//
-//	return NewMultipart([][2]rune{{'[', ']'}}, maxMemory)
-//}
-
 func NewMultipart(
-	//affixes [][2]rune,
-	//maxMemory int64,
 	option ...MultipartOpt,
 ) *Multipart {
 
@@ -45,6 +42,7 @@ func NewMultipart(
 	}, option...)
 
 	result := &Multipart{}
+
 	for _, opt := range option {
 		opt(result)
 	}
@@ -52,30 +50,14 @@ func NewMultipart(
 	return result
 }
 
-//func (receiver *Multipart) SetAffixes(Affixes [][2]rune) {
-//
-//	receiver.Affixes = Affixes
-//}
-//
-//func (receiver *Multipart) Affixes() [][2]rune {
-//
-//	return receiver.Affixes
-//}
-
 func (receiver *Multipart) ContentTypes() []contenttype.MediaType {
 
-	return []contenttype.MediaType{
-		contenttype.NewMediaType("multipart/form-data"),
-	}
+	return multipartContentTypes
 }
 
-func (receiver *Multipart) Initialize(target func(accessor.KeyValue) error) {
+func (receiver *Multipart) Source() http_server_source.Source {
 
-}
-
-func (receiver *Multipart) Type() types.Type {
-
-	return types.Body
+	return http_server_source.Body
 }
 
 func (receiver *Multipart) Decode(
@@ -99,10 +81,6 @@ func (receiver *Multipart) Decode(
 	}
 
 	accessors := accessor.FromFormValue(receiver.Affixes, maps)
-
-	//result := parsed.NewResult(req, accessors, receiver.reflection())
-
-	//err = data.Set(accessors)
 
 	return data, data(accessors)
 

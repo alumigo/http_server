@@ -2,7 +2,7 @@ package request
 
 import (
 	"github.com/aeralia/http_server/decoder"
-	"github.com/aeralia/http_server/decoder/types"
+	"github.com/aeralia/http_server/http_server_source"
 	"github.com/samber/lo"
 	"net/http"
 )
@@ -18,8 +18,8 @@ type StdError[Data any] struct {
 	//method string
 	//path   string
 	//body           factory.Factory[Data]
-	decoders       []decoder.Decoder[Data]
-	acceptable     *decoder.Acceptable[Data]
+	decoders *decoder.CachedDecoders[Data]
+	//acceptable     *decoder.Acceptable[Data]
 	hasBodyDecoder bool
 }
 
@@ -52,16 +52,16 @@ func NewStdErrorParam[Data any](
 
 func (receiver *StdError[Data]) SetDecoders(decoders []decoder.Decoder[Data]) {
 
-	receiver.decoders = decoders
-	receiver.acceptable = decoder.NewAcceptable[Data](decoders)
+	//receiver.decoders = decoders
+	receiver.decoders = decoder.NewCachedDecoder[Data](decoders)
 	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](decoders, nil, func(item decoder.Decoder[Data]) bool {
-		return item.Type() == types.Body
+		return item.Source() == http_server_source.Body
 	}) != nil
 }
 
 func (receiver *StdError[Data]) Decoders() []decoder.Decoder[Data] {
 
-	return receiver.decoders
+	return receiver.decoders.Decoders()
 }
 
 //func (receiver *StdError[Body]) SetMethod(method string) {
@@ -88,10 +88,10 @@ func (receiver *StdError[Req]) Handle(data Req, req *http.Request) (Req, error) 
 
 	//data := receiver.Body()
 
-	decoders, err := receiver.acceptable.Decoder(req)
+	result, err := receiver.decoders.Decode(req, data)
 	if err != nil {
 		return data, err
 	}
 
-	return decoder.Decodes(decoders, req, data)
+	return result, nil
 }

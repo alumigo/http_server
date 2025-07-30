@@ -1,7 +1,7 @@
 package decoder
 
 import (
-	"github.com/aeralia/http_server/decoder/types"
+	"github.com/aeralia/http_server/http_server_source"
 	accessor "github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
@@ -9,7 +9,12 @@ import (
 
 const UrlEncodedType = "application/x-www-form-urlencoded"
 
+var urlEncodedContentTypes = []contenttype.MediaType{
+	contenttype.NewMediaType(UrlEncodedType),
+}
+
 type UrlEncoded struct {
+	ComposeInitializeNoop[func(accessor.KeyValue) error]
 	affixes accessor.Affixes
 }
 
@@ -20,24 +25,21 @@ func NewUrlEncodedDefault() *UrlEncoded {
 func NewUrlEncoded(
 	affixes [][2]rune,
 ) *UrlEncoded {
-	return &UrlEncoded{
+	result := &UrlEncoded{
 		affixes: affixes,
 	}
+
+	return result
 }
 
 func (receiver *UrlEncoded) ContentTypes() []contenttype.MediaType {
 
-	return []contenttype.MediaType{
-		contenttype.NewMediaType(UrlEncodedType),
-	}
-}
-func (receiver *UrlEncoded) Initialize(target func(accessor.KeyValue) error) {
-
+	return urlEncodedContentTypes
 }
 
-func (receiver *UrlEncoded) Type() types.Type {
+func (receiver *UrlEncoded) Source() http_server_source.Source {
 
-	return types.Body
+	return http_server_source.Body
 }
 
 func (receiver *UrlEncoded) Decode(
@@ -53,10 +55,6 @@ func (receiver *UrlEncoded) Decode(
 	maps := accessor.UrlValue(req.PostForm)
 
 	accessors := accessor.FromFormValue(receiver.affixes, maps)
-
-	//result := parsed.NewResult(req, accessors, receiver.reflection())
-
-	//err = data.Set(accessors)
 
 	return data, data(accessors)
 

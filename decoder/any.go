@@ -23,7 +23,14 @@ func (this *Any[Target]) Unwrap() any {
 	return this.Decoder
 }
 
-func (this *Any[Target]) Initialize(a any) {
+func (this *Any[Target]) Initialize(a any) error {
+
+	asserted, ok := a.(Target)
+	if !ok {
+		return errors.NewTypeFromValue(*new(Target), a, nil)
+	}
+
+	return this.Initialize(asserted)
 
 }
 

@@ -93,7 +93,7 @@ func GetAcceptableMediaType[Type any](receiver Encoders[Type], request *http.Req
 //
 //	for _, encoder := range receiver {
 //
-//		mime, ok := contentType.MediaTypes(encoder.ContentTypesGetter()).Find(response.Mimes)
+//		mime, ok := contentType.MediaTypes(encoder.ContentTypesGetter()).MatchResponse(response.Mimes)
 //		if !ok {
 //			continue
 //		}

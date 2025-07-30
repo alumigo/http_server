@@ -1,0 +1,12 @@
+package http_server_handler
+
+import (
+	"context"
+	"github.com/aeralia/http_server/body"
+)
+
+func Validated[Req body.Validatable, Res any](ctx context.Context, req Req, res Res) (Res, error) {
+
+	err := req.Validate()
+	return res, err
+}

@@ -1,18 +1,18 @@
 package handler_error
 
 import (
-	"github.com/aeralia/http_server/handler"
-	"github.com/aeralia/http_server/response"
+	"github.com/aeralia/http_server/http_server_handler"
+	"github.com/aeralia/http_server/http_server_response"
 )
 
 type Std[Res any] struct {
-	handler  handler.Handler[error, Res]
-	response response.Response[Res]
+	handler  http_server_handler.Handler[error, Res]
+	response http_server_response.Response[Res]
 }
 
 func NewStd[Res any](
-	handler handler.Handler[error, Res],
-	response response.Response[Res],
+	handler http_server_handler.Handler[error, Res],
+	response http_server_response.Response[Res],
 ) *Std[Res] {
 
 	return &Std[Res]{
@@ -21,11 +21,11 @@ func NewStd[Res any](
 	}
 }
 
-func (this *Std[Res]) Handler() handler.Handler[error, Res] {
+func (this *Std[Res]) Handler() http_server_handler.Handler[error, Res] {
 
 	return this.handler
 }
-func (this *Std[Res]) Response() response.Response[Res] {
+func (this *Std[Res]) Response() http_server_response.Response[Res] {
 
 	return this.response
 }

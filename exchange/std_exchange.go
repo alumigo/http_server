@@ -2,10 +2,10 @@ package exchange
 
 import (
 	"context"
-	encoder2 "github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/exchange/handleable"
 	"github.com/aeralia/http_server/handler"
 	container2 "github.com/aeralia/http_server/handler/container"
+	encoder2 "github.com/aeralia/http_server/http_server_encoder"
 	"github.com/aeralia/http_server/request"
 	container3 "github.com/aeralia/http_server/request/container"
 	"github.com/aeralia/http_server/response"

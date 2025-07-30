@@ -46,8 +46,5 @@ func (receiver *Json) Decode(
 	}
 
 	src := accessor.NewGjson(gjson.ParseBytes(bytes))
-
-	//result := parsed.NewResult(req, src, receiver.reflection())
-
 	return data, data(src)
 }

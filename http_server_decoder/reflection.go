@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"errors"

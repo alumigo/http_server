@@ -2,7 +2,7 @@ package request
 
 import (
 	"github.com/aeralia/factory/factory"
-	"github.com/aeralia/http_server/decoder"
+	"github.com/aeralia/http_server/http_server_decoder"
 	"github.com/aeralia/http_server/http_server_source"
 	"github.com/samber/lo"
 	"net/http"
@@ -12,7 +12,7 @@ type StdOption[Data any] struct {
 	Method   string
 	Path     string
 	Body     factory.Factory[Data]
-	Decoders []decoder.Decoder[Data]
+	Decoders []http_server_decoder.Decoder[Data]
 }
 
 type Std[Data any] struct {
@@ -20,7 +20,7 @@ type Std[Data any] struct {
 	path   string
 	body   factory.Factory[Data]
 	//decoders       []decoder.Decoder[Data]
-	decoders *decoder.CachedDecoders[Data]
+	decoders *http_server_decoder.CachedDecoders[Data]
 	//acceptable     *decoder.Acceptable[Data]
 	hasBodyDecoder bool
 }
@@ -41,7 +41,7 @@ func NewStdParam[Data any](
 	method string,
 	path string,
 	body factory.Factory[Data],
-	decoders []decoder.Decoder[Data],
+	decoders []http_server_decoder.Decoder[Data],
 ) *Std[Data] {
 
 	result := &Std[Data]{}
@@ -52,22 +52,22 @@ func NewStdParam[Data any](
 	return result
 }
 
-func (receiver *Std[Data]) SetDecoders(decoders []decoder.Decoder[Data]) {
+func (receiver *Std[Data]) SetDecoders(decoders []http_server_decoder.Decoder[Data]) {
 
 	data := receiver.Body()
 	for _, Decoder := range decoders {
 		Decoder.Initialize(data)
 	}
 
-	receiver.decoders = decoder.NewCachedDecoder(decoders)
+	receiver.decoders = http_server_decoder.NewCachedDecoder(decoders)
 	//receiver.decoders = decoder.NewAcceptable[Data](decoders)
-	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](decoders, nil, func(item decoder.Decoder[Data]) bool {
+	receiver.hasBodyDecoder = lo.FindOrElse[http_server_decoder.Decoder[Data]](decoders, nil, func(item http_server_decoder.Decoder[Data]) bool {
 		return item.Source() == http_server_source.Body
 	}) != nil
 
 }
 
-func (receiver *Std[Data]) Decoders() []decoder.Decoder[Data] {
+func (receiver *Std[Data]) Decoders() []http_server_decoder.Decoder[Data] {
 
 	return receiver.decoders.Decoders()
 }

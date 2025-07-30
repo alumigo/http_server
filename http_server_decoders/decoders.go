@@ -3,7 +3,7 @@ package http_server_decoders
 //
 //import (
 //	"github.com/aeralia/errors/errorss"
-//	"github.com/aeralia/http_server/decoder"
+//	"github.com/aeralia/http_server/http_server_decoder"
 //	"github.com/elnormous/contenttype"
 //	"github.com/samber/lo"
 //	"net/http"

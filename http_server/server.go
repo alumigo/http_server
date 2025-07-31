@@ -1,4 +1,4 @@
-package server
+package http_server
 
 import "github.com/aeralia/http_server/http_server_exchange"
 

@@ -1,4 +1,4 @@
-package body
+package http_server_body
 
 import (
 	"golang.org/x/text/language"

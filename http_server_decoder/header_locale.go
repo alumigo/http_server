@@ -1,26 +1,26 @@
 package http_server_decoder
 
 import (
-	"github.com/aeralia/http_server/body"
+	"github.com/aeralia/http_server/http_server_body"
 	"github.com/aeralia/http_server/http_server_source"
 	"github.com/elnormous/contenttype"
 	"golang.org/x/text/language"
 	"net/http"
 )
 
-type HeaderLanguage[Type body.Language] struct {
+type HeaderLanguage[Type http_server_body.Language] struct {
 	options []language.MatchOption
 	//languages       []language.tag
 	//defaultLanguage language.tag
 }
 
-func NewHeaderLanguage[Type body.Language]() *HeaderLanguage[Type] {
+func NewHeaderLanguage[Type http_server_body.Language]() *HeaderLanguage[Type] {
 
 	//eng := language.English
 	return NewHeaderLanguageParameter[Type](nil)
 }
 
-func NewHeaderLanguageParameter[Type body.Language](
+func NewHeaderLanguageParameter[Type http_server_body.Language](
 	options []language.MatchOption,
 	// languages []language.tag,
 	// defaultLanguage language.tag,

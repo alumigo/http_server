@@ -3,7 +3,7 @@ package handler_error
 import (
 	"context"
 	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/http_server/body"
+	"github.com/aeralia/http_server/http_server_body"
 	"github.com/aeralia/i18n/i18n"
 	"github.com/aeralia/i18n/language"
 	"github.com/aeralia/validator/validator_error"
@@ -39,7 +39,7 @@ func (receiver *Validator) Handle(
 	if !ok {
 		return out, in
 	}
-	errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
+	errorLanguage, ok := wrapper.Unwraps[http_server_body.ErrorLanguage](in)
 	if ok {
 		lang := errorLanguage.Language()
 		in = errorLanguage.Unwrap()

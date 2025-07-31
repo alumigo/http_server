@@ -2,7 +2,7 @@ package handler_error
 
 import (
 	"context"
-	"github.com/aeralia/http_server/body"
+	"github.com/aeralia/http_server/http_server_body"
 	"github.com/aeralia/i18n/language"
 	"github.com/aeralia/wrapper/wrapper"
 )
@@ -31,7 +31,7 @@ func (receiver *GenericLanguage[Out]) Handle(
 	out Out,
 ) (Out, error) {
 
-	errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
+	errorLanguage, ok := wrapper.Unwraps[http_server_body.ErrorLanguage](in)
 	if ok {
 		lang := errorLanguage.Language()
 		in = errorLanguage.Unwrap()

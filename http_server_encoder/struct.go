@@ -2,7 +2,7 @@ package http_server_encoder
 
 import (
 	"github.com/aeralia/conversion/conversion"
-	"github.com/aeralia/http_server/body"
+	"github.com/aeralia/http_server/http_server_body"
 	"github.com/aeralia/http_server/io"
 	"github.com/aeralia/reflection/reflection_value"
 	"net/http"
@@ -91,7 +91,7 @@ func (this *Reflection[Target]) Encode(parameter Parameter[Target]) error {
 			return errr
 		}
 	}
-	binder := body.NewHeaderInOut[any](b, resHeader)
+	binder := http_server_body.NewHeaderInOut[any](b, resHeader)
 	// TODO FIX ENCODER
 	err = this.Encoder.Encode(ParameterWithData[Target, io.Output[any]](parameter, binder))
 	if err != nil {
@@ -123,7 +123,7 @@ func (this *Reflection[Target]) Encode2(parameter Parameter[Target]) error {
 		return err
 	}
 
-	binder := body.NewHeaderInOut[any](b, nil)
+	binder := http_server_body.NewHeaderInOut[any](b, nil)
 
 	err = this.Encoder.Encode(ParameterWithData[Target, io.Output[any]](parameter, binder))
 	if err != nil {

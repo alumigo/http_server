@@ -1,4 +1,4 @@
-package http_server_header
+package header
 
 type StdHeaderContainer[Header any] struct {
 	header Header

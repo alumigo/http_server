@@ -1,4 +1,4 @@
-package http_server_decoder
+package decoder
 
 import (
 	"net/http"

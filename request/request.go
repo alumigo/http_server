@@ -1,4 +1,4 @@
-package http_server_request
+package request
 
 import (
 	"github.com/aeralia/http_server/decoder"
@@ -8,7 +8,7 @@ import (
 type Request[Req any] interface {
 	Base
 	Body() Req
-	Decoders() []http_server_decoder.Decoder[Req]
+	Decoders() []decoder.Decoder[Req]
 	Handle(*http.Request) (Req, error)
 }
 
@@ -18,7 +18,7 @@ type Base interface {
 }
 
 type RequestError[Req error] interface {
-	Decoders() []http_server_decoder.Decoder[Req]
+	Decoders() []decoder.Decoder[Req]
 	Handle(Req, *http.Request) (Req, error)
 }
 

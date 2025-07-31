@@ -1,8 +1,8 @@
-package http_server_decoder
+package decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value"
+	"github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
 )
@@ -37,9 +37,9 @@ func (receiver *UrlEncoded) ContentTypes() []contenttype.MediaType {
 	return urlEncodedContentTypes
 }
 
-func (receiver *UrlEncoded) Source() http_server_component.Component {
+func (receiver *UrlEncoded) Source() component.Component {
 
-	return http_server_component.Body
+	return component.Body
 }
 
 func (receiver *UrlEncoded) Decode(

@@ -1,8 +1,8 @@
-package http_server_decoder
+package decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value"
+	"github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
 )
@@ -17,9 +17,9 @@ func NewHeader() (result *Header) {
 	return result
 }
 
-func (receiver *Header) Source() http_server_component.Component {
+func (receiver *Header) Source() component.Component {
 
-	return http_server_component.Header
+	return component.Header
 }
 
 func (receiver *Header) ContentTypes() []contenttype.MediaType {

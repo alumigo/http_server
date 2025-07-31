@@ -1,4 +1,4 @@
-package http_server_exchange
+package exchange
 
 import (
 	encoder2 "github.com/aeralia/http_server/encoder"
@@ -26,11 +26,11 @@ import (
 // StdErrorExchange represents a generic structure for handling error requests and responses in a standardized manner.
 // It combines response management, decoder handling, and request-response processing functionality.
 type StdErrorExchange[Req error, Res any] struct {
-	http_server_response_container.ResponseContainer[http_server_response.Response[Res]]
+	container.ResponseContainer[response.Response[Res]]
 	//container2.DecodersContainer[Req]
-	container3.RequestContainer[http_server_request.RequestError[Req]]
+	container3.RequestContainer[request.RequestError[Req]]
 	//DecodersContainer[Req]
-	http_server_handler.Handler[Req, Res]
+	handler.Handler[Req, Res]
 	priority int
 }
 
@@ -45,14 +45,14 @@ type StdErrorExchange[Req error, Res any] struct {
 // NewStdErrorExchangeParameter creates a new StdErrorExchange instance with the provided decoders, response, and handler.
 func NewStdErrorExchange[Req error, Res any](
 	priority int,
-	decoders http_server_request.RequestError[Req],
-	res http_server_response.Response[Res],
-	handler http_server_handler.Handler[Req, Res],
+	decoders request.RequestError[Req],
+	res response.Response[Res],
+	handler handler.Handler[Req, Res],
 ) *StdErrorExchange[Req, Res] {
 
 	return &StdErrorExchange[Req, Res]{
-		ResponseContainer: http_server_response_container.NewStdResponseContainer(res),
-		RequestContainer:  container3.NewStdRequestContainer[http_server_request.RequestError[Req]](decoders),
+		ResponseContainer: container.NewStdResponseContainer(res),
+		RequestContainer:  container3.NewStdRequestContainer[request.RequestError[Req]](decoders),
 		Handler:           handler,
 		priority:          priority,
 	}
@@ -63,7 +63,7 @@ func (receiver *StdErrorExchange[Req, Res]) Priority() int {
 	return receiver.priority
 }
 
-func (receiver *StdErrorExchange[Req, Res]) Handle(h http_server_handleable.HandleableErrorGetter[Req]) error {
+func (receiver *StdErrorExchange[Req, Res]) Handle(h handleable.HandleableErrorGetter[Req]) error {
 
 	data, err := receiver.RequestContainer.Request().Handle(h.Error(), h.Request())
 	if err != nil {

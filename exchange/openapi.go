@@ -1,4 +1,4 @@
-package http_server_exchange
+package exchange
 
 type Openapi[Req any, Res any] struct {
 	tags        []string

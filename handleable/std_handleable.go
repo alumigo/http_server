@@ -1,4 +1,4 @@
-package http_server_handleable
+package handleable
 
 import (
 	container2 "github.com/aeralia/http_server/request/container"
@@ -7,7 +7,7 @@ import (
 )
 
 type StdHandleable struct {
-	http_server_response_container.ResponseContainer[http.ResponseWriter]
+	container.ResponseContainer[http.ResponseWriter]
 	container2.RequestContainer[*http.Request]
 }
 
@@ -16,7 +16,7 @@ func NewStdHandleable(
 	request *http.Request,
 ) *StdHandleable {
 	return &StdHandleable{
-		ResponseContainer: http_server_response_container.NewStdResponseContainer(response),
+		ResponseContainer: container.NewStdResponseContainer(response),
 		RequestContainer:  container2.NewStdRequestContainer(request),
 	}
 }

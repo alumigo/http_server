@@ -1,14 +1,14 @@
-package http_server_handleable
+package handleable
 
 import (
-	container3 "github.com/aeralia/errors/container"
+	container3 "github.com/aeralia/error/container"
 	container2 "github.com/aeralia/http_server/request/container"
 	"github.com/aeralia/http_server/response/container"
 	"net/http"
 )
 
 type Handleable interface {
-	http_server_response_container.ResponseGetter[http.ResponseWriter]
+	container.ResponseGetter[http.ResponseWriter]
 	container2.RequestGetter[*http.Request]
 }
 

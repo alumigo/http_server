@@ -1,14 +1,14 @@
-package http_server_handler_error
+package handler_error
 
 import (
 	"context"
-	"github.com/aeralia/errors"
+	"github.com/aeralia/error/errors"
 	"github.com/aeralia/http_server/body"
-	"github.com/aeralia/i18n"
+	"github.com/aeralia/i18n/i18n"
 	"github.com/aeralia/i18n/language"
-	"github.com/aeralia/validator/error"
+	validator_error "github.com/aeralia/validator/errors"
 	"github.com/aeralia/validator/result"
-	"github.com/aeralia/wrapper"
+	"github.com/aeralia/wrapper/wrapper"
 )
 
 type Validator struct {
@@ -39,7 +39,7 @@ func (receiver *Validator) Handle(
 	if !ok {
 		return out, in
 	}
-	errorLanguage, ok := wrapper.Unwraps[http_server_body.ErrorLanguage](in)
+	errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
 	if ok {
 		lang := errorLanguage.Language()
 		in = errorLanguage.Unwrap()
@@ -54,7 +54,7 @@ func (receiver *Validator) Handle(
 
 func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code], out map[string]any, in validator_error.Error) map[string]any {
 
-	messages := validator_result.Results(in.Translate(handler)).ToMap(".")
+	messages := result.Results(in.Translate(handler)).ToMap(".")
 	for key, value := range messages {
 		out[key] = value
 	}

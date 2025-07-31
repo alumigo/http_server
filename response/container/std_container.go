@@ -1,4 +1,4 @@
-package http_server_response_container
+package container
 
 type StdResponseContainer[Res any] struct {
 	Value Res

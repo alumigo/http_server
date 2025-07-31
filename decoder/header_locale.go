@@ -1,4 +1,4 @@
-package http_server_decoder
+package decoder
 
 import (
 	"github.com/aeralia/http_server/body"
@@ -8,16 +8,16 @@ import (
 	"net/http"
 )
 
-type HeaderLanguage[Type http_server_body.Language] struct {
+type HeaderLanguage[Type body.Language] struct {
 	options []language.MatchOption
 }
 
-func NewHeaderLanguage[Type http_server_body.Language]() *HeaderLanguage[Type] {
+func NewHeaderLanguage[Type body.Language]() *HeaderLanguage[Type] {
 
 	return NewHeaderLanguageParameter[Type](nil)
 }
 
-func NewHeaderLanguageParameter[Type http_server_body.Language](
+func NewHeaderLanguageParameter[Type body.Language](
 	options []language.MatchOption,
 ) *HeaderLanguage[Type] {
 
@@ -26,9 +26,9 @@ func NewHeaderLanguageParameter[Type http_server_body.Language](
 	}
 }
 
-func (receiver *HeaderLanguage[Type]) Source() http_server_component.Component {
+func (receiver *HeaderLanguage[Type]) Source() component.Component {
 
-	return http_server_component.Header
+	return component.Header
 }
 func (receiver *HeaderLanguage[Type]) ContentTypes() []contenttype.MediaType {
 

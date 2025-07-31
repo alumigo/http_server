@@ -1,8 +1,8 @@
-package http_server_decoder
+package decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value"
+	"github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"github.com/tidwall/gjson"
 	io2 "io"
@@ -31,9 +31,9 @@ func (receiver *Json) ContentTypes() []contenttype.MediaType {
 	return jsonContentTypes
 }
 
-func (receiver *Json) Source() http_server_component.Component {
+func (receiver *Json) Source() component.Component {
 
-	return http_server_component.Body
+	return component.Body
 
 }
 

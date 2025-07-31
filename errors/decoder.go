@@ -1,4 +1,4 @@
-package http_server_errors
+package errors
 
 type Decoder struct {
 	Fields   []string `json:"field"`

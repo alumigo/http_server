@@ -3,9 +3,9 @@ module github.com/aeralia/http_server
 go 1.24
 
 replace (
+	github.com/aeralia/error v1.0.0 => ../error
 	github.com/aeralia/content_type v1.0.0 => ../content_type
 	github.com/aeralia/conversion v1.0.0 => ../conversion
-	github.com/aeralia/errors v1.0.0 => ../errors
 	github.com/aeralia/factory v1.0.0 => ../factory
 	github.com/aeralia/function v1.0.0 => ../function
 	github.com/aeralia/i18n v1.0.0 => ../i18n
@@ -19,7 +19,6 @@ replace (
 require (
 	github.com/aeralia/content_type v1.0.0
 	github.com/aeralia/conversion v1.0.0
-	github.com/aeralia/errors v1.0.0
 	github.com/aeralia/factory v1.0.0
 	github.com/aeralia/i18n v1.0.0
 	github.com/aeralia/reflection v1.0.0
@@ -29,11 +28,11 @@ require (
 	github.com/amerium/form/v6 v6.0.3
 	github.com/elnormous/contenttype v1.0.4
 	github.com/goccy/go-json v0.10.5
-	github.com/gookit/goutil v0.6.18
-	github.com/samber/lo v1.50.0
+	github.com/gookit/goutil v0.7.0
+	github.com/samber/lo v1.51.0
 	github.com/stretchr/testify v1.10.0
 	github.com/tidwall/gjson v1.18.0
-	golang.org/x/text v0.25.0
+	golang.org/x/text v0.27.0
 )
 
 require (

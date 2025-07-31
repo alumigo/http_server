@@ -1,7 +1,7 @@
-package http_server_exchange
+package exchange
 
 import (
-	"github.com/aeralia/errors"
+	"github.com/aeralia/error/errors"
 	"github.com/aeralia/http_server/handleable"
 	"github.com/aeralia/http_server/response"
 )
@@ -26,18 +26,18 @@ func (receiver *ErrorAny[Req, Res]) Unwrap() any {
 //	return decoders.ToErrors(receiver.ErrorExchange.Decoders())
 //}
 
-func (receiver *ErrorAny[Req, Res]) Response() http_server_response.Response[any] {
+func (receiver *ErrorAny[Req, Res]) Response() response.Response[any] {
 
-	return http_server_response.NewAny(receiver.ErrorExchange.Response())
+	return response.NewAny(receiver.ErrorExchange.Response())
 }
 
-func (receiver *ErrorAny[Req, Res]) Handle(h http_server_handleable.HandleableErrorGetter[error]) error {
+func (receiver *ErrorAny[Req, Res]) Handle(h handleable.HandleableErrorGetter[error]) error {
 
-	var assertedReq http_server_handleable.HandleableErrorGetter[Req]
+	var assertedReq handleable.HandleableErrorGetter[Req]
 	//var assertedRes Res
 	var ok bool
 	//
-	if assertedReq, ok = h.(http_server_handleable.HandleableErrorGetter[Req]); !ok {
+	if assertedReq, ok = h.(handleable.HandleableErrorGetter[Req]); !ok {
 		return errors.NewTypeFromValue(*new(Req), h.Request(), nil)
 	}
 	//

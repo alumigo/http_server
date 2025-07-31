@@ -1,4 +1,4 @@
-package http_server_encoder
+package encoder
 
 import (
 	"errors"

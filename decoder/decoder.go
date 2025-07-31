@@ -1,8 +1,8 @@
-package http_server_decoder
+package decoder
 
 import (
 	"github.com/aeralia/content_type/content_types"
-	"github.com/aeralia/conversion"
+	"github.com/aeralia/conversion/conversion"
 	"github.com/aeralia/http_server/component"
 	"net/http"
 )
@@ -11,7 +11,7 @@ type Decoder[Target any] interface {
 	Base[Target]
 	Initialize(Target) error
 
-	Source() http_server_component.Component
+	Source() component.Component
 }
 
 type WithParser interface {

@@ -1,10 +1,10 @@
-package http_server_decoder
+package decoder
 
 import (
 	"errors"
-	"github.com/aeralia/conversion"
+	"github.com/aeralia/conversion/conversion"
 	reflection "github.com/aeralia/reflection/value"
-	accessor "github.com/aeralia/value"
+	accessor "github.com/aeralia/value/value"
 	"github.com/gookit/goutil/arrutil"
 	"net/http"
 )

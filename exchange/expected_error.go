@@ -1,4 +1,4 @@
-package http_server_exchange
+package exchange
 
 type ExpectedError[Req any, Res any] struct {
 	Exchange[Req, Res]

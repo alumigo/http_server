@@ -1,8 +1,8 @@
-package http_server_decoder
+package decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value"
+	"github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
 )
@@ -27,9 +27,9 @@ func NewQuery(
 	return result
 }
 
-func (receiver *Query) Source() http_server_component.Component {
+func (receiver *Query) Source() component.Component {
 
-	return http_server_component.Query
+	return component.Query
 }
 
 func (receiver *Query) ContentTypes() []contenttype.MediaType {

@@ -1,4 +1,4 @@
-package http_server_handler_error
+package handler_error
 
 import (
 	"context"

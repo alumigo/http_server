@@ -1,4 +1,4 @@
-package http_server_response_container
+package container
 
 // ResponseGetter is a generic interface combining ResponseSetter and Accessor for managing responses of type Res.
 type ResponseContainer[Res any] interface {

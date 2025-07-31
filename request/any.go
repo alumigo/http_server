@@ -1,4 +1,4 @@
-package http_server_request
+package request
 
 import (
 	"github.com/aeralia/http_server/decoder"
@@ -26,10 +26,10 @@ func (receiver Any[Req]) Handle(req *http.Request) (any, error) {
 	return receiver.Request.Handle(req)
 }
 
-func (receiver Any[Req]) Decoders() []http_server_decoder.Decoder[any] {
+func (receiver Any[Req]) Decoders() []decoder.Decoder[any] {
 
-	return lo.Map(receiver.Request.Decoders(), func(item http_server_decoder.Decoder[Req], index int) http_server_decoder.Decoder[any] {
-		return http_server_decoder.NewAny(item)
+	return lo.Map(receiver.Request.Decoders(), func(item decoder.Decoder[Req], index int) decoder.Decoder[any] {
+		return decoder.NewAny(item)
 	})
 }
 

@@ -1,7 +1,7 @@
-package http_server_decoder
+package decoder
 
 import (
-	"github.com/aeralia/conversion"
+	"github.com/aeralia/conversion/conversion"
 )
 
 type Parsers struct {

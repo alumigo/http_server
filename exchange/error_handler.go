@@ -1,4 +1,4 @@
-package http_server_exchange
+package exchange
 
 import (
 	"github.com/aeralia/http_server/handleable"
@@ -25,7 +25,7 @@ func NewErrorHandler[Req any, Res any](
 	}
 }
 
-func (receiver ErrorHandler[Req, Res]) Handle(handlee http_server_handleable.Handleable) error {
+func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) error {
 
 	err := receiver.Exchange.Handle(handlee)
 	if err == nil {
@@ -43,7 +43,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee http_server_handleable.Han
 	//path := Request.Path()
 	//Body := factory.NewStatic(err)
 
-	handleeWithError := http_server_handleable.NewHandleableError(handlee, err)
+	handleeWithError := handleable.NewHandleableError(handlee, err)
 
 	for _, handler := range receiver.errorHandler {
 

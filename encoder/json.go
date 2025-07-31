@@ -1,4 +1,4 @@
-package http_server_encoder
+package encoder
 
 import (
 	"github.com/aeralia/http_server/body"
@@ -82,7 +82,7 @@ func (receiver *Json[Body, Data]) Encode(
 
 	//h := http.Header{}
 
-	if header, ok := any(d).(http_server_body.Header); ok {
+	if header, ok := any(d).(body.Header); ok {
 
 		for k, hhh := range header.Header() {
 			for _, z := range hhh {
@@ -113,7 +113,7 @@ func (receiver *Json[Body, Data]) Encode2(
 
 	d := parameter.Data
 
-	if header, ok := any(d).(http_server_body.Header); ok {
+	if header, ok := any(d).(body.Header); ok {
 		err := HeaderEncode(parameter.Writer, header.Header())
 
 		if err != nil {

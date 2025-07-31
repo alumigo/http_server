@@ -1,4 +1,4 @@
-package http_server_header
+package header
 
 type HeaderSetter[Data any] interface {
 	SetHeader(Data)

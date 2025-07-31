@@ -1,4 +1,4 @@
-package http_server_body
+package body
 
 import (
 	"github.com/aeralia/http_server/header"
@@ -7,7 +7,7 @@ import (
 )
 
 type HeaderInOut[Data any] struct {
-	*http_server_header.StdHeaderContainer[http.Header]
+	*header.StdHeaderContainer[http.Header]
 	*io.StdInOut[Data]
 }
 
@@ -17,7 +17,7 @@ func NewHeaderInOut[Data any](
 ) *HeaderInOut[Data] {
 
 	return &HeaderInOut[Data]{
-		StdHeaderContainer: http_server_header.NewStdHeaderContainer(h),
+		StdHeaderContainer: header.NewStdHeaderContainer(h),
 		StdInOut:           io.NewStdInOut(data),
 	}
 }

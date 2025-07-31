@@ -1,7 +1,7 @@
 package http_server_decoder
 
 import (
-	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/errors"
 	"net/http"
 )
 

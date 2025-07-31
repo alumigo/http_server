@@ -1,6 +1,6 @@
 package http_server_handleable
 
-import err_container "github.com/aeralia/errors/errors/container"
+import err_container "github.com/aeralia/errors/container"
 
 type HandleableError[Error error] struct {
 	Handleable

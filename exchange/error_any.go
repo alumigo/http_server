@@ -1,7 +1,7 @@
 package http_server_exchange
 
 import (
-	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/errors"
 	"github.com/aeralia/http_server/handleable"
 	"github.com/aeralia/http_server/response"
 )

@@ -1,7 +1,7 @@
 package http_server_encoder
 
 import (
-	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/errors"
 )
 
 type Any[Target any] struct {

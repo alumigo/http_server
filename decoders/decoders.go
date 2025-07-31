@@ -2,7 +2,7 @@ package http_server_decoders
 
 import (
 	"github.com/aeralia/content_type/content_types"
-	"github.com/aeralia/errors/errors/errors"
+	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
@@ -22,7 +22,7 @@ func (this Decoders[Target]) Initialize(t Target) error {
 		errs = append(errs, val.Initialize(t))
 	}
 
-	return errors.NewErrors(errs)
+	return errors_errors.NewErrors(errs)
 }
 
 func (this Decoders[Target]) ContentTypes() []contenttype.MediaType {

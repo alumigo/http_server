@@ -2,7 +2,7 @@ package handler_error
 
 import (
 	"context"
-	"github.com/aeralia/error/errors"
+	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/http_server/body"
 	"github.com/aeralia/i18n/i18n"
 	"github.com/aeralia/i18n/language"

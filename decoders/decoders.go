@@ -2,7 +2,7 @@ package decoders
 
 import (
 	"github.com/aeralia/content_type/content_types"
-	"github.com/aeralia/error/errorss"
+	"github.com/aeralia/errors/errorss"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"

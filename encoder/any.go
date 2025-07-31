@@ -1,7 +1,7 @@
 package encoder
 
 import (
-	"github.com/aeralia/error/errors"
+	"github.com/aeralia/errors/errors"
 )
 
 type Any[Target any] struct {

@@ -1,6 +1,6 @@
 package handleable
 
-import err_container "github.com/aeralia/error/container"
+import err_container "github.com/aeralia/errors/container"
 
 type HandleableError[Error error] struct {
 	Handleable

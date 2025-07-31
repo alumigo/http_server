@@ -3,9 +3,9 @@ module github.com/aeralia/http_server
 go 1.24
 
 replace (
-	github.com/aeralia/error v1.0.0 => ../error
 	github.com/aeralia/content_type v1.0.0 => ../content_type
 	github.com/aeralia/conversion v1.0.0 => ../conversion
+	github.com/aeralia/errors v1.0.0 => ../errors
 	github.com/aeralia/factory v1.0.0 => ../factory
 	github.com/aeralia/function v1.0.0 => ../function
 	github.com/aeralia/i18n v1.0.0 => ../i18n
@@ -19,13 +19,13 @@ replace (
 require (
 	github.com/aeralia/content_type v1.0.0
 	github.com/aeralia/conversion v1.0.0
+	github.com/aeralia/errors v1.0.0
 	github.com/aeralia/factory v1.0.0
 	github.com/aeralia/i18n v1.0.0
 	github.com/aeralia/reflection v1.0.0
 	github.com/aeralia/validator v1.0.0
 	github.com/aeralia/value v1.0.0
 	github.com/aeralia/wrapper v1.0.0
-	github.com/amerium/form/v6 v6.0.3
 	github.com/elnormous/contenttype v1.0.4
 	github.com/goccy/go-json v0.10.5
 	github.com/gookit/goutil v0.7.0
@@ -38,13 +38,9 @@ require (
 require (
 	github.com/aeralia/function v1.0.0 // indirect
 	github.com/aeralia/number v1.0.0 // indirect
-	github.com/bahlo/generic-list-go v0.2.0 // indirect
-	github.com/buger/jsonparser v1.1.1 // indirect
 	github.com/davecgh/go-spew v1.1.1 // indirect
-	github.com/mailru/easyjson v0.7.7 // indirect
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 	github.com/tidwall/match v1.1.1 // indirect
 	github.com/tidwall/pretty v1.2.1 // indirect
-	github.com/wk8/go-ordered-map/v2 v2.1.9-0.20240815153524-6ea36470d1bd // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

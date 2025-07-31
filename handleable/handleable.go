@@ -1,7 +1,7 @@
 package handleable
 
 import (
-	container3 "github.com/aeralia/error/container"
+	container3 "github.com/aeralia/errors/container"
 	container2 "github.com/aeralia/http_server/request/container"
 	"github.com/aeralia/http_server/response/container"
 	"net/http"

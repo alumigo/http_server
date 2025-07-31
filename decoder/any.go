@@ -1,7 +1,7 @@
 package decoder
 
 import (
-	"github.com/aeralia/error/errors"
+	"github.com/aeralia/errors/errors"
 	"net/http"
 )
 

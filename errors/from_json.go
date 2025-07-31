@@ -1,4 +1,4 @@
-package errors
+package http_server_errors
 
 import (
 	"encoding/json"

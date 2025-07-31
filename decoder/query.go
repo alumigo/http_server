@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
@@ -9,8 +9,6 @@ import (
 
 type Query struct {
 	ComposeInitializeNoop[func(accessor.KeyValue) error]
-	//http_server_source.Source
-	//ComposeForSource[func(accessor.KeyValue) error]
 	affixes accessor.Affixes
 }
 
@@ -24,34 +22,20 @@ func NewQuery(
 
 	result = &Query{
 		affixes: affixes,
-		//Source:  http_server_source.Query,
 	}
-	//result.ComposeSourceStatic = NewComposeSourceStatic[func(accessor.KeyValue) error](http_server_source.Query, result)
-	//result.ComposeForSource = NewComposeSourceFor[func(accessor.KeyValue) error](result)
 
 	return result
 }
 
-func (receiver *Query) Source() component.Component {
+func (receiver *Query) Source() http_server_component.Component {
 
-	return component.Query
+	return http_server_component.Query
 }
-
-//func (receiver *Query) Source() []http_server_source.Source {
-//
-//	return []http_server_source.Source{
-//		http_server_source.Query,
-//	}
-//}
 
 func (receiver *Query) ContentTypes() []contenttype.MediaType {
 
 	return nil
 }
-
-//func (receiver *Query) Initialize(target func(accessor.KeyValue) error) {
-//
-//}
 
 func (receiver *Query) Decode(
 	req *http.Request,
@@ -64,8 +48,6 @@ func (receiver *Query) Decode(
 	maps := accessor.UrlValue(req.URL.Query())
 
 	accessors := accessor.FromFormValue(receiver.affixes, maps)
-
-	//result := parsed.NewResult(req, accessors, receiver.reflection())
 
 	return data, data(accessors)
 }

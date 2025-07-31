@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 type ComposeInitializeNoop[Target any] struct {
 }

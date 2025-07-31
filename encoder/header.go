@@ -1,4 +1,4 @@
-package encoder
+package http_server_encoder
 
 import (
 	"fmt"

@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
@@ -9,31 +9,18 @@ import (
 
 type Header struct {
 	ComposeInitializeNoop[func(accessor.KeyValue) error]
-	//http_server_source.Source
-	//ComposeForSource[func(accessor.KeyValue) error]
 }
 
 func NewHeader() (result *Header) {
 
-	result = &Header{
-		//Source: http_server_source.Header,
-	}
-	//result.ComposeSourceStatic = NewComposeSourceStatic[func(accessor.KeyValue) error](http_server_source.Header, result)
-	//result.ComposeForSource = NewComposeSourceFor[func(accessor.KeyValue) error](result)
+	result = &Header{}
 	return result
 }
 
-func (receiver *Header) Source() component.Component {
+func (receiver *Header) Source() http_server_component.Component {
 
-	return component.Header
+	return http_server_component.Header
 }
-
-//func (receiver *Header) Source() []http_server_source.Source {
-//
-//	return []http_server_source.Source{
-//		http_server_source.Header,
-//	}
-//}
 
 func (receiver *Header) ContentTypes() []contenttype.MediaType {
 

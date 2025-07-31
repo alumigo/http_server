@@ -1,4 +1,4 @@
-package container
+package http_server_request_container
 
 // RequestGetter is a generic interface combining RequestSetter and Accessor for managing requests of type Req.
 type RequestContainer[Req any] interface {

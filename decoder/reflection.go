@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"errors"
@@ -57,8 +57,6 @@ func NewReflection[Target any, Src accessor.Get](
 
 func (this *Reflection[Target, Src]) Initialize(target Target) error {
 
-	//var tmp Src
-	//container := accessor.NewValue[Src](tmp)
 	return this.Decoder.Initialize(func(s Src) error {
 		return nil
 	})

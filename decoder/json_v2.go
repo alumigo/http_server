@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
@@ -26,9 +26,9 @@ func (receiver *JsonV2) ContentTypes() []contenttype.MediaType {
 	}
 }
 
-func (receiver *JsonV2) Source() component.Component {
+func (receiver *JsonV2) Source() http_server_component.Component {
 
-	return component.Body
+	return http_server_component.Body
 }
 
 func (receiver *JsonV2) Decode(req *http.Request, data accessor.Settable) (accessor.Settable, error) {

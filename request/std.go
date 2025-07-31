@@ -1,10 +1,10 @@
-package request
+package http_server_request
 
 import (
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
-	"github.com/aeralia/http_server/decoder/decoders"
+	"github.com/aeralia/http_server/decoders"
 	"github.com/samber/lo"
 	"net/http"
 )
@@ -13,7 +13,7 @@ type StdOption[Data any] struct {
 	Method   string
 	Path     string
 	Body     factory.Factory[Data]
-	Decoders []decoder.Decoder[Data]
+	Decoders []http_server_decoder.Decoder[Data]
 }
 
 type Std[Data any] struct {
@@ -21,7 +21,7 @@ type Std[Data any] struct {
 	path   string
 	body   factory.Factory[Data]
 	//decoders       []decoder.Decoder[Data]
-	decoders *decoders.Cached[Data]
+	decoders *http_server_decoders.Cached[Data]
 	//acceptable     *decoder.Acceptable[Data]
 	hasBodyDecoder bool
 }
@@ -42,7 +42,7 @@ func NewStdParam[Data any](
 	method string,
 	path string,
 	body factory.Factory[Data],
-	decoders []decoder.Decoder[Data],
+	decoders []http_server_decoder.Decoder[Data],
 ) *Std[Data] {
 
 	result := &Std[Data]{}
@@ -53,7 +53,7 @@ func NewStdParam[Data any](
 	return result
 }
 
-func (receiver *Std[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
+func (receiver *Std[Data]) SetDecoders(Decoders []http_server_decoder.Decoder[Data]) {
 
 	data := receiver.Body()
 	for _, Decoder := range Decoders {
@@ -61,15 +61,15 @@ func (receiver *Std[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
 		Decoder.Initialize(data)
 	}
 
-	receiver.decoders = decoders.NewCached(Decoders)
+	receiver.decoders = http_server_decoders.NewCached(Decoders)
 	//receiver.decoders = decoder.NewAcceptable[Data](decoders)
-	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](Decoders, nil, func(item decoder.Decoder[Data]) bool {
-		return item.Source() == component.Body
+	receiver.hasBodyDecoder = lo.FindOrElse[http_server_decoder.Decoder[Data]](Decoders, nil, func(item http_server_decoder.Decoder[Data]) bool {
+		return item.Source() == http_server_component.Body
 	}) != nil
 
 }
 
-func (receiver *Std[Data]) Decoders() []decoder.Decoder[Data] {
+func (receiver *Std[Data]) Decoders() []http_server_decoder.Decoder[Data] {
 
 	return receiver.decoders.Decoders()
 }

@@ -8,6 +8,6 @@ import (
 
 type TransactionHandler interface {
 	Handle(http.ResponseWriter, *http.Request) error
-	Response() response.Status
-	Request() request.Base
+	Response() http_server_response.Status
+	Request() http_server_request.Base
 }

@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
@@ -15,16 +15,11 @@ var jsonContentTypes = []contenttype.MediaType{
 
 type Json struct {
 	ComposeInitializeNoop[func(accessor.KeyValue) error]
-	//http_server_source.Source
-	//ComposeForSource[func(accessor.KeyValue) error]
 }
 
 func NewJson() *Json {
 
-	result := &Json{
-		//Source: http_server_source.Body,
-	}
-	//result.ComposeForSource = NewComposeSourceFor[func(accessor.KeyValue) error](result)
+	result := &Json{}
 
 	func(Decoder[func(accessor.KeyValue) error]) {}(result)
 
@@ -36,9 +31,9 @@ func (receiver *Json) ContentTypes() []contenttype.MediaType {
 	return jsonContentTypes
 }
 
-func (receiver *Json) Source() component.Component {
+func (receiver *Json) Source() http_server_component.Component {
 
-	return component.Body
+	return http_server_component.Body
 
 }
 

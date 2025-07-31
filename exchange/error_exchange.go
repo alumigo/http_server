@@ -1,4 +1,4 @@
-package exchange
+package http_server_exchange
 
 import (
 	"github.com/aeralia/http_server/handleable"
@@ -13,8 +13,8 @@ import (
 //}
 
 type ErrorExchange[Req error, Res any] interface {
-	Request() request.RequestError[Req]
-	Response() response.Response[Res]
-	Handle(handleable.HandleableErrorGetter[Req]) error
+	Request() http_server_request.RequestError[Req]
+	Response() http_server_response.Response[Res]
+	Handle(http_server_handleable.HandleableErrorGetter[Req]) error
 	Priority() int
 }

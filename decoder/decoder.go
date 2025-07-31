@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"github.com/aeralia/content_type/content_types"
@@ -11,10 +11,7 @@ type Decoder[Target any] interface {
 	Base[Target]
 	Initialize(Target) error
 
-	Source() component.Component
-
-	//ForSource(t http_server_source.Source) (Decoder[Target], bool)
-	//SupportSource(t http_server_source.Source) bool
+	Source() http_server_component.Component
 }
 
 type WithParser interface {
@@ -24,9 +21,4 @@ type WithParser interface {
 type Base[Target any] interface {
 	content_types.ContentTypesGetter
 	Decode(*http.Request, Target) (Target, error)
-	//Source() http_server_source.Source
 }
-
-//type ForSource[Target any] interface {
-//	ForSource(source http_server_source.Source) Decoder[Target]
-//}

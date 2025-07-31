@@ -1,4 +1,4 @@
-package component
+package http_server_component
 
 type Component string
 

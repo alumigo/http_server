@@ -1,4 +1,4 @@
-package errors
+package http_server_errors
 
 const CodeJsonInvalidValueType = "DECODER:JSON:INVALID_VALUE_TYPE"
 const CodeJsonTargetType = "DECODER:JSON:INVALID_TARGET_TYPE"

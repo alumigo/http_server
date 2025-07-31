@@ -1,4 +1,4 @@
-package encoder
+package http_server_encoder
 
 import (
 	"github.com/elnormous/contenttype"

@@ -1,4 +1,4 @@
-package exchange
+package http_server_exchange
 
 import (
 	"context"
@@ -14,15 +14,15 @@ import (
 )
 
 type StdExchangeOption[Req any, Res any] struct {
-	Response response.Response[Res]
-	Request  request.Request[Req]
-	Handler  handler.Handler[Req, Res]
+	Response http_server_response.Response[Res]
+	Request  http_server_request.Request[Req]
+	Handler  http_server_handler.Handler[Req, Res]
 }
 
 type StdExchange[Req any, Res any] struct {
-	container.ResponseContainer[response.Response[Res]]
+	http_server_response_container.ResponseContainer[http_server_response.Response[Res]]
 	//request request.Request[Req]
-	container3.RequestContainer[request.Request[Req]]
+	container3.RequestContainer[http_server_request.Request[Req]]
 	//handler handler.Handler[Req, Res]
 	container2.HandlerContainer[Req, Res]
 }
@@ -35,14 +35,14 @@ func NewStdExchange[Req any, Res any](
 }
 
 func NewStdExchangeParameter[Req any, Res any](
-	req request.Request[Req],
-	res response.Response[Res],
+	req http_server_request.Request[Req],
+	res http_server_response.Response[Res],
 	handler func(context.Context, Req, Res) (Res, error),
 
 ) *StdExchange[Req, Res] {
 
 	return &StdExchange[Req, Res]{
-		ResponseContainer: container.NewStdResponseContainer(res),
+		ResponseContainer: http_server_response_container.NewStdResponseContainer(res),
 		//request:           req,
 		RequestContainer: container3.NewStdRequestContainer(req),
 		HandlerContainer: container2.NewStdHandlerContainer(handler),
@@ -74,7 +74,7 @@ func NewStdExchangeParameter[Req any, Res any](
 //	return receiver.handler
 //}
 
-func (receiver *StdExchange[Req, Res]) Handle(h handleable.Handleable) error {
+func (receiver *StdExchange[Req, Res]) Handle(h http_server_handleable.Handleable) error {
 
 	reqDefinition := receiver.RequestContainer.Request()
 	reqHttp := h.Request()

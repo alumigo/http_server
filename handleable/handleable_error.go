@@ -1,4 +1,4 @@
-package handleable
+package http_server_handleable
 
 import err_container "github.com/aeralia/errors/errors/container"
 

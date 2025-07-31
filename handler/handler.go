@@ -1,4 +1,4 @@
-package handler
+package http_server_handler
 
 import "context"
 

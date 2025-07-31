@@ -1,11 +1,11 @@
-package handlers
+package http_server_handlers
 
 import (
 	"context"
 	"github.com/aeralia/http_server/handler"
 )
 
-type Handlers[Req any, Res any] []handler.Handler[Req, Res]
+type Handlers[Req any, Res any] []http_server_handler.Handler[Req, Res]
 
 func (this Handlers[Req, Res]) Handle(ctx context.Context, req Req, res Res) (Res, error) {
 

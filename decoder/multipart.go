@@ -1,4 +1,4 @@
-package decoder
+package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
@@ -55,9 +55,9 @@ func (receiver *Multipart) ContentTypes() []contenttype.MediaType {
 	return multipartContentTypes
 }
 
-func (receiver *Multipart) Source() component.Component {
+func (receiver *Multipart) Source() http_server_component.Component {
 
-	return component.Body
+	return http_server_component.Body
 }
 
 func (receiver *Multipart) Decode(

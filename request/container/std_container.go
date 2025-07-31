@@ -1,4 +1,4 @@
-package container
+package http_server_request_container
 
 type StdRequestContainer[Req any] struct {
 	Value Req

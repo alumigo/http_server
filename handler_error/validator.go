@@ -1,4 +1,4 @@
-package handler_error
+package http_server_handler_error
 
 import (
 	"context"
@@ -39,7 +39,7 @@ func (receiver *Validator) Handle(
 	if !ok {
 		return out, in
 	}
-	errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
+	errorLanguage, ok := wrapper.Unwraps[http_server_body.ErrorLanguage](in)
 	if ok {
 		lang := errorLanguage.Language()
 		in = errorLanguage.Unwrap()

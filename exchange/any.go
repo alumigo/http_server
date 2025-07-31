@@ -1,4 +1,4 @@
-package exchange
+package http_server_exchange
 
 import (
 	"github.com/aeralia/http_server/request"
@@ -15,17 +15,17 @@ func NewAny[Req any, Res any](subject Exchange[Req, Res]) *Any[Req, Res] {
 	}
 }
 
-func (receiver *Any[Req, Res]) Request() request.Request[any] {
+func (receiver *Any[Req, Res]) Request() http_server_request.Request[any] {
 
-	return request.NewAny[Req](receiver.Exchange.Request())
+	return http_server_request.NewAny[Req](receiver.Exchange.Request())
 }
 
-func (receiver *Any[Req, Res]) Response() response.Response[any] {
+func (receiver *Any[Req, Res]) Response() http_server_response.Response[any] {
 
-	return response.NewAny[Res](receiver.Exchange.Response())
+	return http_server_response.NewAny[Res](receiver.Exchange.Response())
 }
 
 func (receiver *Any[Req, Res]) Unwrap() any {
 
-	return response.NewAny[Res](receiver.Exchange.Response())
+	return http_server_response.NewAny[Res](receiver.Exchange.Response())
 }

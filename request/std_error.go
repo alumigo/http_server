@@ -1,9 +1,9 @@
-package request
+package http_server_request
 
 import (
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
-	"github.com/aeralia/http_server/decoder/decoders"
+	"github.com/aeralia/http_server/decoders"
 	"github.com/samber/lo"
 	"net/http"
 )
@@ -12,14 +12,14 @@ type StdErrorOption[Data any] struct {
 	Method string
 	Path   string
 	//Body     factory.Factory[Data]
-	Decoders []decoder.Decoder[Data]
+	Decoders []http_server_decoder.Decoder[Data]
 }
 
 type StdError[Data any] struct {
 	//method string
 	//path   string
 	//body           factory.Factory[Data]
-	decoders *decoders.Cached[Data]
+	decoders *http_server_decoders.Cached[Data]
 	//acceptable     *decoder.Acceptable[Data]
 	hasBodyDecoder bool
 }
@@ -40,7 +40,7 @@ func NewStdErrorParam[Data any](
 	//method string,
 	//path string,
 	//body factory.Factory[Data],
-	decoders []decoder.Decoder[Data],
+	decoders []http_server_decoder.Decoder[Data],
 ) *StdError[Data] {
 
 	result := &StdError[Data]{}
@@ -51,16 +51,16 @@ func NewStdErrorParam[Data any](
 	return result
 }
 
-func (receiver *StdError[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
+func (receiver *StdError[Data]) SetDecoders(Decoders []http_server_decoder.Decoder[Data]) {
 
 	//receiver.decoders = decoders
-	receiver.decoders = decoders.NewCached[Data](Decoders)
-	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](Decoders, nil, func(item decoder.Decoder[Data]) bool {
-		return item.Source() == component.Body
+	receiver.decoders = http_server_decoders.NewCached[Data](Decoders)
+	receiver.hasBodyDecoder = lo.FindOrElse[http_server_decoder.Decoder[Data]](Decoders, nil, func(item http_server_decoder.Decoder[Data]) bool {
+		return item.Source() == http_server_component.Body
 	}) != nil
 }
 
-func (receiver *StdError[Data]) Decoders() []decoder.Decoder[Data] {
+func (receiver *StdError[Data]) Decoders() []http_server_decoder.Decoder[Data] {
 
 	return receiver.decoders.Decoders()
 }

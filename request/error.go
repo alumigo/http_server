@@ -1,4 +1,4 @@
-package request
+package http_server_request
 
 //import (
 //	"gogon/http_server/body"

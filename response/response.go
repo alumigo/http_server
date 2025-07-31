@@ -1,4 +1,4 @@
-package response
+package http_server_response
 
 import (
 	"github.com/aeralia/http_server/encoder"
@@ -8,8 +8,8 @@ import (
 type Response[Res any] interface {
 	Status
 	Body() Res
-	Encoders() []encoder.Encoder[Res]
-	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error)
+	Encoders() []http_server_encoder.Encoder[Res]
+	Handle(*http.Request) (*http_server_encoder.EncodersAcceptableMediaTypeResult[Res], Res, error)
 }
 
 type Status interface {

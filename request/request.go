@@ -1,0 +1,30 @@
+package request
+
+import (
+	"github.com/aeralia/http_server/decoder"
+	"net/http"
+)
+
+type Request[Req any] interface {
+	Base
+	Body() Req
+	Decoders() []decoder.Decoder[Req]
+	Handle(*http.Request) (Req, error)
+}
+
+type Base interface {
+	Method() string
+	Path() string
+}
+
+type RequestError[Req error] interface {
+	Decoders() []decoder.Decoder[Req]
+	Handle(Req, *http.Request) (Req, error)
+}
+
+//type Path interface {
+//	Path() string
+//}
+//type Method interface {
+//	Method() string
+//}

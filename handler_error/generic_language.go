@@ -4,15 +4,15 @@ import (
 	"context"
 	"github.com/aeralia/http_server/body"
 	"github.com/aeralia/i18n/language"
-	"github.com/aeralia/wrapper/wrapper"
+	"github.com/aeralia/wrapper"
 )
 
 type GenericLanguage[Out any] struct {
-	languages *language.Map[func(error, Out) Out]
+	languages *i18n_language.Map[func(error, Out) Out]
 }
 
 func NewGenericLanguage[Out any](
-	languages *language.Map[func(error, Out) Out],
+	languages *i18n_language.Map[func(error, Out) Out],
 ) *GenericLanguage[Out] {
 
 	return &GenericLanguage[Out]{

@@ -1,7 +1,7 @@
 package http_server_request
 
 import (
-	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/factory"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/aeralia/http_server/decoders"

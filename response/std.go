@@ -1,7 +1,7 @@
 package http_server_response
 
 import (
-	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/factory"
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/response/errors"
 	"net/http"

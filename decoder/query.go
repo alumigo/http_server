@@ -2,14 +2,14 @@ package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	accessor "github.com/aeralia/value/value"
+	"github.com/aeralia/value"
 	"github.com/elnormous/contenttype"
 	"net/http"
 )
 
 type Query struct {
-	ComposeInitializeNoop[func(accessor.KeyValue) error]
-	affixes accessor.Affixes
+	ComposeInitializeNoop[func(value.KeyValue) error]
+	affixes value.Affixes
 }
 
 func NewQueryDefault() (result *Query) {
@@ -39,15 +39,15 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Query) Decode(
 	req *http.Request,
-	data func(accessor.KeyValue) error,
+	data func(value.KeyValue) error,
 ) (
-	func(accessor.KeyValue) error,
+	func(value.KeyValue) error,
 	error,
 ) {
 
-	maps := accessor.UrlValue(req.URL.Query())
+	maps := value.UrlValue(req.URL.Query())
 
-	accessors := accessor.FromFormValue(receiver.affixes, maps)
+	accessors := value.FromFormValue(receiver.affixes, maps)
 
 	return data, data(accessors)
 }

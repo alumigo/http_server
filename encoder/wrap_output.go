@@ -1,7 +1,7 @@
 package http_server_encoder
 
 import (
-	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/factory"
 	"github.com/aeralia/http_server/io"
 )
 

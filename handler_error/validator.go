@@ -4,19 +4,19 @@ import (
 	"context"
 	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/http_server/body"
-	"github.com/aeralia/i18n/i18n"
+	"github.com/aeralia/i18n"
 	"github.com/aeralia/i18n/language"
-	"github.com/aeralia/validator/validator_error"
-	"github.com/aeralia/validator/validator_result"
-	"github.com/aeralia/wrapper/wrapper"
+	"github.com/aeralia/validator/error"
+	"github.com/aeralia/validator/result"
+	"github.com/aeralia/wrapper"
 )
 
 type Validator struct {
-	languages *language.Map[i18n.I18n[validator_error.Code]]
+	languages *i18n_language.Map[i18n.I18n[validator_error.Code]]
 }
 
 func NewValidator(
-	languages *language.Map[i18n.I18n[validator_error.Code]],
+	languages *i18n_language.Map[i18n.I18n[validator_error.Code]],
 ) *Validator {
 
 	return &Validator{

@@ -2,7 +2,7 @@ package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	accessor "github.com/aeralia/value/value"
+	"github.com/aeralia/value"
 	"github.com/elnormous/contenttype"
 	"github.com/tidwall/gjson"
 	io2 "io"
@@ -14,14 +14,14 @@ var jsonContentTypes = []contenttype.MediaType{
 }
 
 type Json struct {
-	ComposeInitializeNoop[func(accessor.KeyValue) error]
+	ComposeInitializeNoop[func(value.KeyValue) error]
 }
 
 func NewJson() *Json {
 
 	result := &Json{}
 
-	func(Decoder[func(accessor.KeyValue) error]) {}(result)
+	func(Decoder[func(value.KeyValue) error]) {}(result)
 
 	return result
 }
@@ -39,14 +39,14 @@ func (receiver *Json) Source() http_server_component.Component {
 
 func (receiver *Json) Decode(
 	req *http.Request,
-	data func(accessor.KeyValue) error,
-) (func(accessor.KeyValue) error, error) {
+	data func(value.KeyValue) error,
+) (func(value.KeyValue) error, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
 		return nil, err
 	}
 
-	src := accessor.NewGjson(gjson.ParseBytes(bytes))
+	src := value.NewGjson(gjson.ParseBytes(bytes))
 	return data, data(src)
 }

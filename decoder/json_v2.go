@@ -2,7 +2,7 @@ package http_server_decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	accessor "github.com/aeralia/value/value"
+	"github.com/aeralia/value"
 	"github.com/elnormous/contenttype"
 	"github.com/tidwall/gjson"
 	io2 "io"
@@ -31,14 +31,14 @@ func (receiver *JsonV2) Source() http_server_component.Component {
 	return http_server_component.Body
 }
 
-func (receiver *JsonV2) Decode(req *http.Request, data accessor.Settable) (accessor.Settable, error) {
+func (receiver *JsonV2) Decode(req *http.Request, data value.Settable) (value.Settable, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
 		return nil, err
 	}
 
-	src := accessor.NewGjson(gjson.ParseBytes(bytes))
+	src := value.NewGjson(gjson.ParseBytes(bytes))
 
 	err = data.SetValue(src)
 	return data, err

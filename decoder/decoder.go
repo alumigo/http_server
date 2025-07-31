@@ -2,7 +2,7 @@ package http_server_decoder
 
 import (
 	"github.com/aeralia/content_type/content_types"
-	"github.com/aeralia/conversion/conversion"
+	"github.com/aeralia/conversion"
 	"github.com/aeralia/http_server/component"
 	"net/http"
 )

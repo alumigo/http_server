@@ -2,7 +2,7 @@ package http_server_decoder
 
 import (
 	"errors"
-	"github.com/aeralia/conversion/conversion"
+	"github.com/aeralia/conversion"
 	reflection "github.com/aeralia/reflection/value"
 	accessor "github.com/aeralia/value"
 	"github.com/gookit/goutil/arrutil"

@@ -28,7 +28,7 @@ require (
 	github.com/aeralia/wrapper v1.0.0
 	github.com/elnormous/contenttype v1.0.4
 	github.com/goccy/go-json v0.10.5
-	github.com/gookit/goutil v0.7.0
+	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
 	github.com/stretchr/testify v1.10.0
 	github.com/tidwall/gjson v1.18.0

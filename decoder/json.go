@@ -14,14 +14,14 @@ var jsonContentTypes = []contenttype.MediaType{
 }
 
 type Json struct {
-	ComposeInitializeNoop[func(value.KeyValue) error]
+	ComposeInitializeNoop[func(value.KeyValueGetter) error]
 }
 
 func NewJson() *Json {
 
 	result := &Json{}
 
-	func(Decoder[func(value.KeyValue) error]) {}(result)
+	func(Decoder[func(value.KeyValueGetter) error]) {}(result)
 
 	return result
 }
@@ -39,8 +39,8 @@ func (receiver *Json) Source() component.Component {
 
 func (receiver *Json) Decode(
 	req *http.Request,
-	data func(value.KeyValue) error,
-) (func(value.KeyValue) error, error) {
+	data func(value.KeyValueGetter) error,
+) (func(value.KeyValueGetter) error, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {

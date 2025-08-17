@@ -8,7 +8,7 @@ import (
 )
 
 type Query struct {
-	ComposeInitializeNoop[func(value.KeyValue) error]
+	ComposeInitializeNoop[func(value.KeyValueGetter) error]
 	affixes value.Affixes
 }
 
@@ -39,9 +39,9 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Query) Decode(
 	req *http.Request,
-	data func(value.KeyValue) error,
+	data func(value.KeyValueGetter) error,
 ) (
-	func(value.KeyValue) error,
+	func(value.KeyValueGetter) error,
 	error,
 ) {
 

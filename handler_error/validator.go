@@ -2,12 +2,13 @@ package handler_error
 
 import (
 	"context"
+
 	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/errors/result"
 	"github.com/aeralia/http_server/body"
 	"github.com/aeralia/i18n/i18n"
 	"github.com/aeralia/i18n/language"
 	validator_error "github.com/aeralia/validator/errors"
-	"github.com/aeralia/validator/result"
 	"github.com/aeralia/wrapper/wrapper"
 )
 
@@ -54,7 +55,7 @@ func (receiver *Validator) Handle(
 
 func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code], out map[string]any, in validator_error.Error) map[string]any {
 
-	messages := result.Results(in.Translate(handler)).ToMap(".")
+	messages := key_message.Results(in.Translate(handler)).ToMap(".")
 	for key, value := range messages {
 		out[key] = value
 	}
@@ -75,17 +76,17 @@ func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code]
 //	"gogon/validator/handler"
 //)
 //
-//type ValidatorErrorType = data.Error[[]*handler.Result]
+//type ValidatorErrorType = data.Error[[]*handler.Single]
 //
 //type Validation struct {
 //	*body.StdContainer[*ValidatorErrorType]
-//	Get errors2.Get[error, []*handler.Result]
+//	Get errors2.Get[error, []*handler.Single]
 //
-//	//errors2.Handlers[*errors.Validator, []*handler.Result]
+//	//errors2.Handlers[*errors.Validator, []*handler.Single]
 //}
 //
 //func NewValidation(
-//	Get errors2.Get[error, []*handler.Result],
+//	Get errors2.Get[error, []*handler.Single],
 //) *Validation {
 //	return &Validation{
 //		StdContainer: body.NewStdContainer[*ValidatorErrorType](body.NewStruct[*ValidatorErrorType]()),
@@ -110,9 +111,9 @@ func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code]
 //	//	return nil, nil
 //	//}
 //
-//	//Errors, _ := val.RecursiveFlat()
+//	//Messages, _ := val.RecursiveFlat()
 //
-//	//message := errors2.NewAssertedError[*errors.Validator, []*handler.Result](g.Get)
+//	//message := errors2.NewAssertedError[*errors.Validator, []*handler.Single](g.Get)
 //	info := g.Get.Handle(req)
 //
 //	return &ValidatorErrorType{

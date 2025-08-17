@@ -8,7 +8,7 @@ import (
 )
 
 type Header struct {
-	ComposeInitializeNoop[func(value.KeyValue) error]
+	ComposeInitializeNoop[func(value.KeyValueGetter) error]
 }
 
 func NewHeader() (result *Header) {
@@ -29,9 +29,9 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Header) Decode(
 	req *http.Request,
-	data func(value.KeyValue) error,
+	data func(value.KeyValueGetter) error,
 ) (
-	func(value.KeyValue) error,
+	func(value.KeyValueGetter) error,
 	error,
 ) {
 

@@ -74,7 +74,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 	//	reqBody, err := receiver.Get.Request().Handle(req)
 	//	if err != nil {
 	//
-	//		//receiver.ServerResponse.Errors.ResponseErrorHandler(err, writer, r)
+	//		//receiver.ServerResponse.Messages.ResponseErrorHandler(err, writer, r)
 	//		panic(err)
 	//		return err
 	//	}

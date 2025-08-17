@@ -9,13 +9,13 @@ import (
 	"net/http"
 )
 
-type Reflection[Target any, Src accessor.Get] struct {
+type Reflection[Target any, Src accessor.Getter] struct {
 	Decoder[func(Src) error]
 	parsers    []conversion.Convertible
 	reflection reflection.ReflectSettable
 }
 
-func NewReflection[Target any, Src accessor.Get](
+func NewReflection[Target any, Src accessor.Getter](
 	tag string,
 	decoder Decoder[func(Src) error],
 	convertable []conversion.Convertible,

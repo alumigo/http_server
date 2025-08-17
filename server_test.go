@@ -162,7 +162,7 @@ package http_server
 //
 //						return res, nil
 //					},
-//					Errors: []error{
+//					Messages: []error{
 //						&url.Error{},
 //						&http.FullError{},
 //					},
@@ -205,7 +205,7 @@ package http_server
 //
 //						return res, nil
 //					},
-//					Errors: []error{
+//					Messages: []error{
 //						&url.Error{},
 //						&http.FullError{},
 //					},
@@ -247,7 +247,7 @@ package http_server
 //
 //						return res, nil
 //					},
-//					Errors: []error{
+//					Messages: []error{
 //						&url.Error{},
 //						&http.FullError{},
 //					},
@@ -285,7 +285,7 @@ package http_server
 //
 //						return res, nil
 //					},
-//					Errors: []error{
+//					Messages: []error{
 //						&url.Error{},
 //						&http.FullError{},
 //					},

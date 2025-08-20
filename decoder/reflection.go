@@ -2,11 +2,12 @@ package decoder
 
 import (
 	"errors"
+	"net/http"
+
 	"github.com/aeralia/conversion/conversion"
 	reflection "github.com/aeralia/reflection/value"
 	accessor "github.com/aeralia/value/value"
 	"github.com/gookit/goutil/arrutil"
-	"net/http"
 )
 
 type Reflection[Target any, Src accessor.Getter] struct {
@@ -82,7 +83,7 @@ func (this *Reflection[Target, Src]) Decode(req *http.Request, target Target) (T
 	}
 	_, err = this.Decoder.Decode(req, func(s Src) error {
 
-		return reflection.MergeValue(s)
+		return reflection.Set(s)
 	})
 	if err != nil {
 		return target, err

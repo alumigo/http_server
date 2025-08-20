@@ -2,22 +2,27 @@ package handler_error
 
 import (
 	"context"
+	template2 "text/template"
 
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/errors/result"
-	"github.com/aeralia/http_server/body"
+	"github.com/aeralia/errors/handler"
+	"github.com/aeralia/errors/handlers"
+	"github.com/aeralia/i18n/language_mapped"
+	"github.com/aeralia/i18n/translatable"
+	handler2 "github.com/aeralia/validator/errors/handler"
+	"github.com/aeralia/validator/translation"
+	"github.com/aeralia/value/value"
+	"golang.org/x/text/language"
+
 	"github.com/aeralia/i18n/i18n"
 	"github.com/aeralia/i18n/language"
-	validator_error "github.com/aeralia/validator/errors"
-	"github.com/aeralia/wrapper/wrapper"
 )
 
 type Validator struct {
-	languages *i18n_language.Map[i18n.I18n[validator_error.Code]]
+	languages *i18n_language.Map[i18n.I18n[string]]
 }
 
 func NewValidator(
-	languages *i18n_language.Map[i18n.I18n[validator_error.Code]],
+	languages *i18n_language.Map[i18n.I18n[string]],
 ) *Validator {
 
 	return &Validator{
@@ -36,32 +41,102 @@ func (receiver *Validator) Handle(
 	out map[string]any,
 ) (map[string]any, error) {
 
-	validatorError, ok := errors.As[validator_error.Error](in)
-	if !ok {
-		return out, in
-	}
-	errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
-	if ok {
-		lang := errorLanguage.Language()
-		in = errorLanguage.Unwrap()
-		handler := receiver.languages.Get(lang)
-		return receiver.HandleMessage(handler, out, validatorError), nil
+	tmpl := template2.New("")
 
+	templatez := translatable.NewTemplate(tmpl)
+	Types := translatable.NewTypeEn().TranslateValue
+
+	var err error
+	_, err = translation.NewEn(
+		tmpl,
+		Types,
+		translatable.NewValueEn(Types).TranslateValue,
+		templatez.Translate,
+	)
+	if err != nil {
+		panic(err)
 	}
-	handler := receiver.languages.Default()
-	return receiver.HandleMessage(handler, out, validatorError), nil
+
+	tMap := language_mapped.NewLanguageMapped[translatable.Translatable](map[language.Tag]translatable.Translatable{
+		language.English: templatez,
+	}, templatez)
+
+	h := handlers.Handlers{
+		handler.NewToAny(handler2.NewValidator(tMap)),
+		handler.NewToAny(handler2.NewValidatorMap(tMap)),
+		handler.NewToAny(handler2.NewValidators(tMap)),
+	}
+
+	result, err := h.Handle(in, language.English, nil)
+
+	if serializable, ok := result.(value.Serializable); ok {
+		out["error"], _ = serializable.Serialized()
+	} else {
+		out["error"] = result
+	}
+
+	return out, err
+
+	//validatorError, ok := errors.As[validator_error.Error](in)
+	//if !ok {
+	//	return out, in
+	//}
+	//errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
+	//if ok {
+	//	lang := errorLanguage.Language()
+	//	in = errorLanguage.Unwrap()
+	//	handler := receiver.languages.Get(lang)
+	//	return receiver.HandleMessage(handler, out, validatorError), nil
+	//
+	//}
+	//handler := receiver.languages.Default()
+	//return receiver.HandleMessage(handler, out, validatorError), nil
 
 }
 
-func (receiver *Validator) HandleMessage(handler i18n.I18n[validator_error.Code], out map[string]any, in validator_error.Error) map[string]any {
-
-	messages := key_message.Results(in.Translate(handler)).ToMap(".")
-	for key, value := range messages {
-		out[key] = value
-	}
-
-	return out
-}
+//
+//func (receiver *Validator) HandleMessage2(handler i18n.I18n[validator_error.Code], out map[string]any, in validator_error.Error) map[string]any {
+//
+//	messages := key_message.Results(in.Translate(handler)).ToMap(".")
+//	for key, value := range messages {
+//		out[key] = value
+//	}
+//
+//	return out
+//}
+//
+//func (receiver *Validator) Handle2(
+//	ctx context.Context,
+//	in error,
+//	out map[string]any,
+//) (map[string]any, error) {
+//
+//	validatorError, ok := errors.As[validator_error.Error](in)
+//	if !ok {
+//		return out, in
+//	}
+//	errorLanguage, ok := wrapper.Unwraps[body.ErrorLanguage](in)
+//	if ok {
+//		lang := errorLanguage.Language()
+//		in = errorLanguage.Unwrap()
+//		handler := receiver.languages.Get(lang)
+//		return receiver.HandleMessage(handler, out, validatorError), nil
+//
+//	}
+//	handler := receiver.languages.Default()
+//	return receiver.HandleMessage(handler, out, validatorError), nil
+//
+//}
+//
+//func (receiver *Validator) HandleMessage2(handler i18n.I18n[validator_error.Code], out map[string]any, in validator_error.Error) map[string]any {
+//
+//	messages := key_message.Results(in.Translate(handler)).ToMap(".")
+//	for key, value := range messages {
+//		out[key] = value
+//	}
+//
+//	return out
+//}
 
 //
 //import (

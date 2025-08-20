@@ -1,12 +1,13 @@
 package decoder
 
 import (
+	io2 "io"
+	"net/http"
+
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/value/value"
 	"github.com/elnormous/contenttype"
 	"github.com/tidwall/gjson"
-	io2 "io"
-	"net/http"
 )
 
 type JsonV2 struct {
@@ -40,6 +41,6 @@ func (receiver *JsonV2) Decode(req *http.Request, data value.Setter) (value.Sett
 
 	src := value.NewGjson(gjson.ParseBytes(bytes))
 
-	err = data.SetValue(src)
+	err = data.Set(src)
 	return data, err
 }

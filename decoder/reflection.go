@@ -27,7 +27,7 @@ func NewReflection[Target any, Src accessor.Getter](
 
 	{
 		opt = append(opt, reflection.OptTypeGeneric[Target]())
-		opt = append(opt, reflection.OptStructTagIterator(tag))
+		opt = append(opt, reflection.OptStructTagList(tag))
 		opt = append(opt, reflection.OptConversion(convertable))
 		reflect, err := reflection.Auto[reflection.ReflectSettable](reflection.Opts(opt).ToOption())
 

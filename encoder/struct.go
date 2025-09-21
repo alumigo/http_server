@@ -29,20 +29,20 @@ func NewReflection[Target any](
 	}
 
 	var err error
-	result.body, err = value.Auto[value.ReflectSettable](value.Opts{
+	result.body, err = value.Auto[value.ReflectSettable](value.ConfigFns{
 		value.OptTypeGeneric[Target](),
-		value.OptStructTagList(bodyTag),
-		value.OptConversion(parser),
-		value.OptStructTagOmission(omissionTag),
+		value.CnfStructTagList(bodyTag),
+		value.CnfConversion(parser),
+		value.CnfStructTagOmission(omissionTag),
 	}.ToOption())
 	if err != nil {
 		panic(err)
 	}
-	result.header, err = value.Auto[value.ReflectSettable](value.Opts{
+	result.header, err = value.Auto[value.ReflectSettable](value.ConfigFns{
 		value.OptTypeGeneric[Target](),
-		value.OptStructTagList(headerTag),
-		value.OptConversion(parser),
-		value.OptStructTagOmission(omissionTag),
+		value.CnfStructTagList(headerTag),
+		value.CnfConversion(parser),
+		value.CnfStructTagOmission(omissionTag),
 	}.ToOption())
 	if err != nil {
 		panic(err)

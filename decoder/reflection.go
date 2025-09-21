@@ -20,16 +20,16 @@ func NewReflection[Target any, Src accessor.Getter](
 	tag string,
 	decoder Decoder[func(Src) error],
 	convertable []conversion.Convertible,
-	opt ...reflection.Opt,
+	opt ...reflection.ConfigFn,
 ) *Reflection[Target, Src] {
 
 	convertable = arrutil.CloneSlice(convertable)
 
 	{
 		opt = append(opt, reflection.OptTypeGeneric[Target]())
-		opt = append(opt, reflection.OptStructTagList(tag))
-		opt = append(opt, reflection.OptConversion(convertable))
-		reflect, err := reflection.Auto[reflection.ReflectSettable](reflection.Opts(opt).ToOption())
+		opt = append(opt, reflection.CnfStructTagList(tag))
+		opt = append(opt, reflection.CnfConversion(convertable))
+		reflect, err := reflection.Auto[reflection.ReflectSettable](reflection.ConfigFns(opt).ToOption())
 
 		if err != nil {
 			panic(err)
@@ -37,12 +37,12 @@ func NewReflection[Target any, Src accessor.Getter](
 		value := reflect.Get()
 		if containers, ok := value.(conversion.Containers); ok {
 
-			opt = append([]reflection.Opt{reflection.OptConversion(containers.Convertibles())}, opt...)
+			opt = append([]reflection.ConfigFn{reflection.CnfConversion(containers.Convertibles())}, opt...)
 		}
 	}
 
 	reflect, err := reflection.Auto[reflection.ReflectSettable](
-		reflection.Opts(opt).ToOption(),
+		reflection.ConfigFns(opt).ToOption(),
 	)
 	if err != nil {
 		panic(err)

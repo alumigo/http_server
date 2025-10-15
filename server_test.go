@@ -178,7 +178,7 @@ package http_server
 //				requestBody := &SimpleReq{
 //					data: "title",
 //				}
-//				data, err := json.Marshal(requestBody)
+//				data, err := json.Assign(requestBody)
 //				assert.NoError(t, err)
 //				return strings.NewReader(string(data)), "application/json"
 //			},

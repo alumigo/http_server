@@ -29,7 +29,7 @@ func NewReflection[Target any](
 	}
 
 	var err error
-	result.body, err = value.Auto[value.ReflectSettable](value.ConfigFns{
+	result.body, err = value.NewContainer[value.ReflectSettable](value.ConfigFns{
 		value.OptTypeGeneric[Target](),
 		value.CnfStructTagList(bodyTag),
 		value.CnfConversion(parser),
@@ -38,7 +38,7 @@ func NewReflection[Target any](
 	if err != nil {
 		panic(err)
 	}
-	result.header, err = value.Auto[value.ReflectSettable](value.ConfigFns{
+	result.header, err = value.NewContainer[value.ReflectSettable](value.ConfigFns{
 		value.OptTypeGeneric[Target](),
 		value.CnfStructTagList(headerTag),
 		value.CnfConversion(parser),

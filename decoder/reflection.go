@@ -29,7 +29,7 @@ func NewReflection[Target any, Src accessor.Getter](
 		opt = append(opt, reflection.OptTypeGeneric[Target]())
 		opt = append(opt, reflection.CnfStructTagList(tag))
 		opt = append(opt, reflection.CnfConversion(convertable))
-		reflect, err := reflection.Auto[reflection.ReflectSettable](reflection.ConfigFns(opt).ToOption())
+		reflect, err := reflection.NewContainer[reflection.ReflectSettable](reflection.ConfigFns(opt).ToOption())
 
 		if err != nil {
 			panic(err)
@@ -41,7 +41,7 @@ func NewReflection[Target any, Src accessor.Getter](
 		}
 	}
 
-	reflect, err := reflection.Auto[reflection.ReflectSettable](
+	reflect, err := reflection.NewContainer[reflection.ReflectSettable](
 		reflection.ConfigFns(opt).ToOption(),
 	)
 	if err != nil {

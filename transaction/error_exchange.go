@@ -1,4 +1,4 @@
-package exchange
+package transaction
 
 import (
 	"github.com/aeralia/http_server/handleable"
@@ -6,10 +6,10 @@ import (
 	"github.com/aeralia/http_server/response"
 )
 
-//type ErrorExchange[Req error, Res any] interface {
-//	Decoders() []decoder.Decoder[Req]
+//type ErrorExchange[StdRequest error, Res any] interface {
+//	Decoders() []decoder.Decoder[StdRequest]
 //	Response() response.Response[Res]
-//	Handle(context.Context, Req, Res) (Res, error)
+//	Handle(context.Context, StdRequest, Res) (Res, error)
 //}
 
 type ErrorExchange[Req error, Res any] interface {

@@ -1,4 +1,4 @@
-package exchange
+package transaction
 
 import (
 	"github.com/aeralia/errors/errors"

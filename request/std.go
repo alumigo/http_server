@@ -1,36 +1,35 @@
 package request
 
 import (
+	"net/http"
+
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/aeralia/http_server/decoders"
 	"github.com/samber/lo"
-	"net/http"
 )
 
-type StdOption[Data any] struct {
+type OptRequest[Data any] struct {
 	Method   string
 	Path     string
 	Body     factory.Factory[Data]
 	Decoders []decoder.Decoder[Data]
 }
 
-type Std[Data any] struct {
-	method string
-	path   string
-	body   factory.Factory[Data]
-	//decoders       []decoder.Decoder[Data]
-	decoders *decoders.Cached[Data]
-	//acceptable     *decoder.Acceptable[Data]
+type StdRequest[Data any] struct {
+	method         string
+	path           string
+	body           factory.Factory[Data]
+	decoders       *decoders.Cached[Data]
 	hasBodyDecoder bool
 }
 
-func NewStd[Data any](
-	option StdOption[Data],
-) *Std[Data] {
+func NewRequestOpt[Data any](
+	option OptRequest[Data],
+) *StdRequest[Data] {
 
-	return NewStdParam[Data](
+	return NewRequest[Data](
 		option.Method,
 		option.Path,
 		option.Body,
@@ -38,14 +37,14 @@ func NewStd[Data any](
 	)
 }
 
-func NewStdParam[Data any](
+func NewRequest[Data any](
 	method string,
 	path string,
 	body factory.Factory[Data],
 	decoders []decoder.Decoder[Data],
-) *Std[Data] {
+) *StdRequest[Data] {
 
-	result := &Std[Data]{}
+	result := &StdRequest[Data]{}
 	result.SetBody(body)
 	result.SetDecoders(decoders)
 	result.SetPath(path)
@@ -53,7 +52,7 @@ func NewStdParam[Data any](
 	return result
 }
 
-func (receiver *Std[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
+func (receiver *StdRequest[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
 
 	data := receiver.Body()
 	for _, Decoder := range Decoders {
@@ -69,42 +68,42 @@ func (receiver *Std[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
 
 }
 
-func (receiver *Std[Data]) Decoders() []decoder.Decoder[Data] {
+func (receiver *StdRequest[Data]) Decoders() []decoder.Decoder[Data] {
 
 	return receiver.decoders.Decoders()
 }
 
-func (receiver *Std[Data]) SetBody(body factory.Factory[Data]) {
+func (receiver *StdRequest[Data]) SetBody(body factory.Factory[Data]) {
 
 	receiver.body = body
 }
 
-func (receiver *Std[Data]) Body() Data {
+func (receiver *StdRequest[Data]) Body() Data {
 
 	return receiver.body.New()
 }
 
-func (receiver *Std[Body]) SetMethod(method string) {
+func (receiver *StdRequest[Body]) SetMethod(method string) {
 
 	receiver.method = method
 }
 
-func (receiver *Std[Body]) Method() string {
+func (receiver *StdRequest[Body]) Method() string {
 
 	return receiver.method
 }
 
-func (receiver *Std[Body]) SetPath(path string) {
+func (receiver *StdRequest[Body]) SetPath(path string) {
 
 	receiver.path = path
 }
 
-func (receiver *Std[Body]) Path() string {
+func (receiver *StdRequest[Body]) Path() string {
 
 	return receiver.path
 }
 
-func (receiver *Std[Req]) Handle(req *http.Request) (result Req, err error) {
+func (receiver *StdRequest[Req]) Handle(req *http.Request) (result Req, err error) {
 
 	result = receiver.Body()
 

@@ -2,13 +2,13 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/value"
+	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
 	"net/http"
 )
 
 type Header struct {
-	ComposeInitializeNoop[func(value.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.KeyValueGetter) error]
 }
 
 func NewHeader() (result *Header) {
@@ -29,12 +29,12 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Header) Decode(
 	req *http.Request,
-	data func(value.KeyValueGetter) error,
+	data func(container.KeyValueGetter) error,
 ) (
-	func(value.KeyValueGetter) error,
+	func(container.KeyValueGetter) error,
 	error,
 ) {
 
-	accessors := value.NewHeader(req.Header)
+	accessors := container.NewHeader(req.Header)
 	return data, data(accessors)
 }

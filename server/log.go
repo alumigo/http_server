@@ -2,18 +2,19 @@ package server
 
 import (
 	"fmt"
-	"github.com/aeralia/http_server/exchange"
 	"strings"
+
+	"github.com/aeralia/http_server/transaction"
 )
 
-func Log(callback func(...any), transactions []exchange.Exchange[any, any]) {
+func Log(callback func(...any), transactions []transaction.Exchange[any, any]) {
 
 	for _, t := range transactions {
 		LogTransaction(callback, t)
 	}
 }
 
-func LogTransaction(callback func(...any), transaction exchange.Exchange[any, any]) {
+func LogTransaction(callback func(...any), transaction transaction.Exchange[any, any]) {
 
 	req := transaction.Request()
 	res := transaction.Response()

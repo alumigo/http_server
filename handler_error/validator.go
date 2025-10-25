@@ -10,7 +10,7 @@ import (
 	"github.com/aeralia/i18n/translatable"
 	handler2 "github.com/aeralia/validator/errors/handler"
 	"github.com/aeralia/validator/translation"
-	"github.com/aeralia/value/value"
+	"github.com/aeralia/value/container"
 	"golang.org/x/text/language"
 
 	"github.com/aeralia/i18n/i18n"
@@ -69,7 +69,7 @@ func (receiver *Validator) Handle(
 
 	result, err := h.Handle(in, language.English, nil)
 
-	if serializable, ok := result.(value.Serializable); ok {
+	if serializable, ok := result.(container.Serializable); ok {
 		out["error"], _ = serializable.Serialized()
 	} else {
 		out["error"] = result

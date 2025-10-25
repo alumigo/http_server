@@ -1,7 +1,9 @@
-package exchange
+package transaction
 
 import (
 	"context"
+	"net/http"
+
 	encoder2 "github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/handleable"
 	"github.com/aeralia/http_server/handler"
@@ -10,71 +12,54 @@ import (
 	container3 "github.com/aeralia/http_server/request/container"
 	"github.com/aeralia/http_server/response"
 	"github.com/aeralia/http_server/response/container"
-	"net/http"
 )
 
-type StdExchangeOption[Req any, Res any] struct {
+type OptTransaction[Req any, Res any] struct {
 	Response response.Response[Res]
 	Request  request.Request[Req]
 	Handler  handler.Handler[Req, Res]
 }
 
-type StdExchange[Req any, Res any] struct {
+type StdTransaction[Req any, Res any] struct {
 	container.ResponseContainer[response.Response[Res]]
-	//request request.Request[Req]
+	//request request.Request[StdRequest]
 	container3.RequestContainer[request.Request[Req]]
-	//handler handler.Handler[Req, Res]
+	//handler handler.Handler[StdRequest, Res]
 	container2.HandlerContainer[Req, Res]
 }
 
-func NewStdExchange[Req any, Res any](
-	option StdExchangeOption[Req, Res],
-) *StdExchange[Req, Res] {
+func NewTransactionOpt[Req any, Res any](
+	option OptTransaction[Req, Res],
+) *StdTransaction[Req, Res] {
 
-	return NewStdExchangeParameter(option.Request, option.Response, option.Handler)
+	return NewTransaction(option.Request, option.Response, option.Handler)
 }
 
-func NewStdExchangeParameter[Req any, Res any](
+func NewTransaction[Req any, Res any](
 	req request.Request[Req],
 	res response.Response[Res],
 	handler func(context.Context, Req, Res) (Res, error),
 
-) *StdExchange[Req, Res] {
+) *StdTransaction[Req, Res] {
 
-	return &StdExchange[Req, Res]{
+	return &StdTransaction[Req, Res]{
 		ResponseContainer: container.NewStdResponseContainer(res),
-		//request:           req,
-		RequestContainer: container3.NewStdRequestContainer(req),
-		HandlerContainer: container2.NewStdHandlerContainer(handler),
+		RequestContainer:  container3.NewStdRequestContainer(req),
+		HandlerContainer:  container2.NewStdHandlerContainer(handler),
 	}
 }
 
-//func (receiver *StdExchange[Req, Res]) SetResponse(res response.Response[Res]) {
-//
-//	receiver.response = res
-//}
+func NewTransactionAny[Req any, Res any](
+	req request.Request[Req],
+	res response.Response[Res],
+	handler func(context.Context, Req, Res) (Res, error),
 
-//func (receiver *StdExchange[Req, Res]) SetRequest(req request.Request[Req]) {
-//
-//	receiver.request = req
-//}
-//
-//func (receiver *StdExchange[Req, Res]) Request() request.Request[Req] {
-//
-//	return receiver.request
-//}
+) *Any[Req, Res] {
 
-//func (receiver *StdExchange[Req, Res]) SetHandler(handler handler.Handler[Req, Res]) {
-//
-//	receiver.handler = handler
-//}
-//
-//func (receiver *StdExchange[Req, Res]) Handler() handler.Handler[Req, Res] {
-//
-//	return receiver.handler
-//}
+	return NewToAny[Req, Res](NewTransaction(req, res, handler))
+}
 
-func (receiver *StdExchange[Req, Res]) Handle(h handleable.Handleable) error {
+func (receiver *StdTransaction[Req, Res]) Handle(h handleable.Handleable) error {
 
 	reqDefinition := receiver.RequestContainer.Request()
 	reqHttp := h.Request()

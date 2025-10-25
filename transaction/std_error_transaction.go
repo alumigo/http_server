@@ -1,4 +1,4 @@
-package exchange
+package transaction
 
 import (
 	encoder2 "github.com/aeralia/http_server/encoder"
@@ -11,33 +11,33 @@ import (
 )
 
 //type responseContainer[Res any] response_container.ResponseContainer[Res]
-//type decoderContainers[Req any] decoders_container.DecodersContainer[Req]
-//type handlerContainer[Req error, Res any] handler_error_container.HandlerErrorContainerContainer[Req, Res]
+//type decoderContainers[StdRequest any] decoders_container.DecodersContainer[StdRequest]
+//type handlerContainer[StdRequest error, Res any] handler_error_container.HandlerErrorContainerContainer[StdRequest, Res]
 
 // StdErrorExchangeOption defines configuration options for initializing a StdErrorExchange instance.
 // It specifies decoders, a response handler, and a request-response handler function.
-//type StdErrorExchangeOption[Req error, Res any] struct {
-//	//Decoders []decoder.Decoder[Req]
-//	Request  request.RequestError[Req]
+//type StdErrorExchangeOption[StdRequest error, Res any] struct {
+//	//Decoders []decoder.Decoder[StdRequest]
+//	Request  request.RequestError[StdRequest]
 //	Response response.Response[Res]
-//	Handler  handler.Handler[Req, Res]
+//	Handler  handler.Handler[StdRequest, Res]
 //}
 
 // StdErrorExchange represents a generic structure for handling error requests and responses in a standardized manner.
 // It combines response management, decoder handling, and request-response processing functionality.
 type StdErrorExchange[Req error, Res any] struct {
 	container.ResponseContainer[response.Response[Res]]
-	//container2.DecodersContainer[Req]
+	//container2.DecodersContainer[StdRequest]
 	container3.RequestContainer[request.RequestError[Req]]
-	//DecodersContainer[Req]
+	//DecodersContainer[StdRequest]
 	handler.Handler[Req, Res]
 	priority int
 }
 
 // NewStdErrorExchange initializes and returns a new StdErrorExchange instance using the specified option configuration.
-//func NewStdErrorExchange[Req error, Res any](
-//	option StdErrorExchangeOption[Req, Res],
-//) *StdErrorExchange[Req, Res] {
+//func NewStdErrorExchange[StdRequest error, Res any](
+//	option StdErrorExchangeOption[StdRequest, Res],
+//) *StdErrorExchange[StdRequest, Res] {
 //
 //	return NewStdErrorExchangeParameter(option.Request, option.Response, option.Handler)
 //}

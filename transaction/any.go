@@ -1,4 +1,4 @@
-package exchange
+package transaction
 
 import (
 	"github.com/aeralia/http_server/request"
@@ -9,7 +9,7 @@ type Any[Req any, Res any] struct {
 	Exchange[Req, Res]
 }
 
-func NewAny[Req any, Res any](subject Exchange[Req, Res]) *Any[Req, Res] {
+func NewToAny[Req any, Res any](subject Exchange[Req, Res]) *Any[Req, Res] {
 	return &Any[Req, Res]{
 		Exchange: subject,
 	}

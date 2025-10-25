@@ -1,4 +1,4 @@
-package exchange
+package transaction
 
 type ExpectedError[Req any, Res any] struct {
 	Exchange[Req, Res]

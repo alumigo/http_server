@@ -1,8 +1,9 @@
-package exchange
+package transaction
 
 import (
-	"github.com/aeralia/http_server/handleable"
 	"sort"
+
+	"github.com/aeralia/http_server/handleable"
 )
 
 type ErrorHandler[Req any, Res any] struct {
@@ -47,7 +48,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 
 	for _, handler := range receiver.errorHandler {
 
-		//trx := NewStdExchangeParameter(
+		//trx := NewTransaction(
 		//	request.NewStdParam[error](method, path, Body, handler.Decoders()),
 		//	handler.Response(),
 		//	handler.Handle,

@@ -6,15 +6,15 @@ package request
 //	"net/http"
 //)
 //
-//type StdHandler[Req any] struct {
-//	Request[Req]
-//	acceptable *decoder.Acceptable[Req]
+//type StdHandler[StdRequest any] struct {
+//	Request[StdRequest]
+//	acceptable *decoder.Acceptable[StdRequest]
 //}
 //
-//func NewStdHandler[Req any](
-//	request Request[Req],
-//) (result *StdHandler[Req]) {
-//	result = &StdHandler[Req]{}
+//func NewStdHandler[StdRequest any](
+//	request Request[StdRequest],
+//) (result *StdHandler[StdRequest]) {
+//	result = &StdHandler[StdRequest]{}
 //
 //	result.Request = request
 //	//result.parsers = parsers
@@ -33,18 +33,18 @@ package request
 //		//}
 //		//}
 //
-//		result.acceptable = decoder.NewAcceptable[Req](decoders)
+//		result.acceptable = decoder.NewAcceptable[StdRequest](decoders)
 //	}
 //
 //	return
 //}
 //
-////func (receiver *StdHandler[Req]) NewBody() Req {
+////func (receiver *StdHandler[StdRequest]) NewBody() StdRequest {
 ////
 ////	return receiver.Request.Body()
 ////}
 //
-//func (receiver *StdHandler[Req]) Handle(req *http.Request) (Req, error) {
+//func (receiver *StdHandler[StdRequest]) Handle(req *http.Request) (StdRequest, error) {
 //
 //	data := receiver.Body()
 //

@@ -49,7 +49,7 @@ func (receiver Any[Req]) Unwrap() any {
 	return receiver.Response
 }
 
-//func (receiver Any[Req]) Unwrap(a errorx.Unwrapper) Base {
+//func (receiver Any[Req]) Unwrap(a errorx.Unwrapper) optionFn {
 //
 //	return receiver.Request
 //}

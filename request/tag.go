@@ -8,7 +8,7 @@ package request
 //)
 //
 //type tag[Data any] struct {
-//	request *Std[Data]
+//	request *StdRequest[Data]
 //}
 //
 //func NewTag[Data any](
@@ -21,7 +21,7 @@ package request
 //) *tag[Data] {
 //
 //	return &tag[Data]{
-//		request: NewStdParam(method, path, body, decoders),
+//		request: NewRequest(method, path, body, decoders),
 //	}
 //}
 //

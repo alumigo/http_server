@@ -1,12 +1,12 @@
 package decoder
 
 import (
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/value"
-	"github.com/elnormous/contenttype"
-	"github.com/tidwall/gjson"
 	io2 "io"
 	"net/http"
+
+	"github.com/aeralia/http_server/component"
+	"github.com/aeralia/value/container"
+	"github.com/elnormous/contenttype"
 )
 
 var jsonContentTypes = []contenttype.MediaType{
@@ -14,14 +14,14 @@ var jsonContentTypes = []contenttype.MediaType{
 }
 
 type Json struct {
-	ComposeInitializeNoop[func(value.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.KeyValueGetter) error]
 }
 
 func NewJson() *Json {
 
 	result := &Json{}
 
-	func(Decoder[func(value.KeyValueGetter) error]) {}(result)
+	func(Decoder[func(container.KeyValueGetter) error]) {}(result)
 
 	return result
 }
@@ -39,14 +39,17 @@ func (receiver *Json) Source() component.Component {
 
 func (receiver *Json) Decode(
 	req *http.Request,
-	data func(value.KeyValueGetter) error,
-) (func(value.KeyValueGetter) error, error) {
+	data func(container.KeyValueGetter) error,
+) (func(container.KeyValueGetter) error, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
 		return nil, err
 	}
 
-	src := value.NewGjson(gjson.ParseBytes(bytes))
+	src, err := container.NewJson(bytes)
+	if err != nil {
+		return nil, err
+	}
 	return data, data(src)
 }

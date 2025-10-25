@@ -52,7 +52,7 @@ package http_server
 //		decoder.NewPathDefault(chi2.PathExtractor),
 //	}
 //
-//	Encoders := []encoder.Base{
+//	Encoders := []encoder.optionFn{
 //		encoder.NewJson(),
 //		&encoder.String{},
 //	}

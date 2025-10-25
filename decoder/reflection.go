@@ -5,15 +5,16 @@ import (
 	"net/http"
 
 	"github.com/aeralia/conversion/conversion"
-	reflection "github.com/aeralia/reflection/value"
-	accessor "github.com/aeralia/value/value"
+	reflection "github.com/aeralia/reflection/container"
+	reflection2 "github.com/aeralia/reflection/reflection"
+	accessor "github.com/aeralia/value/container"
 	"github.com/gookit/goutil/arrutil"
 )
 
 type Reflection[Target any, Src accessor.Getter] struct {
 	Decoder[func(Src) error]
 	parsers    []conversion.Convertible
-	reflection reflection.ReflectSettable
+	reflection reflection.Assign
 }
 
 func NewReflection[Target any, Src accessor.Getter](
@@ -26,24 +27,35 @@ func NewReflection[Target any, Src accessor.Getter](
 	convertable = arrutil.CloneSlice(convertable)
 
 	{
-		opt = append(opt, reflection.OptTypeGeneric[Target]())
+		//opt = append(opt, reflection.OptTypeGeneric[Target]())
 		opt = append(opt, reflection.CnfStructTagList(tag))
 		opt = append(opt, reflection.CnfConversion(convertable))
-		reflect, err := reflection.NewContainer[reflection.ReflectSettable](reflection.ConfigFns(opt).ToOption())
+		reflect, ok, err := reflection.NewAssign(
+			reflection.NewOption(reflection.OptTypeGeneric[Target]()).ReflectType(),
+			reflection.NewConfig(opt...),
+			//reflection.ConfigFns(opt).ToOption(),
+		)
 
 		if err != nil {
 			panic(err)
 		}
-		value := reflect.Get()
+		if !ok {
+			panic(ok)
+		}
+		value := reflect.NewAddressableValue().Interface()
 		if containers, ok := value.(conversion.Containers); ok {
 
 			opt = append([]reflection.ConfigFn{reflection.CnfConversion(containers.Convertibles())}, opt...)
 		}
 	}
 
-	reflect, err := reflection.NewContainer[reflection.ReflectSettable](
-		reflection.ConfigFns(opt).ToOption(),
+	reflect, ok, err := reflection.NewAssign(
+		reflection.NewOption(reflection.OptTypeGeneric[Target]()).ReflectType(),
+		reflection.NewConfig(opt...),
 	)
+	if !ok {
+		panic(ok)
+	}
 	if err != nil {
 		panic(err)
 	}
@@ -67,7 +79,7 @@ func (this *Reflection[Target, Src]) Unwrap() any {
 	return this.Decoder
 }
 
-func (this *Reflection[Target, Src]) Reflection() reflection.ReflectValue {
+func (this *Reflection[Target, Src]) Reflection() reflection.Assign {
 
 	return this.reflection
 }
@@ -76,20 +88,22 @@ func (this *Reflection[Target, Src]) Decode(req *http.Request, target Target) (T
 
 	var err error
 
-	reflection := this.reflection.Clone().(reflection.ReflectSettable)
-	err = reflection.Set(target)
-	if err != nil {
-		return target, err
-	}
+	rValue := reflection2.AddressableOf(target)
+
+	//reflection := this.reflection.Clone().(reflection.ReflectSettable)
+	//err = reflection.Set(target)
+	//if err != nil {
+	//	return target, err
+	//}
 	_, err = this.Decoder.Decode(req, func(s Src) error {
 
-		return reflection.Set(s)
+		return this.reflection.Set(rValue, s)
 	})
 	if err != nil {
 		return target, err
 	}
 
-	asserted, ok := reflection.Get().(Target)
+	asserted, ok := rValue.Interface().(Target)
 	if !ok {
 		return target, errors.New("TODO assigned value is not Target")
 	}

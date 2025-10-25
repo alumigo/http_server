@@ -5,9 +5,8 @@ import (
 	"net/http"
 
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/value"
+	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
-	"github.com/tidwall/gjson"
 )
 
 type JsonV2 struct {
@@ -32,14 +31,17 @@ func (receiver *JsonV2) Source() component.Component {
 	return component.Body
 }
 
-func (receiver *JsonV2) Decode(req *http.Request, data value.Setter) (value.Setter, error) {
+func (receiver *JsonV2) Decode(req *http.Request, data container.Setter) (container.Setter, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
 		return nil, err
 	}
 
-	src := value.NewGjson(gjson.ParseBytes(bytes))
+	src, err := container.NewJson(bytes)
+	if err != nil {
+		return nil, err
+	}
 
 	err = data.Set(src)
 	return data, err

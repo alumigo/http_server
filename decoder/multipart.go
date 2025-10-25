@@ -2,7 +2,7 @@ package decoder
 
 import (
 	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/value"
+	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
 	"github.com/samber/lo"
 	"net/http"
@@ -26,9 +26,9 @@ var multipartContentTypes = []contenttype.MediaType{
 }
 
 type Multipart struct {
-	ComposeInitializeNoop[func(value.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.KeyValueGetter) error]
 
-	Affixes   value.Affixes
+	Affixes   container.Affixes
 	MaxMemory int64
 }
 
@@ -62,8 +62,8 @@ func (receiver *Multipart) Source() component.Component {
 
 func (receiver *Multipart) Decode(
 	req *http.Request,
-	data func(value.KeyValueGetter) error,
-) (func(value.KeyValueGetter) error, error) {
+	data func(container.KeyValueGetter) error,
+) (func(container.KeyValueGetter) error, error) {
 
 	err := req.ParseMultipartForm(receiver.MaxMemory)
 
@@ -80,7 +80,7 @@ func (receiver *Multipart) Decode(
 		maps[key] = append(maps[key], lo.ToAnySlice(values)...)
 	}
 
-	accessors := value.FromFormValue(receiver.Affixes, maps)
+	accessors := container.FromFormValue(receiver.Affixes, maps)
 
 	return data, data(accessors)
 

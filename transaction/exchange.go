@@ -1,10 +1,11 @@
-package exchange
+package transaction
 
 import (
+	"net/http"
+
 	"github.com/aeralia/http_server/handleable"
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
-	"net/http"
 )
 
 type Exchange[Req any, Res any] interface {
@@ -13,7 +14,7 @@ type Exchange[Req any, Res any] interface {
 	Handle(handleable.Handleable) error
 }
 
-type ExpectedErrors /*[Req any, Res any]*/ interface {
+type ExpectedErrors /*[StdRequest any, Res any]*/ interface {
 	Errors() []error
 }
 
@@ -23,9 +24,9 @@ type Base interface {
 	Handle(http.ResponseWriter, *http.Request) error
 }
 
-//type MutatorRequestTransaction[Req error, Res any] interface {
-//	MutatorRequest[Req]
-//	Exchange[Req, Res]
+//type MutatorRequestTransaction[StdRequest error, Res any] interface {
+//	MutatorRequest[StdRequest]
+//	Exchange[StdRequest, Res]
 //}
 
 type MutatorRequest[Req any] interface {

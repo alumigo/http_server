@@ -3,13 +3,13 @@ package http_server
 import "github.com/aeralia/http_server/exchange"
 
 type Server struct {
-	handlers     []exchange.Exchange[any, any]
-	errorHandler []exchange.Error[error]
+	handlers     []transaction.Exchange[any, any]
+	errorHandler []transaction.Error[error]
 }
 
 func NewServer(
-	transactions []exchange.Exchange[any, any],
-	errorHandler []exchange.Error[error],
+	transactions []transaction.Exchange[any, any],
+	errorHandler []transaction.Error[error],
 ) *Server {
 
 	result := &Server{
@@ -24,12 +24,12 @@ func NewServer(
 	return result
 }
 
-func (server *Server) Handlers() []exchange.Exchange[any, any] {
+func (server *Server) Handlers() []transaction.Exchange[any, any] {
 
 	return server.handlers
 }
 
-func (server *Server) Append(trx exchange.Exchange[any, any]) {
+func (server *Server) Append(trx transaction.Exchange[any, any]) {
 
 	//withError := exchange.NewErrorHandler[any, any](trx, server.errorHandler)
 	//server.handlers = append(server.handlers, withError)

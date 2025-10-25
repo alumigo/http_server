@@ -2,6 +2,7 @@ package encoder
 
 import (
 	"errors"
+
 	"github.com/aeralia/content_type/content_types"
 	"github.com/elnormous/contenttype"
 )

@@ -79,7 +79,7 @@ func (this *Reflection[Target, Src]) Unwrap() any {
 	return this.Decoder
 }
 
-func (this *Reflection[Target, Src]) Reflection() reflection.Assign {
+func (this *Reflection[Target, Src]) Schema() reflection.Assign {
 
 	return this.reflection
 }

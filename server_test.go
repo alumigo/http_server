@@ -150,7 +150,7 @@ package http_server
 //				Summary:     "full",
 //				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
 //				Response: &response.Struct[SimpleReq, SimpleRes]{
-//					Definition: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
+//					Schema: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
 //					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //						res := SimpleRes{
@@ -193,7 +193,7 @@ package http_server
 //				Summary:     "full",
 //				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
 //				Response: &response.Struct[SimpleReq, SimpleRes]{
-//					Definition: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
+//					Schema: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
 //					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //						res := SimpleRes{
@@ -234,7 +234,7 @@ package http_server
 //				Summary:     "full",
 //				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
 //				Response: &response.Struct[SimpleReq, SimpleRes]{
-//					Definition: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
+//					Schema: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
 //					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //
@@ -272,7 +272,7 @@ package http_server
 //				Summary:     "full",
 //				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
 //				Response: &response.Struct[SimpleReq, SimpleRes]{
-//					Definition: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
+//					Schema: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
 //					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //

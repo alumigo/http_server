@@ -1,4 +1,4 @@
-package transaction
+package transaction_error
 
 import (
 	encoder2 "github.com/aeralia/http_server/encoder"
@@ -43,7 +43,7 @@ type StdErrorExchange[Req error, Res any] struct {
 //}
 
 // NewStdErrorExchangeParameter creates a new StdErrorExchange instance with the provided decoders, response, and handler.
-func NewStdErrorExchange[Req error, Res any](
+func NewStdErrorExchange[Req error, Res any /*, Err error*/](
 	priority int,
 	decoders request.RequestError[Req],
 	res response.Response[Res],
@@ -64,6 +64,7 @@ func (receiver *StdErrorExchange[Req, Res]) Priority() int {
 }
 
 func (receiver *StdErrorExchange[Req, Res]) Handle(h handleable.HandleableErrorGetter[Req]) error {
+	//func (receiver *StdErrorExchange[Req, Res]) Handle(err Err, res http.ResponseWriter, req *http.Request) error {
 
 	data, err := receiver.RequestContainer.Request().Handle(h.Error(), h.Request())
 	if err != nil {

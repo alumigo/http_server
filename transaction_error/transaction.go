@@ -1,4 +1,4 @@
-package transaction
+package transaction_error
 
 import (
 	"github.com/aeralia/http_server/handleable"
@@ -12,9 +12,10 @@ import (
 //	Handle(context.Context, StdRequest, Res) (Res, error)
 //}
 
-type ErrorExchange[Req error, Res any] interface {
+type ErrorExchange[Req error, Res any /*, Err error*/] interface {
 	Request() request.RequestError[Req]
 	Response() response.Response[Res]
 	Handle(handleable.HandleableErrorGetter[Req]) error
+	//Handle(Err, http.ResponseWriter, *http.Request) error
 	Priority() int
 }

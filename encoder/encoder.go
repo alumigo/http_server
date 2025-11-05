@@ -2,7 +2,10 @@ package encoder
 
 import (
 	"context"
+
 	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/http_server/component"
+	schema2 "github.com/aeralia/value/schema"
 	"github.com/elnormous/contenttype"
 
 	"net/http"
@@ -13,6 +16,11 @@ type Encoders[Type any] []Encoder[Type]
 type Encoder[Type any] interface {
 	content_types.ContentTypesGetter
 	Encode(Parameter[Type]) error
+}
+
+type Schema /*[Type any] */ interface {
+	//Encoder[Type]
+	Schema() map[component.Component]schema2.Schema
 }
 
 type Base[Type any] interface {

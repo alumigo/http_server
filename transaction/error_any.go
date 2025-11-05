@@ -4,13 +4,14 @@ import (
 	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/http_server/handleable"
 	"github.com/aeralia/http_server/response"
+	"github.com/aeralia/http_server/transaction_error"
 )
 
 type ErrorAny[Req error, Res any] struct {
-	ErrorExchange[Req, Res]
+	transaction_error.ErrorExchange[Req, Res]
 }
 
-func NewErrorAny[Req error, Res any](exchange ErrorExchange[Req, Res]) *ErrorAny[Req, Res] {
+func NewErrorAny[Req error, Res any](exchange transaction_error.ErrorExchange[Req, Res]) *ErrorAny[Req, Res] {
 	return &ErrorAny[Req, Res]{
 		ErrorExchange: exchange,
 	}

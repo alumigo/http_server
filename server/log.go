@@ -7,14 +7,14 @@ import (
 	"github.com/aeralia/http_server/transaction"
 )
 
-func Log(callback func(...any), transactions []transaction.Exchange[any, any]) {
+func Log(callback func(...any), transactions []transaction.Transaction[any, any]) {
 
 	for _, t := range transactions {
 		LogTransaction(callback, t)
 	}
 }
 
-func LogTransaction(callback func(...any), transaction transaction.Exchange[any, any]) {
+func LogTransaction(callback func(...any), transaction transaction.Transaction[any, any]) {
 
 	req := transaction.Request()
 	res := transaction.Response()

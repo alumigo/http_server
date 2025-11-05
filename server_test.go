@@ -116,7 +116,7 @@ package http_server
 //		requestQuery  func() string
 //		responseError map[string]any
 //		status        int
-//		controller    transaction.Exchange[SimpleReq, SimpleRes]
+//		controller    transaction.Transaction[SimpleReq, SimpleRes]
 //		responseBody  *SimpleRes
 //	}{
 //		{

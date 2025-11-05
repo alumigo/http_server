@@ -4,16 +4,17 @@ import (
 	"sort"
 
 	"github.com/aeralia/http_server/handleable"
+	"github.com/aeralia/http_server/transaction_error"
 )
 
 type ErrorHandler[Req any, Res any] struct {
-	Exchange[Req, Res]
-	errorHandler []ErrorExchange[error, any]
+	Transaction[Req, Res]
+	errorHandler []transaction_error.ErrorExchange[error, any]
 }
 
 func NewErrorHandler[Req any, Res any](
-	exchange Exchange[Req, Res],
-	errorHandler []ErrorExchange[error, any],
+	exchange Transaction[Req, Res],
+	errorHandler []transaction_error.ErrorExchange[error, any],
 ) *ErrorHandler[Req, Res] {
 
 	sort.SliceStable(errorHandler, func(i, j int) bool {
@@ -21,14 +22,14 @@ func NewErrorHandler[Req any, Res any](
 	})
 
 	return &ErrorHandler[Req, Res]{
-		Exchange:     exchange,
+		Transaction:  exchange,
 		errorHandler: errorHandler,
 	}
 }
 
 func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) error {
 
-	err := receiver.Exchange.Handle(handlee)
+	err := receiver.Transaction.Handle(handlee)
 	if err == nil {
 		return nil
 	}

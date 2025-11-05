@@ -30,6 +30,7 @@ func (receiver *HeaderLanguage[Type]) Source() component.Component {
 
 	return component.Header
 }
+
 func (receiver *HeaderLanguage[Type]) ContentTypes() []contenttype.MediaType {
 
 	return nil

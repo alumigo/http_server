@@ -6,26 +6,26 @@ import (
 )
 
 type Any[Req any, Res any] struct {
-	Exchange[Req, Res]
+	Transaction[Req, Res]
 }
 
-func NewToAny[Req any, Res any](subject Exchange[Req, Res]) *Any[Req, Res] {
+func NewToAny[Req any, Res any](subject Transaction[Req, Res]) *Any[Req, Res] {
 	return &Any[Req, Res]{
-		Exchange: subject,
+		Transaction: subject,
 	}
 }
 
 func (receiver *Any[Req, Res]) Request() request.Request[any] {
 
-	return request.NewAny[Req](receiver.Exchange.Request())
+	return request.NewAny[Req](receiver.Transaction.Request())
 }
 
 func (receiver *Any[Req, Res]) Response() response.Response[any] {
 
-	return response.NewAny[Res](receiver.Exchange.Response())
+	return response.NewAny[Res](receiver.Transaction.Response())
 }
 
 func (receiver *Any[Req, Res]) Unwrap() any {
 
-	return response.NewAny[Res](receiver.Exchange.Response())
+	return response.NewAny[Res](receiver.Transaction.Response())
 }

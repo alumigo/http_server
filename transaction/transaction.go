@@ -8,7 +8,7 @@ import (
 	"github.com/aeralia/http_server/response"
 )
 
-type Exchange[Req any, Res any] interface {
+type Transaction[Req any, Res any] interface {
 	Request() request.Request[Req]
 	Response() response.Response[Res]
 	Handle(handleable.Handleable) error
@@ -26,7 +26,7 @@ type Base interface {
 
 //type MutatorRequestTransaction[StdRequest error, Res any] interface {
 //	MutatorRequest[StdRequest]
-//	Exchange[StdRequest, Res]
+//	Transaction[StdRequest, Res]
 //}
 
 type MutatorRequest[Req any] interface {

@@ -1,11 +1,9 @@
 package handler
 
-import "context"
+func NonNilResponse[Req any, Res any](p *Param[Req, *Res]) error {
 
-func NonNilResponse[Req any, Res any](_ context.Context, _ Req, res *Res) (*Res, error) {
-
-	if res == nil {
-		return new(Res), nil
+	if p.Response == nil {
+		p.Response = new(Res)
 	}
-	return res, nil
+	return nil
 }

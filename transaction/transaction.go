@@ -3,7 +3,6 @@ package transaction
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/handleable"
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
 )
@@ -11,17 +10,20 @@ import (
 type Transaction[Req any, Res any] interface {
 	Request() request.Request[Req]
 	Response() response.Response[Res]
-	Handle(handleable.Handleable) error
+	Handle(*http.Request, http.ResponseWriter) error
 }
 
-type ExpectedErrors /*[StdRequest any, Res any]*/ interface {
-	Errors() []error
+type Error[Req any, Res any, Err error] interface {
+	//MutatorRequest[Req]
+	Request() request.Handler[Req]
+	Response() response.Response[Res]
+	Handle(*http.Request, http.ResponseWriter, Err) error
 }
 
 type Base interface {
 	Request() request.Base
 	Response() response.Status
-	Handle(http.ResponseWriter, *http.Request) error
+	Handle(*http.Request, http.ResponseWriter) error
 }
 
 //type MutatorRequestTransaction[StdRequest error, Res any] interface {
@@ -31,11 +33,4 @@ type Base interface {
 
 type MutatorRequest[Req any] interface {
 	SetRequest(request2 request.Request[Req])
-}
-
-type Error[Req error] interface {
-	MutatorRequest[Req]
-	Request() request.Request[Req]
-	Response() response.Status
-	Handle(http.ResponseWriter, *http.Request) error
 }

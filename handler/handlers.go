@@ -1,36 +1,34 @@
 package handler
 
-import "context"
+func Handlers2[Req any](handlers ...Handler[Req]) Handler[Req] {
 
-func Handlers2[Req any, Res any](handlers ...Handler[Req, Res]) Handler[Req, Res] {
-
-	return func(ctx context.Context, req Req, res Res) (Res, error) {
+	return func(req Req) error {
 
 		var err error
 		for _, handler := range handlers {
-			res, err = handler(ctx, req, res)
+			err = handler(req)
 			if err != nil {
-				return res, err
+				return err
 			}
 		}
 
-		return res, nil
+		return nil
 	}
 }
 
-func Handlers[Req any, Res any](handlers []Handler[Req, Res]) Handler[Req, Res] {
+func Handlers[Req any](handlers []Handler[Req]) Handler[Req] {
 
-	return func(ctx context.Context, req Req, res Res) (Res, error) {
+	return func(req Req) error {
 
 		var err error
 		for _, handler := range handlers {
-			res, err = handler(ctx, req, res)
+			err = handler(req)
 			if err != nil {
-				return res, err
+				return err
 			}
 		}
 
-		return res, nil
+		return nil
 	}
 }
 

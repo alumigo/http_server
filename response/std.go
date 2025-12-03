@@ -1,17 +1,18 @@
 package response
 
 import (
+	"net/http"
+
 	"github.com/aeralia/factory/factory"
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/response/errors"
-	"net/http"
 )
 
 type StdOption[Data any] struct {
 	StatusCode int
 	Body       factory.Factory[Data]
 	Encoders   []encoder.Encoder[Data]
-	Errors     []error
+	//Errors     []error
 }
 
 type Std[Data any] struct {
@@ -36,21 +37,21 @@ func NewStdParam[Data any](
 	status int,
 	body factory.Factory[Data],
 	encoders []encoder.Encoder[Data],
-	errors []error,
+	// errors []error,
 ) Response[Data] {
 
 	return NewStd(StdOption[Data]{
 		StatusCode: status,
 		Body:       body,
 		Encoders:   encoders,
-		Errors:     errors,
+		//Errors:     errors,
 	})
 }
 
-func (receiver *Std[Data]) Errors() []error {
-
-	return receiver.option.Errors
-}
+//func (receiver *Std[Data]) Errors() []error {
+//
+//	return receiver.option.Errors
+//}
 
 func (receiver *Std[Data]) SetEncoders(encoders []encoder.Encoder[Data]) {
 

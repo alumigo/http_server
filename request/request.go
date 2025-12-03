@@ -1,12 +1,17 @@
 package request
 
 import (
-	"github.com/aeralia/http_server/decoder"
 	"net/http"
+
+	"github.com/aeralia/http_server/decoder"
 )
 
 type Request[Req any] interface {
 	Base
+	Handler[Req]
+}
+
+type Handler[Req any] interface {
 	Body() Req
 	Decoders() []decoder.Decoder[Req]
 	Handle(*http.Request) (Req, error)

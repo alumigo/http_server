@@ -1,8 +1,10 @@
 package body
 
 import (
-	"golang.org/x/text/language"
 	"net/http"
+
+	"github.com/aeralia/validator/validator"
+	"golang.org/x/text/language"
 )
 
 type Language interface {
@@ -28,6 +30,10 @@ type Languages interface {
 
 type Validatable interface {
 	Validate() error
+}
+
+type Validatable2[Data any] interface {
+	Validator() validator.Validator[Data]
 }
 
 type Header interface {

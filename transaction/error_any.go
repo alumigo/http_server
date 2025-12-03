@@ -1,25 +1,25 @@
 package transaction
 
 import (
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/http_server/handleable"
+	"net/http"
+
+	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
-	"github.com/aeralia/http_server/transaction_error"
 )
 
-type ErrorAny[Req error, Res any] struct {
-	transaction_error.ErrorExchange[Req, Res]
+type ErrorAny[Req any, Res any, Err error] struct {
+	Error[Req, Res, Err]
 }
 
-func NewErrorAny[Req error, Res any](exchange transaction_error.ErrorExchange[Req, Res]) *ErrorAny[Req, Res] {
-	return &ErrorAny[Req, Res]{
-		ErrorExchange: exchange,
+func NewErrorAny[Req any, Res any, Err error](exchange Error[Req, Res, Err]) *ErrorAny[Req, Res, Err] {
+	return &ErrorAny[Req, Res, Err]{
+		Error: exchange,
 	}
 }
 
-func (receiver *ErrorAny[Req, Res]) Unwrap() any {
+func (receiver *ErrorAny[Req, Res, Err]) Unwrap() any {
 
-	return receiver.ErrorExchange
+	return receiver.Error
 }
 
 //func (receiver *ErrorAny[Req, Res]) Decoders() []decoder.Decoder[error] {
@@ -27,24 +27,22 @@ func (receiver *ErrorAny[Req, Res]) Unwrap() any {
 //	return decoders.ToErrors(receiver.ErrorExchange.Decoders())
 //}
 
-func (receiver *ErrorAny[Req, Res]) Response() response.Response[any] {
+func (receiver *ErrorAny[Req, Res, Err]) Response() response.Response[any] {
 
-	return response.NewAny(receiver.ErrorExchange.Response())
+	return response.NewAny(receiver.Error.Response())
 }
 
-func (receiver *ErrorAny[Req, Res]) Handle(h handleable.HandleableErrorGetter[error]) error {
+func (receiver *ErrorAny[Req, Res, Err]) Request() request.Handler[any] {
 
-	var assertedReq handleable.HandleableErrorGetter[Req]
-	//var assertedRes Res
-	var ok bool
-	//
-	if assertedReq, ok = h.(handleable.HandleableErrorGetter[Req]); !ok {
-		return errors.NewTypeFromValue(*new(Req), h.Request(), nil)
+	return request.NewAnyHandler(receiver.Error.Request())
+}
+
+func (receiver *ErrorAny[Req, Res, Err]) Handle(req *http.Request, res http.ResponseWriter, e error) error {
+
+	if assertedReq, ok := e.(Err); ok {
+		return receiver.Error.Handle(req, res, assertedReq)
 	}
-	//
-	//if assertedRes, ok = res.(Res); !ok {
-	//	return nil, err.NewType(*new(Req), req)
-	//}
 
-	return receiver.ErrorExchange.Handle(assertedReq)
+	return e
+
 }

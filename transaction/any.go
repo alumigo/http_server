@@ -17,7 +17,7 @@ func NewToAny[Req any, Res any](subject Transaction[Req, Res]) *Any[Req, Res] {
 
 func (receiver *Any[Req, Res]) Request() request.Request[any] {
 
-	return request.NewAny[Req](receiver.Transaction.Request())
+	return request.NewAny(receiver.Transaction.Request())
 }
 
 func (receiver *Any[Req, Res]) Response() response.Response[any] {

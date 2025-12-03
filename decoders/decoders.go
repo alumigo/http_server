@@ -1,13 +1,14 @@
 package decoders
 
 import (
+	"net/http"
+
 	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/errors/errorss"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
 	"github.com/samber/lo"
-	"net/http"
 )
 
 type decoders[Target any] = Decoders[Target]
@@ -41,7 +42,7 @@ func (this Decoders[Target]) ContentTypes() []contenttype.MediaType {
 
 //func (this Decoders[Target]) ForSource(source http_server_source.Source) (Decoder[Target], bool) {
 //
-//	results := lo.Filter(this, func(item Decoder[Target], _ int) bool {
+//	results := lo.TypeFilter(this, func(item Decoder[Target], _ int) bool {
 //		return item.SupportSource(source)
 //
 //	})

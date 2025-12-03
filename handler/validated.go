@@ -1,12 +1,18 @@
 package handler
 
 import (
-	"context"
 	"github.com/aeralia/http_server/body"
 )
 
-func Validated[Req body.Validatable, Res any](ctx context.Context, req Req, res Res) (Res, error) {
+func Validated[Req body.Validatable, Res any](p *Param[Req, Res]) error {
 
-	err := req.Validate()
-	return res, err
+	err := p.Request.Validate()
+	return err
+}
+
+func Validated2[Req body.Validatable2[Req], Res any](p *Param[Req, Res]) error {
+
+	// TODO CACHE
+	err := p.Request.Validator().Validate(p.Request)
+	return err
 }

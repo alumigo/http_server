@@ -1,25 +1,22 @@
 package transaction
 
 import (
-	"sort"
-
-	"github.com/aeralia/http_server/handleable"
-	"github.com/aeralia/http_server/transaction_error"
+	"net/http"
 )
 
 type ErrorHandler[Req any, Res any] struct {
 	Transaction[Req, Res]
-	errorHandler []transaction_error.ErrorExchange[error, any]
+	errorHandler []Error[any, any, error]
 }
 
 func NewErrorHandler[Req any, Res any](
 	exchange Transaction[Req, Res],
-	errorHandler []transaction_error.ErrorExchange[error, any],
+	errorHandler []Error[any, any, error],
 ) *ErrorHandler[Req, Res] {
 
-	sort.SliceStable(errorHandler, func(i, j int) bool {
-		return errorHandler[i].Priority() > errorHandler[j].Priority()
-	})
+	//sort.SliceStable(errorHandler, func(i, j int) bool {
+	//	return errorHandler[i].Priority() > errorHandler[j].Priority()
+	//})
 
 	return &ErrorHandler[Req, Res]{
 		Transaction:  exchange,
@@ -27,9 +24,9 @@ func NewErrorHandler[Req any, Res any](
 	}
 }
 
-func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) error {
+func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 
-	err := receiver.Transaction.Handle(handlee)
+	err := receiver.Transaction.Handle(reqHttp, rs)
 	if err == nil {
 		return nil
 	}
@@ -45,7 +42,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 	//path := Request.Path()
 	//Body := factory.NewStatic(err)
 
-	handleeWithError := handleable.NewHandleableError(handlee, err)
+	//handleeWithError := handleable.NewHandleableError(handlee, err)
 
 	for _, handler := range receiver.errorHandler {
 
@@ -55,7 +52,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(handlee handleable.Handleable) err
 		//	handler.Handle,
 		//)
 
-		err = handler.Handle(handleeWithError)
+		err = handler.Handle(reqHttp, rs, err)
 		if err == nil {
 			return nil
 		}

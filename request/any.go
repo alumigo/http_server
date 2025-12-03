@@ -1,9 +1,10 @@
 package request
 
 import (
+	"net/http"
+
 	"github.com/aeralia/http_server/decoder"
 	"github.com/samber/lo"
-	"net/http"
 )
 
 type Any[Req any] struct {

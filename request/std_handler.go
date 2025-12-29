@@ -22,7 +22,7 @@ package request
 //	{
 //		//containers, ok := any(result.NewBody()).(conversion.Containers)
 //		//if ok {
-//		//	parsers = append(containers.Convertibles(), parsers...)
+//		//	parsers = append(containers.GetConvertibles(), parsers...)
 //		//}
 //		//
 //		decoders := request.Decoders()

@@ -70,9 +70,11 @@ func NewReflection[Target any, Src accessor.Getter](
 
 func (this *Reflection[Target, Src]) Initialize(target Target) error {
 
-	return this.Decoder.Initialize(func(s Src) error {
-		return nil
-	})
+	//return this.Decoder.Initialize(func(s Src) error {
+	//	return nil
+	//})
+	//
+	return nil
 }
 
 func (this *Reflection[Target, Src]) Unwrap() any {

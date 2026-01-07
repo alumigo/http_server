@@ -1,15 +1,16 @@
 package decoder
 
 import (
+	"net/http"
+
 	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/conversion/conversion"
 	"github.com/aeralia/http_server/component"
-	"net/http"
 )
 
 type Decoder[Target any] interface {
 	Base[Target]
-	Initialize(Target) error
+	//Initialize(Target) error
 
 	Source() component.Component
 }

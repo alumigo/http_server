@@ -4,7 +4,6 @@ import (
 	"net/http"
 
 	"github.com/aeralia/content_type/content_types"
-	"github.com/aeralia/errors/errorss"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
@@ -16,14 +15,15 @@ type Decoders[Target any] []decoder.Decoder[Target]
 
 func (this Decoders[Target]) Initialize(t Target) error {
 
-	var errs []error
-
-	for _, val := range this {
-
-		errs = append(errs, val.Initialize(t))
-	}
-
-	return errorss.NewErrors(errs)
+	//var errs []error
+	//
+	//for _, val := range this {
+	//
+	//	errs = append(errs, val.Initialize(t))
+	//}
+	//
+	//return errorss.NewErrors(errs)
+	return nil
 }
 
 func (this Decoders[Target]) ContentTypes() []contenttype.MediaType {

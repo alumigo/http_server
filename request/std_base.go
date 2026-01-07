@@ -44,11 +44,11 @@ func NewBase[Data any](
 
 func (receiver *StdBase[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
 
-	data := receiver.Body()
-	for _, Decoder := range Decoders {
-		// TODO HANDLE ERROR
-		Decoder.Initialize(data)
-	}
+	//data := receiver.Body()
+	//for _, Decoder := range Decoders {
+	//	// TODO HANDLE ERROR
+	//	//Decoder.Initialize(data)
+	//}
 
 	receiver.decoders = decoders.NewCached(Decoders)
 	//receiver.decoders = decoder.NewAcceptable[Data](decoders)

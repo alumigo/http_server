@@ -179,7 +179,7 @@ func (receiver *Validator) Handle(
 //	//return val, val != nil
 //}
 //
-//func (g *Validation) Handle(ctx context.Context, req error) (*ValidatorErrorType, error) {
+//func (g *Validation) HandleT(ctx context.Context, req error) (*ValidatorErrorType, error) {
 //
 //	//val := errors.IsType(req)
 //	//if val == nil {
@@ -189,7 +189,7 @@ func (receiver *Validator) Handle(
 //	//Messages, _ := val.RecursiveFlat()
 //
 //	//message := errors2.NewAssertedError[*errors.Validator, []*handler.Single](g.Get)
-//	info := g.Get.Handle(req)
+//	info := g.Get.HandleT(req)
 //
 //	return &ValidatorErrorType{
 //		Code:    "INPUT:INVALID",
@@ -202,9 +202,9 @@ func (receiver *Validator) Handle(
 //	return nil
 //}
 //
-//func (g *Validation) GetEncoder() encoder.Encoders[*ValidatorErrorType] {
+//func (g *Validation) GetEncoder() encoder.EncodersT[*ValidatorErrorType] {
 //
-//	return encoder.Encoders[*ValidatorErrorType]{
+//	return encoder.EncodersT[*ValidatorErrorType]{
 //		encoder.NewJsonWithParameter[*ValidatorErrorType](contenttype.Parameters{
 //			"charset": "utf-8",
 //		}),

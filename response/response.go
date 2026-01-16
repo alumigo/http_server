@@ -1,15 +1,32 @@
 package response
 
 import (
-	"github.com/aeralia/http_server/encoder"
 	"net/http"
+
+	"github.com/aeralia/http_server/encoder"
 )
 
-type Response[Res any] interface {
+type ResponseT[Res any] interface {
 	Status
-	Body() Res
-	Encoders() []encoder.Encoder[Res]
-	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error)
+	ComposeResponseT[Res]
+	ComposeResponse
+}
+
+type Response interface {
+	Status
+	ComposeResponse
+}
+
+type ComposeResponseT[Res any] interface {
+	BodyT() Res
+	EncodersT() []encoder.EncoderT[Res]
+	HandleT(*http.Request) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error)
+}
+
+type ComposeResponse interface {
+	Body() any
+	Encoders() []encoder.Encoder
+	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResult, any, error)
 }
 
 type Status interface {

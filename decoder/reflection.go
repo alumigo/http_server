@@ -12,15 +12,15 @@ import (
 )
 
 type Reflection[Target any, Src accessor.Getter] struct {
-	Decoder[func(Src) error]
-	parsers    []conversion.Convertible
+	DecoderT[func(Src) error]
+	parsers    []conversion.Conversion
 	reflection reflection.Assign
 }
 
 func NewReflection[Target any, Src accessor.Getter](
 	tag string,
-	decoder Decoder[func(Src) error],
-	convertable []conversion.Convertible,
+	decoder DecoderT[func(Src) error],
+	convertable []conversion.Conversion,
 	opt ...reflection.ConfigFn,
 ) *Reflection[Target, Src] {
 
@@ -61,7 +61,7 @@ func NewReflection[Target any, Src accessor.Getter](
 	}
 
 	result := &Reflection[Target, Src]{
-		Decoder:    decoder,
+		DecoderT:   decoder,
 		reflection: reflect,
 	}
 
@@ -70,7 +70,7 @@ func NewReflection[Target any, Src accessor.Getter](
 
 func (this *Reflection[Target, Src]) Initialize(target Target) error {
 
-	//return this.Decoder.Initialize(func(s Src) error {
+	//return this.DecoderT.Initialize(func(s Src) error {
 	//	return nil
 	//})
 	//
@@ -78,7 +78,7 @@ func (this *Reflection[Target, Src]) Initialize(target Target) error {
 }
 
 func (this *Reflection[Target, Src]) Unwrap() any {
-	return this.Decoder
+	return this.DecoderT
 }
 
 func (this *Reflection[Target, Src]) Schema() reflection.Assign {
@@ -86,7 +86,7 @@ func (this *Reflection[Target, Src]) Schema() reflection.Assign {
 	return this.reflection
 }
 
-func (this *Reflection[Target, Src]) Decode(req *http.Request, target Target) (Target, error) {
+func (this *Reflection[Target, Src]) DecodeT(req *http.Request, target Target) (Target, error) {
 
 	var err error
 
@@ -97,7 +97,7 @@ func (this *Reflection[Target, Src]) Decode(req *http.Request, target Target) (T
 	//if err != nil {
 	//	return target, err
 	//}
-	_, err = this.Decoder.Decode(req, func(s Src) error {
+	_, err = this.DecoderT.DecodeT(req, func(s Src) error {
 
 		return this.reflection.Set(rValue, s)
 	})

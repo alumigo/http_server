@@ -11,21 +11,34 @@ import (
 	"net/http"
 )
 
-type Encoders[Type any] []Encoder[Type]
+type EncodersT[Type any] []EncoderT[Type]
 
-type Encoder[Type any] interface {
+type EncoderT[Type any] interface {
 	content_types.ContentTypesGetter
-	Encode(Parameter[Type]) error
+	ComposeEncoder
+	ComposeEncoderT[Type]
+}
+
+type Encoder interface {
+	content_types.ContentTypesGetter
+	ComposeEncoder
+}
+
+type ComposeEncoderT[Type any] interface {
+	EncodeT(Parameter[Type]) error
+}
+
+type ComposeEncoder interface {
+	Encode(Parameter[any]) error
 }
 
 type Schema /*[Type any] */ interface {
-	//Encoder[Type]
 	Schema() map[component.Component]schema2.Schema
 }
 
 type Base[Type any] interface {
 	//contentType.ContentType
-	//Encode(Writer http.ResponseWriter, response response.Header[reflection]) error
+	//EncodeT(Writer http.ResponseWriter, response response.Header[reflection]) error
 }
 
 type Parameter[Type any] struct {

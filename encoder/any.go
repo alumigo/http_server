@@ -5,30 +5,30 @@ import (
 )
 
 type Any[Target any] struct {
-	Encoder[Target]
+	EncoderT[Target]
 }
 
 func NewAny[Target any](
-	encoder Encoder[Target],
+	encoder EncoderT[Target],
 ) *Any[Target] {
 
 	return &Any[Target]{
-		Encoder: encoder,
+		EncoderT: encoder,
 	}
 }
 
-func (this *Any[Target]) Encode(p Parameter[any]) error {
+func (this *Any[Target]) EncodeT(p Parameter[any]) error {
 
 	asserted, ok := p.Data.(Target)
 	if !ok {
 		return errors.NewTypeFromValue(*new(Parameter[Target]), p, nil)
 	}
 
-	return this.Encoder.Encode(ParameterWithData(p, asserted))
+	return this.EncoderT.EncodeT(ParameterWithData(p, asserted))
 
 }
 
 func (this *Any[Target]) Unwrap() any {
 
-	return this.Encoder
+	return this.EncoderT
 }

@@ -52,7 +52,7 @@ package http_server
 //		decoder.NewPathDefault(chi2.PathExtractor),
 //	}
 //
-//	Encoders := []encoder.optionFn{
+//	EncodersT := []encoder.optionFn{
 //		encoder.NewJson(),
 //		&encoder.String{},
 //	}
@@ -84,9 +84,9 @@ package http_server
 //		},
 //		Router,
 //		decoders,
-//		Encoders,
+//		EncodersT,
 //		Log,
-//		ErrorHandler.Handle,
+//		ErrorHandler.HandleT,
 //		validators,
 //	)
 //
@@ -116,7 +116,7 @@ package http_server
 //		requestQuery  func() string
 //		responseError map[string]any
 //		status        int
-//		controller    transaction.Transaction[SimpleReq, SimpleRes]
+//		controller    transaction.TransactionT[SimpleReq, SimpleRes]
 //		responseBody  *SimpleRes
 //	}{
 //		{
@@ -126,7 +126,7 @@ package http_server
 //			requestQuery: func() string {
 //				value := url.Values{}
 //				value.Set("name", "steve")
-//				return value.Encode()
+//				return value.EncodeT()
 //			},
 //			requestBody: func() (io.Reader, string) {
 //
@@ -148,11 +148,11 @@ package http_server
 //				Tags:        []string{"example full"},
 //				Description: "full",
 //				Summary:     "full",
-//				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
-//				Response: &response.Struct[SimpleReq, SimpleRes]{
+//				RequestT:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
+//				ResponseT: &response.Struct[SimpleReq, SimpleRes]{
 //					Bindable: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
-//					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
+//					HandleT: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //						res := SimpleRes{
 //							data:        req.data,
 //							Query:       req.Query,
@@ -191,11 +191,11 @@ package http_server
 //				Tags:        []string{"example full"},
 //				Description: "full",
 //				Summary:     "full",
-//				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
-//				Response: &response.Struct[SimpleReq, SimpleRes]{
+//				RequestT:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
+//				ResponseT: &response.Struct[SimpleReq, SimpleRes]{
 //					Bindable: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
-//					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
+//					HandleT: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //						res := SimpleRes{
 //							data:        req.data,
 //							Query:       req.Query,
@@ -221,7 +221,7 @@ package http_server
 //				data := url.Values{}
 //				data.Set("title", "title")
 //
-//				return strings.NewReader(data.Encode()), "application/x-www-form-urlencoded"
+//				return strings.NewReader(data.EncodeT()), "application/x-www-form-urlencoded"
 //			},
 //			responseBody: &SimpleRes{
 //				data:        "title",
@@ -232,11 +232,11 @@ package http_server
 //				Tags:        []string{"example full"},
 //				Description: "full",
 //				Summary:     "full",
-//				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
-//				Response: &response.Struct[SimpleReq, SimpleRes]{
+//				RequestT:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
+//				ResponseT: &response.Struct[SimpleReq, SimpleRes]{
 //					Bindable: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
-//					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
+//					HandleT: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //
 //						res := SimpleRes{
 //							data:        req.data,
@@ -263,18 +263,18 @@ package http_server
 //				data := url.Values{}
 //				data.Set("title", "title")
 //
-//				return strings.NewReader(data.Encode()), "application/x-www-form-urlencoded"
+//				return strings.NewReader(data.EncodeT()), "application/x-www-form-urlencoded"
 //			},
 //			responseError: map[string]any{},
 //			controller: &transaction.Standard[SimpleReq, SimpleRes]{
 //				Tags:        []string{"example full"},
 //				Description: "full",
 //				Summary:     "full",
-//				Request:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
-//				Response: &response.Struct[SimpleReq, SimpleRes]{
+//				RequestT:     request.NewStructParseTagX[SimpleReq](http.MethodPut, "/path/{path}", body.NewStruct[SimpleReq]()),
+//				ResponseT: &response.Struct[SimpleReq, SimpleRes]{
 //					Bindable: definition.NewStructParseTagX[SimpleRes](201, body.NewStruct[SimpleRes]()),
 //
-//					Handle: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
+//					HandleT: func(ctx context.Context, req SimpleReq) (SimpleRes, error) {
 //
 //						res := SimpleRes{
 //							data:        req.data,
@@ -327,7 +327,7 @@ package http_server
 //			if testCase.responseError == nil {
 //
 //				responseBody := &SimpleRes{}
-//				assert.NoError(t, json.Unmarshal(rec.Body.Bytes(), responseBody))
+//				assert.NoError(t, json.Unmarshal(rec.BodyT.Bytes(), responseBody))
 //				assert.Equal(t, testCase.responseBody, responseBody)
 //
 //			} else {
@@ -335,7 +335,7 @@ package http_server
 //				ctype := rec.Result().Header.Get("content-type")
 //
 //				responseBody := map[string]interface{}{}
-//				assert.NoError(t, json.Unmarshal(rec.Body.Bytes(), &responseBody))
+//				assert.NoError(t, json.Unmarshal(rec.BodyT.Bytes(), &responseBody))
 //				assert.Equal(t, testCase.responseError, responseBody)
 //				_ = ctype
 //			}

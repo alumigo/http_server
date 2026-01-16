@@ -9,6 +9,8 @@ import (
 
 type String[Data string | *string | []byte] struct {
 	content_types.ContentTypesGetter
+
+	WrapEncoder[Data]
 }
 
 func NewString[Data string | *string | []byte](
@@ -19,10 +21,14 @@ func NewString[Data string | *string | []byte](
 		ContentTypesGetter: content_types.New(contentType),
 	}
 
+	instance.WrapEncoder = WrapEncoder[Data]{
+		ComposeEncoderT: instance,
+	}
+
 	return instance
 }
 
-func (receiver *String[Data]) Encode(
+func (receiver *String[Data]) EncodeT(
 	parameter Parameter[Data],
 ) error {
 

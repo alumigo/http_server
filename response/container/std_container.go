@@ -12,10 +12,10 @@ func NewStdResponseContainer[Res any](
 	}
 }
 
-func (receiver *StdResponseContainer[Res]) SetResponse(res Res) {
+func (receiver *StdResponseContainer[Res]) SetResponseT(res Res) {
 	receiver.Value = res
 }
 
-func (receiver *StdResponseContainer[Res]) Response() Res {
+func (receiver *StdResponseContainer[Res]) ResponseT() Res {
 	return receiver.Value
 }

@@ -16,15 +16,15 @@ func NewStdHandlerContainer[Req any](
 	}
 }
 
-func (receiver *StdHandlerContainer[Req]) SetHandler(req handler.Handler[Req]) {
+func (receiver *StdHandlerContainer[Req]) SetHandlerT(req handler.Handler[Req]) {
 	receiver.Value = req
 }
 
-func (receiver *StdHandlerContainer[Req]) Handler() handler.Handler[Req] {
+func (receiver *StdHandlerContainer[Req]) HandlerT() handler.Handler[Req] {
 	return receiver.Value
 }
 
-func (receiver *StdHandlerContainer[Req]) Handle(req Req) error {
+func (receiver *StdHandlerContainer[Req]) HandleT(req Req) error {
 	if receiver.Value == nil {
 		return nil
 	}

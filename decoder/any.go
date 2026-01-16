@@ -1,26 +1,27 @@
 package decoder
 
 import (
-	"github.com/aeralia/errors/errors"
 	"net/http"
+
+	"github.com/aeralia/errors/errors"
 )
 
 type Any[Target any] struct {
-	Decoder[Target]
+	DecoderT[Target]
 }
 
 func NewAny[Target any](
-	decoder Decoder[Target],
+	decoder DecoderT[Target],
 ) *Any[Target] {
 
 	return &Any[Target]{
-		Decoder: decoder,
+		DecoderT: decoder,
 	}
 }
 
 func (this *Any[Target]) Unwrap() any {
 
-	return this.Decoder
+	return this.DecoderT
 }
 
 func (this *Any[Target]) Initialize(a any) error {
@@ -34,13 +35,13 @@ func (this *Any[Target]) Initialize(a any) error {
 
 }
 
-func (this *Any[Target]) Decode(r *http.Request, a any) (any, error) {
+func (this *Any[Target]) DecodeT(r *http.Request, a any) (any, error) {
 
 	asserted, ok := a.(Target)
 	if !ok {
 		return asserted, errors.NewTypeFromValue(*new(Target), a, nil)
 	}
 
-	return this.Decoder.Decode(r, asserted)
+	return this.DecoderT.DecodeT(r, asserted)
 
 }

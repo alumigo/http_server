@@ -14,8 +14,8 @@ package request
 //func NewTag[Data any](
 //	method string,
 //	path string,
-//	body body.Body[Data],
-//	decoders []decoder.decoders[*http.Request /*, Data*/],
+//	body body.BodyT[Data],
+//	decoders []decoder.decoders[*http.RequestT /*, Data*/],
 //	//mappers map[types.reflection]string,
 //	decoder decoder.decoders[Data],
 //) *tag[Data] {
@@ -25,22 +25,22 @@ package request
 //	}
 //}
 //
-//func (receiver *tag[Data]) decoders() []decoder.decoders[*http.Request /*, Data*/] {
+//func (receiver *tag[Data]) decoders() []decoder.decoders[*http.RequestT /*, Data*/] {
 //
-//	return receiver.Decoders
+//	return receiver.DecodersT
 //}
 //
-//func (receiver *tag[Data]) Body() body.Body[Data] {
+//func (receiver *tag[Data]) BodyT() body.BodyT[Data] {
 //
 //	return receiver.Bodies
 //}
 //
-//func (receiver *tag[Body]) Method() string {
+//func (receiver *tag[BodyT]) Method() string {
 //
 //	return receiver.Methods
 //}
 //
-//func (receiver *tag[Body]) Path() string {
+//func (receiver *tag[BodyT]) Path() string {
 //
 //	return receiver.Paths
 //}

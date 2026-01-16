@@ -27,11 +27,13 @@ type Json[Body io.Output[Data], Data any] struct {
 	mediaType    contenttype.MediaType
 	EncodeOption []json.EncodeOptionFunc
 	header       *Header
+
+	WrapEncoder[Body]
 }
 
-//func NewJson[Body io.Output[Data], Data any]() *Json[Body, Data] {
+//func NewJson[BodyT io.Output[Data], Data any]() *Json[BodyT, Data] {
 //
-//	return NewJsonWithParameter[Body, Data](
+//	return NewJsonWithParameter[BodyT, Data](
 //		contenttype.Parameters{},
 //		[]json.EncodeOptionFunc{
 //			json.UnorderedMap(),
@@ -46,6 +48,10 @@ func NewJson[Body io.Output[Data], Data any](
 
 	instance := &Json[Body, Data]{
 		header: NewHeader(),
+	}
+
+	instance.WrapEncoder = WrapEncoder[Body]{
+		ComposeEncoderT: instance,
 	}
 
 	instance.SetContentTypeParameter(nil)
@@ -73,7 +79,7 @@ func (receiver *Json[Body, Data]) ContentTypes() []contenttype.MediaType {
 	return []contenttype.MediaType{receiver.mediaType}
 }
 
-func (receiver *Json[Body, Data]) Encode(
+func (receiver *Json[Body, Data]) EncodeT(
 	parameter Parameter[Body],
 ) error {
 

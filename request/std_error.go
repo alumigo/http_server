@@ -1,18 +1,19 @@
 package request
 
 import (
+	"net/http"
+
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/aeralia/http_server/decoders"
 	"github.com/samber/lo"
-	"net/http"
 )
 
 type StdErrorOption[Data any] struct {
 	Method string
 	Path   string
-	//Body     factory.Factory[Data]
-	Decoders []decoder.Decoder[Data]
+	//BodyT     factory.Factory[Data]
+	Decoders []decoder.DecoderT[Data]
 }
 
 type StdError[Data any] struct {
@@ -31,7 +32,7 @@ func NewStdError[Data any](
 	return NewStdErrorParam[Data](
 		//option.Method,
 		//option.Path,
-		//option.Body,
+		//option.BodyT,
 		option.Decoders,
 	)
 }
@@ -40,7 +41,7 @@ func NewStdErrorParam[Data any](
 	//method string,
 	//path string,
 	//body factory.Factory[Data],
-	decoders []decoder.Decoder[Data],
+	decoders []decoder.DecoderT[Data],
 ) *StdError[Data] {
 
 	result := &StdError[Data]{}
@@ -51,43 +52,43 @@ func NewStdErrorParam[Data any](
 	return result
 }
 
-func (receiver *StdError[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
+func (receiver *StdError[Data]) SetDecoders(Decoders []decoder.DecoderT[Data]) {
 
 	//receiver.decoders = decoders
 	receiver.decoders = decoders.NewCached[Data](Decoders)
-	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](Decoders, nil, func(item decoder.Decoder[Data]) bool {
+	receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](Decoders, nil, func(item decoder.DecoderT[Data]) bool {
 		return item.Source() == component.Body
 	}) != nil
 }
 
-func (receiver *StdError[Data]) Decoders() []decoder.Decoder[Data] {
+func (receiver *StdError[Data]) Decoders() []decoder.DecoderT[Data] {
 
 	return receiver.decoders.Decoders()
 }
 
-//func (receiver *StdError[Body]) SetMethod(method string) {
+//func (receiver *StdError[BodyT]) SetMethod(method string) {
 //
 //	receiver.method = method
 //}
 //
-//func (receiver *StdError[Body]) Method() string {
+//func (receiver *StdError[BodyT]) Method() string {
 //
 //	return receiver.method
 //}
 //
-//func (receiver *StdError[Body]) SetPath(path string) {
+//func (receiver *StdError[BodyT]) SetPath(path string) {
 //
 //	receiver.path = path
 //}
 //
-//func (receiver *StdError[Body]) Path() string {
+//func (receiver *StdError[BodyT]) Path() string {
 //
 //	return receiver.path
 //}
 
 func (receiver *StdError[Req]) Handle(data Req, req *http.Request) (Req, error) {
 
-	//data := receiver.Body()
+	//data := receiver.BodyT()
 
 	result, err := receiver.decoders.Decode(req, data)
 	if err != nil {

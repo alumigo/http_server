@@ -12,10 +12,10 @@ func NewStdRequestContainer[Req any](
 	}
 }
 
-func (receiver *StdRequestContainer[Req]) SetRequest(req Req) {
+func (receiver *StdRequestContainer[Req]) SetRequestT(req Req) {
 	receiver.Value = req
 }
 
-func (receiver *StdRequestContainer[Req]) Request() Req {
+func (receiver *StdRequestContainer[Req]) RequestT() Req {
 	return receiver.Value
 }

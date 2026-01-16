@@ -6,12 +6,12 @@ type ResponseContainer[Res any] interface {
 	ResponseGetter[Res]
 }
 
-// ResponseSetter is a generic interface for mutating and setting a Response of a specified type Res.
+// ResponseSetter is a generic interface for mutating and setting a ResponseT of a specified type Res.
 type ResponseSetter[Res any] interface {
-	SetResponse(Res)
+	SetResponseT(Res)
 }
 
 // Accessor is a generic interface for accessing a Response of a specified type Res.
 type ResponseGetter[Res any] interface {
-	Response() Res
+	ResponseT() Res
 }

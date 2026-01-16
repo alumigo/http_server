@@ -1,17 +1,19 @@
-package transaction
+package transaction_error
 
 import (
 	"net/http"
+
+	"github.com/aeralia/http_server/transaction"
 )
 
 type ErrorHandler[Req any, Res any] struct {
-	Transaction[Req, Res]
-	errorHandler []Error[any, any, error]
+	transaction.Transaction         /*T[Req, Res]*/
+	errorHandler            []Error /*T[any, any, error]*/
 }
 
 func NewErrorHandler[Req any, Res any](
-	exchange Transaction[Req, Res],
-	errorHandler []Error[any, any, error],
+	exchange transaction.Transaction, /*T[Req, Res]*/
+	errorHandler []Error, /*T[any, any, error]*/
 ) *ErrorHandler[Req, Res] {
 
 	//sort.SliceStable(errorHandler, func(i, j int) bool {
@@ -32,27 +34,27 @@ func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 	}
 
 	//std := &Std[error, Res]{
-	//	Req:     request.NewStdParam[error]("", "", body.NewStatic(err), receiver.ErrorHandler.Decoders()),
-	//	Res:     receiver.ErrorHandler.Response(),
-	//	Get: receiver.ErrorHandler.Handle,
+	//	Req:     request.NewStdParam[error]("", "", body.NewStatic(err), receiver.ErrorHandler.DecodersT()),
+	//	Res:     receiver.ErrorHandler.ResponseT(),
+	//	Get: receiver.ErrorHandler.HandleT,
 	//}
 
-	//Request := receiver.Request()
-	//method := Request.Method()
-	//path := Request.Path()
-	//Body := factory.NewStatic(err)
+	//RequestT := receiver.RequestT()
+	//method := RequestT.Method()
+	//path := RequestT.Path()
+	//BodyT := factory.NewStatic(err)
 
 	//handleeWithError := handleable.NewHandleableError(handlee, err)
 
 	for _, handler := range receiver.errorHandler {
 
 		//trx := NewTransaction(
-		//	request.NewStdParam[error](method, path, Body, handler.Decoders()),
-		//	handler.Response(),
-		//	handler.Handle,
+		//	request.NewStdParam[error](method, path, BodyT, handler.DecodersT()),
+		//	handler.ResponseT(),
+		//	handler.HandleT,
 		//)
 
-		err = handler.Handle(reqHttp, rs, err)
+		err = handler.Handle /*T*/ (reqHttp, rs, err)
 		if err == nil {
 			return nil
 		}
@@ -61,7 +63,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 	return err
 
 	//
-	//err := receiver.Get.Handle(writer, req)
+	//err := receiver.Get.HandleT(writer, req)
 	//if err == nil {
 	//	return nil
 	//}
@@ -70,7 +72,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 	//
 	//for _, handler := range receiver.ErrorHandler {
 	//
-	//	reqBody, err := receiver.Get.Request().Handle(req)
+	//	reqBody, err := receiver.Get.RequestT().HandleT(req)
 	//	if err != nil {
 	//
 	//		//receiver.ServerResponse.Messages.ResponseErrorHandler(err, writer, r)
@@ -78,27 +80,27 @@ func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 	//		return err
 	//	}
 	//
-	//	encoder, resBody, err := receiver.Get.Response().Handle(req)
+	//	encoder, resBody, err := receiver.Get.ResponseT().HandleT(req)
 	//	if err != nil {
 	//		panic(err)
 	//		return err
 	//	}
 	//
-	//	err = handler.Handle(ctx, reqBody, resBody)
+	//	err = handler.HandleT(ctx, reqBody, resBody)
 	//	if err != nil {
 	//		panic(err)
 	//		return err
 	//	}
 	//
 	//	parameter := encoder2.Parameter[Res]{
-	//		Request:    req,
-	//		StatusCode: receiver.Response().Status(),
+	//		RequestT:    req,
+	//		StatusCode: receiver.ResponseT().Status(),
 	//		Data:       resBody,
 	//		Context:    ctx,
 	//		Writer:     writer,
 	//	}
 	//
-	//	err = encoder.Encode(parameter)
+	//	err = encoder.EncodeT(parameter)
 	//	if err != nil {
 	//		panic(err)
 	//		return err

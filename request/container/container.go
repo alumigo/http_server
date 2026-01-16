@@ -6,12 +6,12 @@ type RequestContainer[Req any] interface {
 	RequestGetter[Req]
 }
 
-// RequestSetter is a generic interface for mutating and setting a Request of a specified type Req.
+// RequestSetter is a generic interface for mutating and setting a RequestT of a specified type Req.
 type RequestSetter[Req any] interface {
-	SetRequest(Req)
+	SetRequestT(Req)
 }
 
 // Accessor is a generic interface for accessing a Request of a specified type Req.
 type RequestGetter[Req any] interface {
-	Request() Req
+	RequestT() Req
 }

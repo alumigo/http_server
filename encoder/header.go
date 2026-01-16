@@ -2,8 +2,9 @@ package encoder
 
 import (
 	"fmt"
-	"github.com/aeralia/content_type/content_types"
 	"net/http"
+
+	"github.com/aeralia/content_type/content_types"
 )
 
 type Header struct {
@@ -17,14 +18,14 @@ func NewHeader( /*contentType contenttype.ContentType*/ ) *Header {
 	}
 }
 
-func (receiver *Header /*[reflection]*/) Encode(
+func (receiver *Header /*[reflection]*/) EncodeT(
 	parameter Parameter[http.Header],
 ) error {
 
 	return parameter.Data.Write(parameter.Writer)
 }
 
-//func (receiver *Header[reflection]) Encode(writer http.ResponseWriter, response body.Body[reflection]) error {
+//func (receiver *Header[reflection]) EncodeT(writer http.ResponseWriter, response body.BodyT[reflection]) error {
 //
 //	header, ok := any(response.Get()).(body.Header)
 //	if ok {

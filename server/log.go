@@ -7,24 +7,24 @@ import (
 	"github.com/aeralia/http_server/transaction"
 )
 
-func Log(callback func(...any), transactions []transaction.Transaction[any, any]) {
+func Log(callback func(...any), transactions []transaction.TransactionT[any, any]) {
 
 	for _, t := range transactions {
 		LogTransaction(callback, t)
 	}
 }
 
-func LogTransaction(callback func(...any), transaction transaction.Transaction[any, any]) {
+func LogTransaction(callback func(...any), transaction transaction.TransactionT[any, any]) {
 
-	req := transaction.Request()
-	res := transaction.Response()
+	req := transaction.RequestT()
+	res := transaction.ResponseT()
 
 	var results []string
 
 	results = append(results, fmt.Sprintf("Route Registered: %s %s", req.Method(), req.Path()))
-	results = append(results, fmt.Sprintf("\treq: %T", req.Body()))
+	results = append(results, fmt.Sprintf("\treq: %T", req.BodyT()))
 
-	messageResponse := fmt.Sprintf("%d %T", res.Status(), res.Body())
+	messageResponse := fmt.Sprintf("%d %T", res.Status(), res.BodyT())
 
 	results = append(results, messageResponse)
 

@@ -1,10 +1,11 @@
 package decoder
 
 import (
+	"net/http"
+
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
-	"net/http"
 )
 
 const UrlEncodedType = "application/x-www-form-urlencoded"
@@ -16,6 +17,8 @@ var urlEncodedContentTypes = []contenttype.MediaType{
 type UrlEncoded struct {
 	ComposeInitializeNoop[func(container.KeyValueGetter) error]
 	affixes container.Affixes
+
+	ComposeDecoder[func(container.KeyValueGetter) error]
 }
 
 func NewUrlEncodedDefault() *UrlEncoded {
@@ -27,6 +30,10 @@ func NewUrlEncoded(
 ) *UrlEncoded {
 	result := &UrlEncoded{
 		affixes: affixes,
+	}
+
+	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
+		result,
 	}
 
 	return result
@@ -42,7 +49,7 @@ func (receiver *UrlEncoded) Source() component.Component {
 	return component.Body
 }
 
-func (receiver *UrlEncoded) Decode(
+func (receiver *UrlEncoded) DecodeT(
 	req *http.Request,
 	data func(container.KeyValueGetter) error,
 ) (func(container.KeyValueGetter) error, error) {

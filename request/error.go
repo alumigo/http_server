@@ -7,7 +7,7 @@ package request
 //
 //func NewError[Data error](
 //	decoder []decoder.decoders[Data],
-//) Request[Data] {
+//) RequestT[Data] {
 //
 //	return NewRequest[Data]("", "", body.NewStatic(*new(Data)), decoder)
 //}

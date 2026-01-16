@@ -6,24 +6,24 @@ import (
 )
 
 type WrapOutput[Data any] struct {
-	Encoder[io.Output[Data]]
+	EncoderT[io.Output[Data]]
 }
 
 func NewWrapOutput[Data any](
-	encoder Encoder[io.Output[Data]],
+	encoder EncoderT[io.Output[Data]],
 ) *WrapOutput[Data] {
 
 	return &WrapOutput[Data]{
-		Encoder: encoder,
+		EncoderT: encoder,
 	}
 }
 
-func (receiver *WrapOutput[Data]) Encode(
+func (receiver *WrapOutput[Data]) EncodeT(
 	parameter Parameter[Data],
 ) error {
 
 	wrapped := ParameterWithData[Data, io.Output[Data]](parameter, factory.NewInOutWithInitial(parameter.Data))
 
-	return receiver.Encoder.Encode(wrapped)
+	return receiver.EncoderT.EncodeT(wrapped)
 
 }

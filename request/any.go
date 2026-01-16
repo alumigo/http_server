@@ -8,33 +8,33 @@ import (
 )
 
 type Any[Req any] struct {
-	Request[Req]
+	RequestT[Req]
 }
 
-func NewAny[Req any](request Request[Req]) *Any[Req] {
+func NewAny[Req any](request RequestT[Req]) *Any[Req] {
 	return &Any[Req]{
-		Request: request,
+		RequestT: request,
 	}
 }
 
-func (receiver Any[Req]) Body() any {
+func (receiver Any[Req]) BodyT() any {
 
-	return receiver.Request.Body()
+	return receiver.RequestT.BodyT()
 }
 
-func (receiver Any[Req]) Handle(req *http.Request) (any, error) {
+func (receiver Any[Req]) HandleT(req *http.Request) (any, error) {
 
-	return receiver.Request.Handle(req)
+	return receiver.RequestT.HandleT(req)
 }
 
-func (receiver Any[Req]) Decoders() []decoder.Decoder[any] {
+func (receiver Any[Req]) DecodersT() []decoder.DecoderT[any] {
 
-	return lo.Map(receiver.Request.Decoders(), func(item decoder.Decoder[Req], index int) decoder.Decoder[any] {
+	return lo.Map(receiver.RequestT.DecodersT(), func(item decoder.DecoderT[Req], index int) decoder.DecoderT[any] {
 		return decoder.NewAny(item)
 	})
 }
 
 func (receiver Any[Req]) Unwrap() any {
 
-	return receiver.Request
+	return receiver.RequestT
 }

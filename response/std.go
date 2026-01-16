@@ -11,21 +11,26 @@ import (
 type StdOption[Data any] struct {
 	StatusCode int
 	Body       factory.Factory[Data]
-	Encoders   []encoder.Encoder[Data]
-	//Errors     []error
+	Encoders   []encoder.EncoderT[Data]
 }
 
 type Std[Data any] struct {
 	option     StdOption[Data]
 	acceptable *encoder.Acceptable[Data]
+
+	WrapResponse[Data]
 }
 
 func NewStd[Data any](
 	option StdOption[Data],
-) Response[Data] {
+) ResponseT[Data] {
 
 	result := &Std[Data]{
 		option: option,
+	}
+
+	result.WrapResponse = WrapResponse[Data]{
+		ComposeResponseT: result,
 	}
 
 	result.SetEncoders(option.Encoders)
@@ -36,9 +41,9 @@ func NewStd[Data any](
 func NewStdParam[Data any](
 	status int,
 	body factory.Factory[Data],
-	encoders []encoder.Encoder[Data],
+	encoders []encoder.EncoderT[Data],
 	// errors []error,
-) Response[Data] {
+) ResponseT[Data] {
 
 	return NewStd(StdOption[Data]{
 		StatusCode: status,
@@ -53,39 +58,39 @@ func NewStdParam[Data any](
 //	return receiver.option.Errors
 //}
 
-func (receiver *Std[Data]) SetEncoders(encoders []encoder.Encoder[Data]) {
+func (this *Std[Data]) SetEncoders(encoders []encoder.EncoderT[Data]) {
 
-	receiver.option.Encoders = encoders
-	receiver.acceptable = encoder.NewAcceptable[Data](encoders)
+	this.option.Encoders = encoders
+	this.acceptable = encoder.NewAcceptable[Data](encoders)
 }
-func (receiver *Std[Data]) Encoders() []encoder.Encoder[Data] {
+func (this *Std[Data]) EncodersT() []encoder.EncoderT[Data] {
 
-	return receiver.option.Encoders
-}
-
-func (receiver *Std[Data]) Body() Data {
-
-	return receiver.option.Body.New()
+	return this.option.Encoders
 }
 
-func (receiver *Std[Body]) Status() int {
+func (this *Std[Data]) BodyT() Data {
 
-	return receiver.option.StatusCode
+	return this.option.Body.New()
 }
 
-func (receiver *Std[Res]) Handle(
+func (this *Std[Body]) Status() int {
+
+	return this.option.StatusCode
+}
+
+func (this *Std[Res]) HandleT(
 	r *http.Request,
-) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error) {
+) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error) {
 
-	body := receiver.Body()
+	body := this.BodyT()
 
-	encoderResult, err := receiver.acceptable.Get(r)
+	encoderResult, err := this.acceptable.Get(r)
 	if err != nil {
 		return nil, body, err
 	}
 
 	if encoderResult == nil {
-		return nil, body, errors.NewMediaTypeNotFoundFromRequestDecoders(r, receiver.Encoders())
+		return nil, body, errors.NewMediaTypeNotFoundFromRequestDecoders(r, this.Encoders())
 	}
 
 	return encoderResult, body, nil

@@ -1,11 +1,12 @@
 package decoder
 
 import (
+	"net/http"
+
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
 	"github.com/samber/lo"
-	"net/http"
 )
 
 type MultipartOpt func(*Multipart)
@@ -30,6 +31,8 @@ type Multipart struct {
 
 	Affixes   container.Affixes
 	MaxMemory int64
+
+	ComposeDecoder[func(container.KeyValueGetter) error]
 }
 
 func NewMultipart(
@@ -42,6 +45,9 @@ func NewMultipart(
 	}, option...)
 
 	result := &Multipart{}
+	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
+		result,
+	}
 
 	for _, opt := range option {
 		opt(result)
@@ -60,7 +66,7 @@ func (receiver *Multipart) Source() component.Component {
 	return component.Body
 }
 
-func (receiver *Multipart) Decode(
+func (receiver *Multipart) DecodeT(
 	req *http.Request,
 	data func(container.KeyValueGetter) error,
 ) (func(container.KeyValueGetter) error, error) {

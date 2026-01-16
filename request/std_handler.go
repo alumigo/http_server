@@ -7,16 +7,16 @@ package request
 //)
 //
 //type StdHandler[StdRequest any] struct {
-//	Request[StdRequest]
+//	RequestT[StdRequest]
 //	acceptable *decoder.Acceptable[StdRequest]
 //}
 //
 //func NewStdHandler[StdRequest any](
-//	request Request[StdRequest],
+//	request RequestT[StdRequest],
 //) (result *StdHandler[StdRequest]) {
 //	result = &StdHandler[StdRequest]{}
 //
-//	result.Request = request
+//	result.RequestT = request
 //	//result.parsers = parsers
 //
 //	{
@@ -25,7 +25,7 @@ package request
 //		//	parsers = append(containers.GetConvertibles(), parsers...)
 //		//}
 //		//
-//		decoders := request.Decoders()
+//		decoders := request.DecodersT()
 //		//for _, value := range decoders {
 //		//	withParser, ok := value.(decoder.WithParser)
 //		//if ok {
@@ -41,12 +41,12 @@ package request
 //
 ////func (receiver *StdHandler[StdRequest]) NewBody() StdRequest {
 ////
-////	return receiver.Request.Body()
+////	return receiver.RequestT.BodyT()
 ////}
 //
-//func (receiver *StdHandler[StdRequest]) Handle(req *http.Request) (StdRequest, error) {
+//func (receiver *StdHandler[StdRequest]) HandleT(req *http.RequestT) (StdRequest, error) {
 //
-//	data := receiver.Body()
+//	data := receiver.BodyT()
 //
 //	decoders, err := receiver.acceptable.decoders(req)
 //	if err != nil {
@@ -59,7 +59,7 @@ package request
 //	}
 //
 //	//if validatable, ok := any(data).(data.Validatable); ok {
-//	//	err = validatable.Validate()
+//	//	err = validatable.ValidateT()
 //	//	if err != nil {
 //	//		return data, err
 //	//	}

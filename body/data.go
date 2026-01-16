@@ -33,7 +33,7 @@ type Validatable interface {
 }
 
 type Validatable2[Data any] interface {
-	Validator() validator.Validator[Data]
+	Validator() validator.ValidatorT[Data]
 }
 
 type Header interface {

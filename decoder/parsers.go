@@ -5,18 +5,18 @@ import (
 )
 
 type Parsers struct {
-	parsers []conversion.Convertible
+	parsers []conversion.Conversion
 }
 
 func NewParsers(
-	convertable []conversion.Convertible,
+	convertable []conversion.Conversion,
 ) *Parsers {
 	return &Parsers{
 		parsers: convertable,
 	}
 }
 
-func (receiver *Parsers) AddParser(parsers []conversion.Convertible) {
+func (receiver *Parsers) AddParser(parsers []conversion.Conversion) {
 
 	receiver.parsers = append(receiver.parsers, parsers...)
 }

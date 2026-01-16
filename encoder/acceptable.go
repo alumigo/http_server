@@ -6,15 +6,15 @@ import (
 )
 
 type Acceptable[Type any] struct {
-	encoders map[string]Encoder[Type]
+	encoders map[string]EncoderT[Type]
 	types    []contenttype.MediaType
 }
 
 func NewAcceptable[Type any](
-	encoders []Encoder[Type],
+	encoders []EncoderT[Type],
 ) *Acceptable[Type] {
 
-	mapped := make(map[string]Encoder[Type])
+	mapped := make(map[string]EncoderT[Type])
 	types := make([]contenttype.MediaType, 0, len(encoders))
 
 	for _, encoder := range encoders {
@@ -31,9 +31,9 @@ func NewAcceptable[Type any](
 	}
 }
 
-func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptableMediaTypeResult[Type], error) {
+func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptableMediaTypeResultT[Type], error) {
 
-	result := EncodersAcceptableMediaTypeResult[Type]{}
+	result := EncodersAcceptableMediaTypeResultT[Type]{}
 
 	var err error
 	result.MediaType, result.Parameters, err = contenttype.GetAcceptableMediaType(request, receiver.types)

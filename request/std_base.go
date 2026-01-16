@@ -11,14 +11,16 @@ import (
 )
 
 //type OptBase[Data any] struct {
-//	Body     factory.Factory[Data]
-//	Decoders []decoder.Decoder[Data]
+//	BodyT     factory.Factory[Data]
+//	DecodersT []decoder.DecoderT[Data]
 //}
 
 type StdBase[Data any] struct {
 	body           factory.Factory[Data]
 	decoders       *decoders.Cached[Data]
 	hasBodyDecoder bool
+
+	WrapRequest[Data]
 }
 
 //func NewBaseOpt[Data any](
@@ -26,39 +28,42 @@ type StdBase[Data any] struct {
 //) *StdBase[Data] {
 //
 //	return NewBase[Data](
-//		option.Body,
-//		option.Decoders,
+//		option.BodyT,
+//		option.DecodersT,
 //	)
 //}
 
 func NewBase[Data any](
 	body factory.Factory[Data],
-	decoders []decoder.Decoder[Data],
+	decoders []decoder.DecoderT[Data],
 ) *StdBase[Data] {
 
 	result := &StdBase[Data]{}
+	result.WrapRequest = WrapRequest[Data]{
+		WrapRequestSubject: result,
+	}
 	result.SetBody(body)
 	result.SetDecoders(decoders)
 	return result
 }
 
-func (receiver *StdBase[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
+func (receiver *StdBase[Data]) SetDecoders(Decoders []decoder.DecoderT[Data]) {
 
-	//data := receiver.Body()
-	//for _, Decoder := range Decoders {
+	//data := receiver.BodyT()
+	//for _, DecoderT := range DecodersT {
 	//	// TODO HANDLE ERROR
-	//	//Decoder.Initialize(data)
+	//	//DecoderT.Initialize(data)
 	//}
 
 	receiver.decoders = decoders.NewCached(Decoders)
 	//receiver.decoders = decoder.NewAcceptable[Data](decoders)
-	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](Decoders, nil, func(item decoder.Decoder[Data]) bool {
+	receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](Decoders, nil, func(item decoder.DecoderT[Data]) bool {
 		return item.Source() == component.Body
 	}) != nil
 
 }
 
-func (receiver *StdBase[Data]) Decoders() []decoder.Decoder[Data] {
+func (receiver *StdBase[Data]) DecodersT() []decoder.DecoderT[Data] {
 
 	return receiver.decoders.Decoders()
 }
@@ -68,14 +73,14 @@ func (receiver *StdBase[Data]) SetBody(body factory.Factory[Data]) {
 	receiver.body = body
 }
 
-func (receiver *StdBase[Data]) Body() Data {
+func (receiver *StdBase[Data]) BodyT() Data {
 
 	return receiver.body.New()
 }
 
-func (receiver *StdBase[Req]) Handle(req *http.Request) (result Req, err error) {
+func (receiver *StdBase[Req]) HandleT(req *http.Request) (result Req, err error) {
 
-	result = receiver.Body()
+	result = receiver.BodyT()
 
 	result, err = receiver.decoders.Decode(req, result)
 	if err != nil {

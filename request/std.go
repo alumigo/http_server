@@ -8,14 +8,16 @@ import (
 //type OptRequest[Data any] struct {
 //	Method   string
 //	Path     string
-//	Body     factory.Factory[Data]
-//	Decoders []decoder.Decoder[Data]
+//	BodyT     factory.Factory[Data]
+//	DecodersT []decoder.DecoderT[Data]
 //}
 
 type StdRequest[Data any] struct {
 	StdBase[Data]
 	method string
 	path   string
+
+	WrapRequest[Data]
 	//body           factory.Factory[Data]
 	//decoders       *decoders.Cached[Data]
 	//hasBodyDecoder bool
@@ -29,8 +31,8 @@ type StdRequest[Data any] struct {
 //		option.Method,
 //		option.Path,
 //		NewBase[Data](
-//			option.Body,
-//			option.Decoders,
+//			option.BodyT,
+//			option.DecodersT,
 //		),
 //	)
 //}
@@ -39,10 +41,14 @@ func NewRequest[Data any](
 	method string,
 	path string,
 	body factory.Factory[Data],
-	decoders []decoder.Decoder[Data],
+	decoders []decoder.DecoderT[Data],
 ) *StdRequest[Data] {
 
 	result := &StdRequest[Data]{}
+
+	result.WrapRequest = WrapRequest[Data]{
+		WrapRequestSubject: result,
+	}
 	result.SetBody(body)
 	result.SetDecoders(decoders)
 	result.SetPath(path)
@@ -51,25 +57,25 @@ func NewRequest[Data any](
 }
 
 //
-//func (receiver *StdRequest[Data]) SetDecoders(Decoders []decoder.Decoder[Data]) {
+//func (receiver *StdRequest[Data]) SetDecoders(DecodersT []decoder.DecoderT[Data]) {
 //
-//	data := receiver.Body()
-//	for _, Decoder := range Decoders {
+//	data := receiver.BodyT()
+//	for _, DecoderT := range DecodersT {
 //		// TODO HANDLE ERROR
-//		Decoder.Initialize(data)
+//		DecoderT.Initialize(data)
 //	}
 //
-//	receiver.decoders = decoders.NewCached(Decoders)
+//	receiver.decoders = decoders.NewCached(DecodersT)
 //	//receiver.decoders = decoder.NewAcceptable[Data](decoders)
-//	receiver.hasBodyDecoder = lo.FindOrElse[decoder.Decoder[Data]](Decoders, nil, func(item decoder.Decoder[Data]) bool {
-//		return item.Source() == component.Body
+//	receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](DecodersT, nil, func(item decoder.DecoderT[Data]) bool {
+//		return item.Source() == component.BodyT
 //	}) != nil
 //
 //}
 //
-//func (receiver *StdRequest[Data]) Decoders() []decoder.Decoder[Data] {
+//func (receiver *StdRequest[Data]) DecodersT() []decoder.DecoderT[Data] {
 //
-//	return receiver.decoders.Decoders()
+//	return receiver.decoders.DecodersT()
 //}
 
 // func (receiver *StdRequest[Data]) SetBody(body factory.Factory[Data]) {
@@ -77,7 +83,7 @@ func NewRequest[Data any](
 //		receiver.body = body
 //	}
 //
-// func (receiver *StdRequest[Data]) Body() Data {
+// func (receiver *StdRequest[Data]) BodyT() Data {
 //
 //		return receiver.body.New()
 //	}
@@ -101,11 +107,11 @@ func (receiver *StdRequest[Body]) Path() string {
 	return receiver.path
 }
 
-//func (receiver *StdRequest[Req]) Handle(req *http.Request) (result Req, err error) {
+//func (receiver *StdRequest[Req]) HandleT(req *http.RequestT) (result Req, err error) {
 //
-//	result = receiver.Body()
+//	result = receiver.BodyT()
 //
-//	result, err = receiver.decoders.Decode(req, result)
+//	result, err = receiver.decoders.DecodeT(req, result)
 //	if err != nil {
 //		return
 //	}

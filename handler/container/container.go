@@ -12,11 +12,11 @@ type HandlerContainer[Req any] interface {
 
 // HandlerSetter is a generic interface for mutating and setting a Get of a specified type Req.
 type HandlerSetter[Req any] interface {
-	SetHandler(handler.Handler[Req])
+	SetHandlerT(handler.Handler[Req])
 }
 
 // Accessor is a generic interface for accessing a Handler of a specified type Req.
 type HandlerGetter[Req any] interface {
-	Handler() handler.Handler[Req]
-	Handle(Req) error
+	HandlerT() handler.Handler[Req]
+	HandleT(Req) error
 }

@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/aeralia/http_server/component"
+	"github.com/aeralia/http_server/errors"
 	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
 )
@@ -22,7 +23,8 @@ func NewJson() *Json {
 
 	result := &Json{}
 
-	func(DecoderT[func(container.KeyValueGetter) error]) {}(result)
+	//func(DecoderT[func(container.KeyValueGetter) error]) {}(result)
+
 	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
 		result,
 	}
@@ -48,12 +50,12 @@ func (receiver *Json) DecodeT(
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
-		return nil, err
+		return nil, errors.NewInput(err)
 	}
 
 	src, err := container.NewJson(bytes)
 	if err != nil {
-		return nil, err
+		return nil, errors.NewInput(err)
 	}
 	return data, data(src)
 }

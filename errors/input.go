@@ -9,7 +9,7 @@ type Input struct {
 func NewInput(previous error) error {
 
 	if previous == nil {
-		return previous
+		return nil
 	}
 
 	result := &Input{}

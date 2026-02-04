@@ -9,15 +9,15 @@ import (
 )
 
 type Header struct {
-	ComposeInitializeNoop[func(container.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.MapGetValue) error]
 
-	ComposeDecoder[func(container.KeyValueGetter) error]
+	ComposeDecoder[func(container.MapGetValue) error]
 }
 
 func NewHeader() (result *Header) {
 
 	result = &Header{}
-	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
+	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
 		result,
 	}
 	return result
@@ -35,9 +35,9 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Header) DecodeT(
 	req *http.Request,
-	data func(container.KeyValueGetter) error,
+	data func(container.MapGetValue) error,
 ) (
-	func(container.KeyValueGetter) error,
+	func(container.MapGetValue) error,
 	error,
 ) {
 

@@ -22,7 +22,7 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 		result,
 	}
 
-	//func(DecoderT[func(value.KeyValueGetter) error]) {}(result)
+	//func(DecoderT[func(value.GetKeyValue) error]) {}(result)
 
 	return result
 }

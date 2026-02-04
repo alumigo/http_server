@@ -31,7 +31,7 @@ func (receiver *JsonV2) Source() component.Component {
 	return component.Body
 }
 
-func (receiver *JsonV2) Decode(req *http.Request, data container.Setter) (container.Setter, error) {
+func (receiver *JsonV2) Decode(req *http.Request, data container.Set) (container.Set, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {

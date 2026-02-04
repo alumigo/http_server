@@ -15,10 +15,10 @@ var urlEncodedContentTypes = []contenttype.MediaType{
 }
 
 type UrlEncoded struct {
-	ComposeInitializeNoop[func(container.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.MapGetValue) error]
 	affixes container.Affixes
 
-	ComposeDecoder[func(container.KeyValueGetter) error]
+	ComposeDecoder[func(container.MapGetValue) error]
 }
 
 func NewUrlEncodedDefault() *UrlEncoded {
@@ -32,7 +32,7 @@ func NewUrlEncoded(
 		affixes: affixes,
 	}
 
-	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
+	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
 		result,
 	}
 
@@ -51,8 +51,8 @@ func (receiver *UrlEncoded) Source() component.Component {
 
 func (receiver *UrlEncoded) DecodeT(
 	req *http.Request,
-	data func(container.KeyValueGetter) error,
-) (func(container.KeyValueGetter) error, error) {
+	data func(container.MapGetValue) error,
+) (func(container.MapGetValue) error, error) {
 
 	err := req.ParseForm()
 	if err != nil {

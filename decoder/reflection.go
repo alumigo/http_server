@@ -11,13 +11,13 @@ import (
 	"github.com/gookit/goutil/arrutil"
 )
 
-type Reflection[Target any, Src accessor.Getter] struct {
+type Reflection[Target any, Src accessor.Get] struct {
 	DecoderT[func(Src) error]
 	parsers    []conversion.Conversion
 	reflection reflection.Assign
 }
 
-func NewReflection[Target any, Src accessor.Getter](
+func NewReflection[Target any, Src accessor.Get](
 	tag string,
 	decoder DecoderT[func(Src) error],
 	convertable []conversion.Conversion,

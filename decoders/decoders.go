@@ -4,7 +4,9 @@ import (
 	"net/http"
 
 	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/http_server/decoder"
+	errors2 "github.com/aeralia/http_server/errors"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
 	"github.com/samber/lo"
@@ -52,16 +54,17 @@ func (this Decoders[Target]) ContentTypes() []contenttype.MediaType {
 
 func (this Decoders[Target]) Decode(req *http.Request, target Target) (Target, error) {
 
+	errs := map[any]error{}
 	for _, parser := range this {
 
 		var err error
 		target, err = parser.DecodeT(req, target)
 		if err != nil {
-			return target, err
+			errs[parser.Source()] = err
 		}
 	}
 
-	return target, nil
+	return target, errors2.NewInput(errors.NewMap(errs))
 }
 
 func (this Decoders[Target]) FilterRequest(req *http.Request) ([]decoder.DecoderT[Target], error) {
@@ -121,16 +124,17 @@ func ContentTypes[Source any, Target any](receiver Decoders[Target]) (results []
 
 func Decodes[Target any](receiver Decoders[Target], req *http.Request, target Target) (Target, error) {
 
+	errs := map[any]error{}
 	for _, parser := range receiver {
 
 		var err error
 		target, err = parser.DecodeT(req, target)
 		if err != nil {
-			return target, err
+			errs[parser.Source()] = err
 		}
 	}
 
-	return target, nil
+	return target, errors.NewMap(errs)
 }
 
 //func (receiver DecodersT[Source, Target]) ToContentTypes() contentType.ContentTypesGetter[decoders[Source, Target]] {

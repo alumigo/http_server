@@ -55,9 +55,13 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody, ParamHandler]) Handle
 		Context:  ctx,
 	}
 	//resBody, err = receiver.HandlerContainer.HandleT(ctx, data, resBody)
-	err = receiver.Handler(paramFn(param))
-	if err != nil {
-		return err
+
+	callResult := paramFn(param)
+	if receiver.Handler != nil {
+		err = receiver.Handler(callResult)
+		if err != nil {
+			return err
+		}
 	}
 
 	parameter := encoder2.Parameter[ResBody]{

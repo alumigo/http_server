@@ -27,12 +27,12 @@ var multipartContentTypes = []contenttype.MediaType{
 }
 
 type Multipart struct {
-	ComposeInitializeNoop[func(container.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.MapGetValue) error]
 
 	Affixes   container.Affixes
 	MaxMemory int64
 
-	ComposeDecoder[func(container.KeyValueGetter) error]
+	ComposeDecoder[func(container.MapGetValue) error]
 }
 
 func NewMultipart(
@@ -45,7 +45,7 @@ func NewMultipart(
 	}, option...)
 
 	result := &Multipart{}
-	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
+	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
 		result,
 	}
 
@@ -68,8 +68,8 @@ func (receiver *Multipart) Source() component.Component {
 
 func (receiver *Multipart) DecodeT(
 	req *http.Request,
-	data func(container.KeyValueGetter) error,
-) (func(container.KeyValueGetter) error, error) {
+	data func(container.MapGetValue) error,
+) (func(container.MapGetValue) error, error) {
 
 	err := req.ParseMultipartForm(receiver.MaxMemory)
 

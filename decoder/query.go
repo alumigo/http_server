@@ -9,10 +9,10 @@ import (
 )
 
 type Query struct {
-	ComposeInitializeNoop[func(container.KeyValueGetter) error]
+	ComposeInitializeNoop[func(container.MapGetValue) error]
 	affixes container.Affixes
 
-	ComposeDecoder[func(container.KeyValueGetter) error]
+	ComposeDecoder[func(container.MapGetValue) error]
 }
 
 func NewQueryDefault() (result *Query) {
@@ -27,7 +27,7 @@ func NewQuery(
 		affixes: affixes,
 	}
 
-	result.ComposeDecoder = ComposeDecoder[func(container.KeyValueGetter) error]{
+	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
 		result,
 	}
 
@@ -46,9 +46,9 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Query) DecodeT(
 	req *http.Request,
-	data func(container.KeyValueGetter) error,
+	data func(container.MapGetValue) error,
 ) (
-	func(container.KeyValueGetter) error,
+	func(container.MapGetValue) error,
 	error,
 ) {
 

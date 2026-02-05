@@ -19,5 +19,6 @@ type Decoder interface {
 
 type Base interface {
 	content_types.ContentTypesGetter
+	//TODO Rename To Component
 	Source() component.Component
 }

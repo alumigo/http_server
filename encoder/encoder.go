@@ -15,12 +15,14 @@ type EncodersT[Type any] []EncoderT[Type]
 
 type EncoderT[Type any] interface {
 	content_types.ContentTypesGetter
+	Component() component.Component
 	ComposeEncoder
 	ComposeEncoderT[Type]
 }
 
 type Encoder interface {
 	content_types.ContentTypesGetter
+	Component() component.Component
 	ComposeEncoder
 }
 

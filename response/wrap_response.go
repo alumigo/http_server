@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/aeralia/http_server/encoder"
+	"github.com/samber/lo"
 )
 
 type WrapResponse[Req any] struct {
@@ -30,6 +31,8 @@ func (this *WrapResponse[Req]) Handle(req *http.Request) (*encoder.EncodersAccep
 	return &encoder.EncodersAcceptableMediaTypeResult{
 		MediaType:  result.MediaType,
 		Parameters: result.Parameters,
-		Encoder:    result.Encoder,
+		Encoder: lo.Map(result.Encoder, func(item encoder.EncoderT[Req], index int) encoder.Encoder {
+			return item
+		}),
 	}, data, nil
 }

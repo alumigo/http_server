@@ -5,24 +5,39 @@ import (
 	"net/http"
 
 	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/http_server/component"
 )
 
 type Header struct {
 	content_types.All
-	//ContentType contenttype.ContentType
+	WrapEncoder[http.Header]
 }
 
-func NewHeader( /*contentType contenttype.ContentType*/ ) *Header {
-	return &Header{
-		//ContentType: contentType,
+func NewHeader() *Header {
+
+	// TODO REMOVE
+	var temp EncoderT[http.Header]
+	temp = &Header{}
+	_ = temp
+
+	result := &Header{}
+	result.WrapEncoder = WrapEncoder[http.Header]{
+		ComposeEncoderT: result,
 	}
+	return result
 }
 
-func (receiver *Header /*[reflection]*/) EncodeT(
+func (receiver *Header) EncodeT(
 	parameter Parameter[http.Header],
 ) error {
 
 	return parameter.Data.Write(parameter.Writer)
+}
+
+func (receiver *Header) Component() component.Component {
+
+	return component.Header
+
 }
 
 //func (receiver *Header[reflection]) EncodeT(writer http.ResponseWriter, response body.BodyT[reflection]) error {

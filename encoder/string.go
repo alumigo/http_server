@@ -4,6 +4,7 @@ import (
 	"errors"
 
 	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 
@@ -26,6 +27,12 @@ func NewString[Data string | *string | []byte](
 	}
 
 	return instance
+}
+
+func (receiver *String[Data]) Component() component.Component {
+
+	return component.Body
+
 }
 
 func (receiver *String[Data]) EncodeT(

@@ -3,6 +3,7 @@ package component
 type Component string
 
 const (
+	Status Component = "status"
 	Method Component = "method"
 	Path   Component = "path"
 	Header Component = "header"

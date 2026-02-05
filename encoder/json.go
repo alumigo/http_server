@@ -2,6 +2,7 @@ package encoder
 
 import (
 	"github.com/aeralia/http_server/body"
+	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/io"
 	"github.com/elnormous/contenttype"
 	"github.com/goccy/go-json"
@@ -77,6 +78,12 @@ func (receiver *Json[Body, Data]) SetContentTypeParameter(
 func (receiver *Json[Body, Data]) ContentTypes() []contenttype.MediaType {
 
 	return []contenttype.MediaType{receiver.mediaType}
+}
+
+func (receiver *Json[Body, Data]) Component() component.Component {
+
+	return component.Body
+
 }
 
 func (receiver *Json[Body, Data]) EncodeT(

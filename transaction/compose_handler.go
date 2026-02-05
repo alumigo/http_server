@@ -73,9 +73,11 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody, ParamHandler]) Handle
 		ContentType: encoder.MediaType,
 	}
 
-	err = encoder.Encoder.EncodeT(parameter)
-	if err != nil {
-		return err
+	for _, value := range encoder.Encoder {
+		err = value.EncodeT(parameter)
+		if err != nil {
+			return err
+		}
 	}
 	return nil
 }

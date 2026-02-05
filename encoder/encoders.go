@@ -1,8 +1,6 @@
 package encoder
 
 import (
-	"net/http"
-
 	"github.com/aeralia/content_type/content_types"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
@@ -11,12 +9,12 @@ import (
 type EncodersAcceptableMediaTypeResultT[Type any] struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    EncoderT[Type]
+	Encoder    []EncoderT[Type]
 }
 type EncodersAcceptableMediaTypeResult struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    Encoder
+	Encoder    []Encoder
 }
 
 //func (receiver EncodersT[reflection]) ToAny() []EncoderT[any] {
@@ -60,40 +58,40 @@ func (receiver EncodersT[Type]) GetContentTypes() (result content_types.MediaTyp
 //		return nil, nil
 //	}
 
-func GetAcceptableMediaType[Type any](receiver EncodersT[Type], request *http.Request) (*EncodersAcceptableMediaTypeResultT[Type], error) {
-
-	mapped := make(map[string]EncoderT[Type])
-	types := make([]contenttype.MediaType, 0, len(receiver))
-
-	for _, encoder := range receiver {
-
-		for _, mediaType := range encoder.ContentTypes() {
-			mapped[mediaType.MIME()] = encoder
-			types = append(types, mediaType)
-		}
-	}
-
-	result := EncodersAcceptableMediaTypeResultT[Type]{}
-
-	var err error
-	result.MediaType, result.Parameters, err = contenttype.GetAcceptableMediaType(request, types)
-	if err != nil {
-		if err == contenttype.ErrNoAcceptableTypeFound {
-			return nil, nil
-		}
-		return nil, err
-	}
-
-	var ok bool
-	result.Encoder, ok = mapped[result.MediaType.MIME()]
-
-	if ok {
-		return &result, nil
-	}
-
-	return nil, nil
-
-}
+//func GetAcceptableMediaType[Type any](receiver EncodersT[Type], request *http.Request) (*EncodersAcceptableMediaTypeResultT[Type], error) {
+//
+//	mapped := make(map[string]EncoderT[Type])
+//	types := make([]contenttype.MediaType, 0, len(receiver))
+//
+//	for _, encoder := range receiver {
+//
+//		for _, mediaType := range encoder.ContentTypes() {
+//			mapped[mediaType.MIME()] = encoder
+//			types = append(types, mediaType)
+//		}
+//	}
+//
+//	result := EncodersAcceptableMediaTypeResultT[Type]{}
+//
+//	var err error
+//	result.MediaType, result.Parameters, err = contenttype.GetAcceptableMediaType(request, types)
+//	if err != nil {
+//		if err == contenttype.ErrNoAcceptableTypeFound {
+//			return nil, nil
+//		}
+//		return nil, err
+//	}
+//
+//	var ok bool
+//	result.Encoder, ok = mapped[result.MediaType.MIME()]
+//
+//	if ok {
+//		return &result, nil
+//	}
+//
+//	return nil, nil
+//
+//}
 
 //func (receiver EncodersT[reflection]) EncodeT(response Parameter[reflection]) error {
 //

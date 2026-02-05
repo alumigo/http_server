@@ -1,6 +1,7 @@
 package encoder
 
 import (
+	"github.com/aeralia/http_server/component"
 	"github.com/bytedance/sonic"
 	"github.com/elnormous/contenttype"
 )
@@ -61,6 +62,12 @@ func (receiver *JsonSonic[Body]) SetContentTypeParameter(
 func (receiver *JsonSonic[Body]) ContentTypes() []contenttype.MediaType {
 
 	return []contenttype.MediaType{receiver.mediaType}
+}
+
+func (receiver *JsonSonic[Body]) Component() component.Component {
+
+	return component.Body
+
 }
 
 func (receiver *JsonSonic[Body]) EncodeT(

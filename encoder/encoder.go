@@ -5,7 +5,6 @@ import (
 
 	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
-	schema2 "github.com/aeralia/value/schema"
 	"github.com/elnormous/contenttype"
 
 	"net/http"
@@ -34,9 +33,9 @@ type ComposeEncoder interface {
 	Encode(Parameter[any]) error
 }
 
-type Schema /*[Type any] */ interface {
-	Schema() map[component.Component]schema2.Schema
-}
+//type Schema /*[Type any] */ interface {
+//	Schema() map[component.Component]schema2.Schema
+//}
 
 type Base[Type any] interface {
 	//contentType.ContentType

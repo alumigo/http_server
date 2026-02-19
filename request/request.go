@@ -8,7 +8,6 @@ import (
 
 type RequestT[Req any] interface {
 	Request
-
 	//Base
 	HandlerT[Req]
 	EndPoint

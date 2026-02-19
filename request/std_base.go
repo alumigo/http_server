@@ -3,7 +3,7 @@ package request
 import (
 	"net/http"
 
-	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/http_server/body"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/decoder"
 	"github.com/aeralia/http_server/decoders"
@@ -16,7 +16,7 @@ import (
 //}
 
 type StdBase[Data any] struct {
-	body           factory.Factory[Data]
+	body           body.Factory[Data]
 	decoders       *decoders.Cached[Data]
 	hasBodyDecoder bool
 
@@ -34,7 +34,7 @@ type StdBase[Data any] struct {
 //}
 
 func NewBase[Data any](
-	body factory.Factory[Data],
+	body body.Factory[Data],
 	decoders []decoder.DecoderT[Data],
 ) *StdBase[Data] {
 
@@ -42,7 +42,7 @@ func NewBase[Data any](
 	result.WrapRequest = WrapRequest[Data]{
 		WrapRequestSubject: result,
 	}
-	result.SetBody(body)
+	result.SetBodyFactory(body)
 	result.SetDecoders(decoders)
 	return result
 }
@@ -68,14 +68,14 @@ func (receiver *StdBase[Data]) DecodersT() []decoder.DecoderT[Data] {
 	return receiver.decoders.Decoders()
 }
 
-func (receiver *StdBase[Data]) SetBody(body factory.Factory[Data]) {
+func (receiver *StdBase[Data]) SetBodyFactory(body body.Factory[Data]) {
 
 	receiver.body = body
 }
 
 func (receiver *StdBase[Data]) BodyT() Data {
 
-	return receiver.body.New()
+	return receiver.body()
 }
 
 func (receiver *StdBase[Req]) HandleT(req *http.Request) (result Req, err error) {

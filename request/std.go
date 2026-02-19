@@ -1,7 +1,7 @@
 package request
 
 import (
-	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/http_server/body"
 	"github.com/aeralia/http_server/decoder"
 )
 
@@ -40,7 +40,7 @@ type StdRequest[Data any] struct {
 func NewRequest[Data any](
 	method string,
 	path string,
-	body factory.Factory[Data],
+	body body.Factory[Data],
 	decoders []decoder.DecoderT[Data],
 ) *StdRequest[Data] {
 
@@ -49,7 +49,7 @@ func NewRequest[Data any](
 	result.WrapRequest = WrapRequest[Data]{
 		WrapRequestSubject: result,
 	}
-	result.SetBody(body)
+	result.SetBodyFactory(body)
 	result.SetDecoders(decoders)
 	result.SetPath(path)
 	result.SetMethod(method)

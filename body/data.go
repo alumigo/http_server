@@ -7,6 +7,8 @@ import (
 	"golang.org/x/text/language"
 )
 
+type Factory[T any] func() T
+
 type Language interface {
 	Language() language.Tag
 	SetLanguage(language.Tag)

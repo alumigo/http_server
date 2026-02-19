@@ -3,14 +3,14 @@ package response
 import (
 	"net/http"
 
-	"github.com/aeralia/factory/factory"
+	"github.com/aeralia/http_server/body"
 	"github.com/aeralia/http_server/encoder"
 	"github.com/aeralia/http_server/response/errors"
 )
 
 type StdOption[Data any] struct {
 	StatusCode int
-	Body       factory.Factory[Data]
+	Body       body.Factory[Data]
 	Encoders   []encoder.EncoderT[Data]
 }
 
@@ -40,7 +40,7 @@ func NewStd[Data any](
 
 func NewStdParam[Data any](
 	status int,
-	body factory.Factory[Data],
+	body body.Factory[Data],
 	encoders []encoder.EncoderT[Data],
 	// errors []error,
 ) ResponseT[Data] {
@@ -70,7 +70,7 @@ func (this *Std[Data]) EncodersT() []encoder.EncoderT[Data] {
 
 func (this *Std[Data]) BodyT() Data {
 
-	return this.option.Body.New()
+	return this.option.Body()
 }
 
 func (this *Std[Body]) Status() int {

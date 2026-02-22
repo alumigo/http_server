@@ -52,13 +52,13 @@ func (this Decoders[Target]) ContentTypes() []contenttype.MediaType {
 //	return results, len(results) > 0
 //}
 
-func (this Decoders[Target]) Decode(req *http.Request, target Target) (Target, error) {
+func (this Decoders[Target]) Decode( /*rr decoder.Request, */ req *http.Request, target Target) (Target, error) {
 
 	errs := map[any]error{}
 	for _, parser := range this {
 
 		var err error
-		target, err = parser.DecodeT(req, target)
+		target, err = parser.DecodeT( /*rr,*/ req, target)
 		if err != nil {
 			errs[parser.Source()] = err
 		}
@@ -122,13 +122,13 @@ func ContentTypes[Source any, Target any](receiver Decoders[Target]) (results []
 	return
 }
 
-func Decodes[Target any](receiver Decoders[Target], req *http.Request, target Target) (Target, error) {
+func Decodes[Target any](receiver Decoders[Target] /*rr decoder.Request,*/, req *http.Request, target Target) (Target, error) {
 
 	errs := map[any]error{}
 	for _, parser := range receiver {
 
 		var err error
-		target, err = parser.DecodeT(req, target)
+		target, err = parser.DecodeT( /*rr,*/ req, target)
 		if err != nil {
 			errs[parser.Source()] = err
 		}

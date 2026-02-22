@@ -15,7 +15,7 @@ var urlEncodedContentTypes = []contenttype.MediaType{
 }
 
 type UrlEncoded struct {
-	ComposeInitializeNoop[func(container.MapGetValue) error]
+	ComposeInitializeNoop
 	affixes container.Affixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
@@ -50,6 +50,7 @@ func (receiver *UrlEncoded) Source() component.Component {
 }
 
 func (receiver *UrlEncoded) DecodeT(
+	//rr Request,
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {

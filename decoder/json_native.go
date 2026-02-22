@@ -10,7 +10,7 @@ import (
 )
 
 type JsonNative[Data any] struct {
-	ComposeInitializeNoop[Data]
+	ComposeInitializeNoop
 	ComposeDecoder[Data]
 }
 
@@ -39,6 +39,7 @@ func (receiver *JsonNative[Data]) Source() component.Component {
 }
 
 func (receiver *JsonNative[Data]) DecodeT(
+	//rr Request,
 	req *http.Request,
 	data Data,
 ) (Data, error) {

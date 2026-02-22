@@ -2,20 +2,10 @@ package encoder
 
 import (
 	"github.com/aeralia/content_type/content_types"
-	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
 )
 
-type EncodersAcceptableMediaTypeResultT[Type any] struct {
-	MediaType  contenttype.MediaType
-	Parameters contenttype.Parameters
-	Encoder    []EncoderT[Type]
-}
-type EncodersAcceptableMediaTypeResult struct {
-	MediaType  contenttype.MediaType
-	Parameters contenttype.Parameters
-	Encoder    []Encoder
-}
+type EncodersT[Type any] []EncoderT[Type]
 
 //func (receiver EncodersT[reflection]) ToAny() []EncoderT[any] {
 //

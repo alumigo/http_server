@@ -1,10 +1,11 @@
 package decoders
 
 import (
-	"github.com/aeralia/http_server/decoder"
-	"github.com/elnormous/contenttype"
 	"net/http"
 	"sync"
+
+	"github.com/aeralia/http_server/decoder"
+	"github.com/elnormous/contenttype"
 )
 
 type Cached[Req any] struct {
@@ -56,7 +57,7 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []decoder.Dec
 
 }
 
-func (receiver *Cached[Req]) Decode(req *http.Request, target Req) (res Req, err error) {
+func (receiver *Cached[Req]) Decode( /*rr decoder.Request,*/ req *http.Request, target Req) (res Req, err error) {
 
 	var decs []decoder.DecoderT[Req]
 	decs, err = receiver.FilterRequest(req)
@@ -64,5 +65,5 @@ func (receiver *Cached[Req]) Decode(req *http.Request, target Req) (res Req, err
 		return
 	}
 
-	return Decoders[Req](decs).Decode(req, target)
+	return Decoders[Req](decs).Decode( /*rr, */ req, target)
 }

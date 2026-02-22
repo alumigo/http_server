@@ -27,7 +27,7 @@ var multipartContentTypes = []contenttype.MediaType{
 }
 
 type Multipart struct {
-	ComposeInitializeNoop[func(container.MapGetValue) error]
+	ComposeInitializeNoop
 
 	Affixes   container.Affixes
 	MaxMemory int64
@@ -67,6 +67,7 @@ func (receiver *Multipart) Source() component.Component {
 }
 
 func (receiver *Multipart) DecodeT(
+	// rr Request,
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {

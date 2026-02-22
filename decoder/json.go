@@ -15,7 +15,7 @@ var jsonContentTypes = []contenttype.MediaType{
 }
 
 type Json struct {
-	ComposeInitializeNoop[func(container.MapGetValue) error]
+	ComposeInitializeNoop
 	ComposeDecoder[func(container.MapGetValue) error]
 }
 
@@ -32,6 +32,11 @@ func NewJson() *Json {
 	return result
 }
 
+//func (receiver *Json) Initialize(Request) bool {
+//
+//	return true
+//}
+
 func (receiver *Json) ContentTypes() []contenttype.MediaType {
 
 	return jsonContentTypes
@@ -44,6 +49,7 @@ func (receiver *Json) Source() component.Component {
 }
 
 func (receiver *Json) DecodeT(
+	//rr Request,
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {

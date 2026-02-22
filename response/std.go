@@ -41,7 +41,7 @@ func NewStd[Data any](
 func NewStdParam[Data any](
 	status int,
 	body body.Factory[Data],
-	encoders []encoder.EncoderT[Data],
+	encoders ...encoder.EncoderT[Data],
 	// errors []error,
 ) ResponseT[Data] {
 
@@ -82,16 +82,16 @@ func (this *Std[Res]) HandleT(
 	r *http.Request,
 ) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error) {
 
-	body := this.BodyT()
+	b := this.BodyT()
 
 	encoderResult, err := this.acceptable.Get(r)
 	if err != nil {
-		return nil, body, err
+		return nil, b, err
 	}
 
 	if encoderResult == nil {
-		return nil, body, errors.NewMediaTypeNotFoundFromRequestDecoders(r, this.Encoders())
+		return nil, b, errors.NewMediaTypeNotFoundFromRequestDecoders(r, this.Encoders())
 	}
 
-	return encoderResult, body, nil
+	return encoderResult, b, nil
 }

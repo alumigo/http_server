@@ -3,37 +3,37 @@ package transaction
 import (
 	"net/http"
 
-	"github.com/IBM/fp-go/function"
-	"github.com/aeralia/http_server/handler"
 	"github.com/aeralia/http_server/request"
 	"github.com/aeralia/http_server/response"
+	"github.com/aeralia/http_server/transaction/handler"
 )
 
-type OptTransaction[Req any, Res any] struct {
+type TransactionOpt[Req any, Res any] struct {
 	Response response.ResponseT[Res]
 	Request  request.RequestT[Req]
-	Handler  handler.Handler[*handler.Param[Req, Res]]
+	Handler  handler.Handler[Req, Res]
 }
 
 type StdTransaction[Req any, Res any] struct {
 	//container.ResponseContainer[response.ResponseT[Res]]
 	////request request.RequestT[StdRequest]
-	//container3.RequestContainer[request.RequestT[Req]]
+	//container3.RequestContainer[request.RequestT[T]]
 	////handler handler.HandlerT[StdRequest, Res]
-	//container2.HandlerContainer[*handler.Param[Req, Res]]
+	//container2.HandlerContainer[*handler.Param[T, Res]]
 
 	//response response.ResponseT[Res]
-	//request  request.RequestT[Req]
+	//request  request.RequestT[T]
 
-	handler ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res, *handler.Param[Req, Res]]
-
+	handler ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, Res]*/]
+	Handler handler.Handler[Req, Res]
+	//Option TransactionOpt[T, Res]
 	WrapTransaction[Req, Res]
 }
 
 func NewTransactionOpt[Req any, Res any](
-	option OptTransaction[Req, Res],
+	option TransactionOpt[Req, Res],
 ) *StdTransaction[Req, Res] {
-	//) *StdTransaction[Req, Res] {
+	//) *StdTransaction[T, Res] {
 
 	return NewTransaction(option.Request, option.Response, option.Handler)
 }
@@ -41,16 +41,15 @@ func NewTransactionOpt[Req any, Res any](
 func NewTransaction[Req any, Res any](
 	req request.RequestT[Req],
 	res response.ResponseT[Res],
-	h handler.Handler[*handler.Param[Req, Res]],
+	h handler.Handler[Req, Res],
 
-	// ) *StdTransaction[Req, Res] {
 ) *StdTransaction[Req, Res] {
 
 	result := &StdTransaction[Req, Res]{
-		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res, *handler.Param[Req, Res]]{
+		Handler: h,
+		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, Res]*/]{
 			Request:  req,
 			Response: res,
-			Handler:  h,
 		},
 	}
 	result.WrapTransaction = WrapTransaction[Req, Res]{
@@ -61,91 +60,142 @@ func NewTransaction[Req any, Res any](
 
 	return result
 
-	//return &StdTransaction[Req, Res]{
+	//return &StdTransaction[T, Res]{
 	//	ResponseContainer: container.NewStdResponseContainer(res),
 	//	RequestContainer:  container3.NewStdRequestContainer(req),
 	//	HandlerContainer:  container2.NewStdHandlerContainer(handler),
 	//}
 }
 
-//func NewTransactionAny[Req any, Res any](
-//	req request.RequestT[Req],
+//func NewTransactionAny[T any, Res any](
+//	req request.RequestT[T],
 //	res response.ResponseT[Res],
-//	handler handler.Handler[*handler.Param[Req, Res]],
+//	handler handler.Handler[*handler.Param[T, Res]],
 //
-//) *Any[Req, Res] {
+//) *Any[T, Res] {
 //
-//	return /*NewToAny[Req, Res](*/NewTransaction(req, res, handler)/*)*/
+//	return /*NewToAny[T, Res](*/NewTransaction(req, res, handler)/*)*/
 //}
 
-//func (receiver *StdTransaction[Req, Res]) RequestT() request.RequestT[Req] {
+//func (receiver *StdTransaction[T, Res]) RequestT() request.RequestT[T] {
 //
 //	return receiver.handle.Request
 //}
 //
-//func (receiver *StdTransaction[Req, Res]) ResponseT() response.ResponseT[Res] {
+//func (receiver *StdTransaction[T, Res]) ResponseT() response.ResponseT[Res] {
 //
 //	return receiver.handle.Response
 //}
 
 func (receiver *StdTransaction[Req, Res]) RequestT() request.RequestT[Req] {
+
 	return receiver.handler.Request
 }
 
 func (receiver *StdTransaction[Req, Res]) ResponseT() response.ResponseT[Res] {
+
 	return receiver.handler.Response
 }
 
 func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 
-	return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[Req, Res]])
-	//
-	//reqDefinition := receiver.RequestT()
-	////reqHttp := h.RequestT()
-	////receiver.HandleT(writer, ErrS{
-	////	RequestT: reqDefinition,
-	////})
-	//
-	//data, err := reqDefinition.HandleT(reqHttp)
-	//if err != nil {
-	//	return err
+	result, err := receiver.handler.PreHandle(reqHttp)
+	if err != nil {
+		return err
+	}
+
+	param := &result.Param
+	//resBody, err = receiver.HandlerContainer.HandleT(ctx, data, resBody)
+
+	err = receiver.Handler(param)
+	//if receiver.Handler != nil {
+	//err = receiver.Handler(callResult)
+	if err != nil {
+		return err
+	}
 	//}
-	//
-	//Response := receiver.ResponseT()
-	//
-	//encoder, resBody, err := Response.HandleT(reqHttp)
-	//if err != nil {
-	//	return err
-	//}
-	//
-	//ctx := reqHttp.Context()
-	//
-	//param := &handler.Param[Req, Res]{
-	//	Request:  data,
-	//	Response: resBody,
-	//	Context:  ctx,
-	//}
-	////resBody, err = receiver.HandlerContainer.HandleT(ctx, data, resBody)
-	//err = receiver.Handler(param)
-	//if err != nil {
-	//	return err
-	//}
+
+	return receiver.handler.PostHandle(reqHttp, rs, result)
 	//
 	//parameter := encoder2.Parameter[Res]{
 	//	Request:     reqHttp,
-	//	StatusCode:  Response.Status(),
+	//	StatusCode:  receiver.Option.Response.Status(),
 	//	Data:        param.Response,
 	//	Context:     param.Context,
-	//	Writer:      rs, //h.ResponseT(),
+	//	Writer:      rs,
 	//	ContentType: encoder.MediaType,
 	//}
 	//
-	//err = encoder.Encoder.EncodeT(parameter)
-	//if err != nil {
-	//	return err
+	//if parameter.StatusCode > 0 {
+	//	rs.WriteHeader(parameter.StatusCode)
+	//}
+	//
+	//for _, value := range encoder.Encoder {
+	//	err = value.EncodeT(parameter)
+	//	if err != nil {
+	//		return err
+	//	}
 	//}
 	//return nil
+
+	//return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[T, Res]])
+
 }
+
+//
+//func (receiver *StdTransaction[T, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
+//
+//	data, err := receiver.handler.Request.HandleT(reqHttp)
+//	if err != nil {
+//		return err
+//	}
+//
+//	encoder, resBody, err := receiver.handler.Response.HandleT(reqHttp)
+//	if err != nil {
+//		return err
+//	}
+//
+//	ctx := reqHttp.Context()
+//
+//	param := &handler.Param[T, Res]{
+//		Request:  data,
+//		Response: resBody,
+//		Context:  ctx,
+//	}
+//	//resBody, err = receiver.HandlerContainer.HandleT(ctx, data, resBody)
+//
+//	err = receiver.Option.Handler(param)
+//	//if receiver.Handler != nil {
+//	//err = receiver.Handler(callResult)
+//	if err != nil {
+//		return err
+//	}
+//	//}
+//
+//	parameter := encoder2.Parameter[Res]{
+//		Request:     reqHttp,
+//		StatusCode:  receiver.Option.Response.Status(),
+//		Data:        param.Response,
+//		Context:     param.Context,
+//		Writer:      rs,
+//		ContentType: encoder.MediaType,
+//	}
+//
+//	if parameter.StatusCode > 0 {
+//		rs.WriteHeader(parameter.StatusCode)
+//	}
+//
+//	for _, value := range encoder.Encoder {
+//		err = value.EncodeT(parameter)
+//		if err != nil {
+//			return err
+//		}
+//	}
+//	return nil
+//
+//	//return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[T, Res]])
+//
+//}
 
 //type ErrS struct {
 //	*http.Request

@@ -1,8 +1,9 @@
 package decoder
 
-type ComposeInitializeNoop[Target any] struct {
+type ComposeInitializeNoop struct {
 }
 
-func (this ComposeInitializeNoop[Target]) Initialize(_ Target) error {
+func (this ComposeInitializeNoop) Initialize(_ Request) error {
+
 	return nil
 }

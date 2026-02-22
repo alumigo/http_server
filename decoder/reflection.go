@@ -86,7 +86,7 @@ func (this *Reflection[Target, Src]) Schema() reflection.Assign {
 	return this.reflection
 }
 
-func (this *Reflection[Target, Src]) DecodeT(req *http.Request, target Target) (Target, error) {
+func (this *Reflection[Target, Src]) DecodeT( /*rrr Request,*/ req *http.Request, target Target) (Target, error) {
 
 	var err error
 
@@ -97,7 +97,7 @@ func (this *Reflection[Target, Src]) DecodeT(req *http.Request, target Target) (
 	//if err != nil {
 	//	return target, err
 	//}
-	_, err = this.DecoderT.DecodeT(req, func(s Src) error {
+	_, err = this.DecoderT.DecodeT( /*rrr,*/ req, func(s Src) error {
 
 		return this.reflection.Set(rValue, s)
 	})

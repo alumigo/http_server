@@ -41,7 +41,7 @@ func NewRequest[Data any](
 	method string,
 	path string,
 	body body.Factory[Data],
-	decoders []decoder.DecoderT[Data],
+	decoders ...decoder.DecoderT[Data],
 ) *StdRequest[Data] {
 
 	result := &StdRequest[Data]{}

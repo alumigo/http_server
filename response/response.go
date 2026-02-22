@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/aeralia/http_server/encoder"
+	"github.com/elnormous/contenttype"
 )
 
 type ResponseT[Res any] interface {
@@ -26,9 +27,15 @@ type ComposeResponseT[Res any] interface {
 type ComposeResponse interface {
 	Body() any
 	Encoders() []encoder.Encoder
-	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResult, any, error)
+	Handle(*http.Request) (*EncodersAcceptableMediaTypeResult, any, error)
 }
 
 type Status interface {
 	Status() int
+}
+
+type EncodersAcceptableMediaTypeResult struct {
+	MediaType  contenttype.MediaType
+	Parameters contenttype.Parameters
+	Encoder    []encoder.Encoder
 }

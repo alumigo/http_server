@@ -15,25 +15,25 @@ type TransactionOpt[Req any, Res any] struct {
 }
 
 type StdTransaction[Req any, Res any] struct {
-	//container.ResponseContainer[response.ResponseT[Res]]
+	//container.ResponseContainer[response.ResponseT[TransformerSchema]]
 	////request request.RequestT[StdRequest]
 	//container3.RequestContainer[request.RequestT[T]]
-	////handler handler.HandlerT[StdRequest, Res]
-	//container2.HandlerContainer[*handler.Param[T, Res]]
+	////handler handler.HandlerT[StdRequest, TransformerSchema]
+	//container2.HandlerContainer[*handler.Param[T, TransformerSchema]]
 
-	//response response.ResponseT[Res]
+	//response response.ResponseT[TransformerSchema]
 	//request  request.RequestT[T]
 
-	handler ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, Res]*/]
+	handler ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, TransformerSchema]*/]
 	Handler handler.Handler[Req, Res]
-	//Option TransactionOpt[T, Res]
+	//Option TransactionOpt[T, TransformerSchema]
 	WrapTransaction[Req, Res]
 }
 
 func NewTransactionOpt[Req any, Res any](
 	option TransactionOpt[Req, Res],
 ) *StdTransaction[Req, Res] {
-	//) *StdTransaction[T, Res] {
+	//) *StdTransaction[T, TransformerSchema] {
 
 	return NewTransaction(option.Request, option.Response, option.Handler)
 }
@@ -47,7 +47,7 @@ func NewTransaction[Req any, Res any](
 
 	result := &StdTransaction[Req, Res]{
 		Handler: h,
-		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, Res]*/]{
+		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, TransformerSchema]*/]{
 			Request:  req,
 			Response: res,
 		},
@@ -60,29 +60,29 @@ func NewTransaction[Req any, Res any](
 
 	return result
 
-	//return &StdTransaction[T, Res]{
+	//return &StdTransaction[T, TransformerSchema]{
 	//	ResponseContainer: container.NewStdResponseContainer(res),
 	//	RequestContainer:  container3.NewStdRequestContainer(req),
 	//	HandlerContainer:  container2.NewStdHandlerContainer(handler),
 	//}
 }
 
-//func NewTransactionAny[T any, Res any](
+//func NewTransactionAny[T any, TransformerSchema any](
 //	req request.RequestT[T],
-//	res response.ResponseT[Res],
-//	handler handler.Handler[*handler.Param[T, Res]],
+//	res response.ResponseT[TransformerSchema],
+//	handler handler.Handler[*handler.Param[T, TransformerSchema]],
 //
-//) *Any[T, Res] {
+//) *Any[T, TransformerSchema] {
 //
-//	return /*NewToAny[T, Res](*/NewTransaction(req, res, handler)/*)*/
+//	return /*NewToAny[T, TransformerSchema](*/NewTransaction(req, res, handler)/*)*/
 //}
 
-//func (receiver *StdTransaction[T, Res]) RequestT() request.RequestT[T] {
+//func (receiver *StdTransaction[T, TransformerSchema]) RequestT() request.RequestT[T] {
 //
 //	return receiver.handle.Request
 //}
 //
-//func (receiver *StdTransaction[T, Res]) ResponseT() response.ResponseT[Res] {
+//func (receiver *StdTransaction[T, TransformerSchema]) ResponseT() response.ResponseT[TransformerSchema] {
 //
 //	return receiver.handle.Response
 //}
@@ -117,7 +117,7 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 
 	return receiver.handler.PostHandle(reqHttp, rs, result)
 	//
-	//parameter := encoder2.Parameter[Res]{
+	//parameter := encoder2.Parameter[TransformerSchema]{
 	//	Request:     reqHttp,
 	//	StatusCode:  receiver.Option.Response.Status(),
 	//	Data:        param.Response,
@@ -130,7 +130,7 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 	//	rs.WriteHeader(parameter.StatusCode)
 	//}
 	//
-	//for _, value := range encoder.Encoder {
+	//for _, value := range encoder.TransformerEncoder {
 	//	err = value.EncodeT(parameter)
 	//	if err != nil {
 	//		return err
@@ -138,12 +138,12 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 	//}
 	//return nil
 
-	//return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[T, Res]])
+	//return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[T, TransformerSchema]])
 
 }
 
 //
-//func (receiver *StdTransaction[T, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
+//func (receiver *StdTransaction[T, TransformerSchema]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 //
 //	data, err := receiver.handler.Request.HandleT(reqHttp)
 //	if err != nil {
@@ -157,7 +157,7 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 //
 //	ctx := reqHttp.Context()
 //
-//	param := &handler.Param[T, Res]{
+//	param := &handler.Param[T, TransformerSchema]{
 //		Request:  data,
 //		Response: resBody,
 //		Context:  ctx,
@@ -172,7 +172,7 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 //	}
 //	//}
 //
-//	parameter := encoder2.Parameter[Res]{
+//	parameter := encoder2.Parameter[TransformerSchema]{
 //		Request:     reqHttp,
 //		StatusCode:  receiver.Option.Response.Status(),
 //		Data:        param.Response,
@@ -185,7 +185,7 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 //		rs.WriteHeader(parameter.StatusCode)
 //	}
 //
-//	for _, value := range encoder.Encoder {
+//	for _, value := range encoder.TransformerEncoder {
 //		err = value.EncodeT(parameter)
 //		if err != nil {
 //			return err
@@ -193,7 +193,7 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 //	}
 //	return nil
 //
-//	//return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[T, Res]])
+//	//return receiver.handler.HandleT(reqHttp, rs, function.Identity[*handler.Param[T, TransformerSchema]])
 //
 //}
 

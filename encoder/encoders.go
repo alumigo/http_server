@@ -73,7 +73,7 @@ func (receiver EncodersT[Type]) GetContentTypes() (result content_types.MediaTyp
 //	}
 //
 //	var ok bool
-//	result.Encoder, ok = mapped[result.MediaType.MIME()]
+//	result.TransformerEncoder, ok = mapped[result.MediaType.MIME()]
 //
 //	if ok {
 //		return &result, nil

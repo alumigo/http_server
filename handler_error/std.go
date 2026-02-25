@@ -1,26 +1,26 @@
 package handler_error
 
-//type Std[Res any] struct {
-//	handler  handler.HandlerT[error, Res]
-//	response response.ResponseT[Res]
+//type Std[TransformerSchema any] struct {
+//	handler  handler.HandlerT[error, TransformerSchema]
+//	response response.ResponseT[TransformerSchema]
 //}
 //
-//func NewStd[Res any](
-//	handler handler.HandlerT[error, Res],
-//	response response.ResponseT[Res],
-//) *Std[Res] {
+//func NewStd[TransformerSchema any](
+//	handler handler.HandlerT[error, TransformerSchema],
+//	response response.ResponseT[TransformerSchema],
+//) *Std[TransformerSchema] {
 //
-//	return &Std[Res]{
+//	return &Std[TransformerSchema]{
 //		handler:  handler,
 //		response: response,
 //	}
 //}
 //
-//func (this *Std[Res]) HandlerT() handler.HandlerT[error, Res] {
+//func (this *Std[TransformerSchema]) HandlerT() handler.HandlerT[error, TransformerSchema] {
 //
 //	return this.handler
 //}
-//func (this *Std[Res]) ResponseT() response.ResponseT[Res] {
+//func (this *Std[TransformerSchema]) ResponseT() response.ResponseT[TransformerSchema] {
 //
 //	return this.response
 //}

@@ -103,7 +103,7 @@ func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptable
 	}
 
 	var ok bool
-	//result.Encoder, ok = receiver.body[result.MediaType.MIME()]
+	//result.TransformerEncoder, ok = receiver.body[result.MediaType.MIME()]
 	//if ok {
 	//	return &result, nil
 	//}
@@ -115,12 +115,12 @@ func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptable
 	//for i, value := range receiver.body {
 	//
 	//	if i == body {
-	//		result.Encoder = append(result.Encoder, value)
+	//		result.TransformerEncoder = append(result.TransformerEncoder, value)
 	//		continue
 	//	}
 	//
 	//	if arrutil.In(i, receiver.nonBody) {
-	//		result.Encoder = append(result.Encoder, value)
+	//		result.TransformerEncoder = append(result.TransformerEncoder, value)
 	//		continue
 	//	}
 	//}

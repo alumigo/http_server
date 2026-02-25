@@ -9,7 +9,7 @@ type WrapTransaction[Req any, Res any] struct {
 	ComposeTransactionT[Req, Res]
 }
 
-// func (this *WrapTransaction[Req, Res]) Handle() request.Request {
+// func (this *WrapTransaction[Req, TransformerSchema]) Handle() request.Request {
 //
 //		return this.HandleT()
 //	}

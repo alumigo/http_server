@@ -1,6 +1,6 @@
 package handler_error
 
-//type ErrorHandler[Res any] interface {
-//	HandlerT() handler.HandlerT[error, Res]
-//	ResponseT() response.ResponseT[Res]
+//type ErrorHandler[TransformerSchema any] interface {
+//	HandlerT() handler.HandlerT[error, TransformerSchema]
+//	ResponseT() response.ResponseT[TransformerSchema]
 //}

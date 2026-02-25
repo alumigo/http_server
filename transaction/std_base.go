@@ -13,37 +13,37 @@ package transaction
 //	"github.com/aeralia/http_server/response/container"
 //)
 //
-//type StdBase[Req any, Res any, ReqObject request.HandlerT[Req]] struct {
-//	container.ResponseContainer[response.ResponseT[Res]]
+//type StdBase[Req any, TransformerSchema any, ReqObject request.HandlerT[Req]] struct {
+//	container.ResponseContainer[response.ResponseT[TransformerSchema]]
 //	//request request.RequestT[StdRequest]
 //	container3.RequestContainer[ReqObject]
-//	//handler handler.HandlerT[StdRequest, Res]
-//	container2.HandlerContainer[*handler.Param[Req, Res]]
+//	//handler handler.HandlerT[StdRequest, TransformerSchema]
+//	container2.HandlerContainer[*handler.Param[Req, TransformerSchema]]
 //
-//	//WrapTransaction[Req, Res]
+//	//WrapTransaction[Req, TransformerSchema]
 //}
 //
-//func NewBase[Req any, Res any, ReqObject request.HandlerT[Req]](
+//func NewBase[Req any, TransformerSchema any, ReqObject request.HandlerT[Req]](
 //	req ReqObject,
-//	res response.ResponseT[Res],
-//	handler handler.Handler[*handler.Param[Req, Res]],
+//	res response.ResponseT[TransformerSchema],
+//	handler handler.Handler[*handler.Param[Req, TransformerSchema]],
 //
-//) *StdBase[Req, Res, ReqObject] {
+//) *StdBase[Req, TransformerSchema, ReqObject] {
 //
-//	result := &StdBase[Req, Res, ReqObject]{
+//	result := &StdBase[Req, TransformerSchema, ReqObject]{
 //		ResponseContainer: container.NewStdResponseContainer(res),
 //		RequestContainer:  container3.NewStdRequestContainer(req),
 //		HandlerContainer:  container2.NewStdHandlerContainer(handler),
 //	}
 //
-//	//result.WrapTransaction = WrapTransaction[Req, Res]{
+//	//result.WrapTransaction = WrapTransaction[Req, TransformerSchema]{
 //	//	ComposeTransactionT: result,
 //	//}
 //
 //	return result
 //}
 //
-//func (receiver *StdBase[Req, Res, ReqObject]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
+//func (receiver *StdBase[Req, TransformerSchema, ReqObject]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 //
 //	reqDefinition := receiver.RequestContainer.RequestT()
 //	//reqHttp := h.RequestT()
@@ -65,7 +65,7 @@ package transaction
 //
 //	ctx := reqHttp.Context()
 //
-//	param := &handler.Param[Req, Res]{
+//	param := &handler.Param[Req, TransformerSchema]{
 //		Request:  data,
 //		Response: resBody,
 //		Context:  ctx,
@@ -76,7 +76,7 @@ package transaction
 //		return err
 //	}
 //
-//	parameter := encoder2.Parameter[Res]{
+//	parameter := encoder2.Parameter[TransformerSchema]{
 //		Request:     reqHttp,
 //		StatusCode:  Response.Status(),
 //		Data:        param.Response,
@@ -85,7 +85,7 @@ package transaction
 //		ContentType: encoder.MediaType,
 //	}
 //
-//	err = encoder.Encoder.EncodeT(parameter)
+//	err = encoder.TransformerEncoder.EncodeT(parameter)
 //	if err != nil {
 //		return err
 //	}

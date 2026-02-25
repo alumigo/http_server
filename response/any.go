@@ -33,7 +33,7 @@ package response
 //	result := &encoder.EncodersAcceptableMediaTypeResultT[any]{
 //		MediaType:  enc.MediaType,
 //		Parameters: enc.Parameters,
-//		Encoder:    encoder.NewAny(enc.Encoder),
+//		TransformerEncoder:    encoder.NewAny(enc.TransformerEncoder),
 //	}
 //
 //	return result, b, err

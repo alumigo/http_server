@@ -12,11 +12,11 @@ package decoder
 //}
 //
 //func NewAny[Target any](
-//	Decoder DecoderT[Target],
+//	TransformerDecoder DecoderT[Target],
 //) *Any[Target] {
 //
 //	return &Any[Target]{
-//		DecoderT: Decoder,
+//		DecoderT: TransformerDecoder,
 //	}
 //}
 //

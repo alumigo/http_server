@@ -6,27 +6,27 @@ package transaction
 //	"github.com/aeralia/http_server/response"
 //)
 //
-//type Any[Req any, Res any] struct {
-//	TransactionT[Req, Res]
+//type Any[Req any, TransformerSchema any] struct {
+//	TransactionT[Req, TransformerSchema]
 //}
 //
-//func NewToAny[Req any, Res any](subject TransactionT[Req, Res]) *Any[Req, Res] {
-//	return &Any[Req, Res]{
+//func NewToAny[Req any, TransformerSchema any](subject TransactionT[Req, TransformerSchema]) *Any[Req, TransformerSchema] {
+//	return &Any[Req, TransformerSchema]{
 //		TransactionT: subject,
 //	}
 //}
 //
-//func (receiver *Any[Req, Res]) RequestT() request.RequestT[any] {
+//func (receiver *Any[Req, TransformerSchema]) RequestT() request.RequestT[any] {
 //
 //	return request.NewAny(receiver.TransactionT.RequestT())
 //}
 //
-//func (receiver *Any[Req, Res]) ResponseT() response.ResponseT[any] {
+//func (receiver *Any[Req, TransformerSchema]) ResponseT() response.ResponseT[any] {
 //
-//	return response.NewAny[Res](receiver.TransactionT.ResponseT())
+//	return response.NewAny[TransformerSchema](receiver.TransactionT.ResponseT())
 //}
 //
-//func (receiver *Any[Req, Res]) Unwrap() any {
+//func (receiver *Any[Req, TransformerSchema]) Unwrap() any {
 //
-//	return response.NewAny[Res](receiver.TransactionT.ResponseT())
+//	return response.NewAny[TransformerSchema](receiver.TransactionT.ResponseT())
 //}

@@ -7,12 +7,12 @@ import (
 )
 
 type ErrorHandler[Req any, Res any] struct {
-	transaction.Transaction         /*T[Req, Res]*/
+	transaction.Transaction         /*T[Req, TransformerSchema]*/
 	errorHandler            []Error /*T[any, any, error]*/
 }
 
 func NewErrorHandler[Req any, Res any](
-	exchange transaction.Transaction, /*T[Req, Res]*/
+	exchange transaction.Transaction, /*T[Req, TransformerSchema]*/
 	errorHandler []Error, /*T[any, any, error]*/
 ) *ErrorHandler[Req, Res] {
 
@@ -33,9 +33,9 @@ func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 		return nil
 	}
 
-	//std := &Std[error, Res]{
+	//std := &Std[error, TransformerSchema]{
 	//	Req:     request.NewStdParam[error]("", "", body.NewStatic(err), receiver.ErrorHandler.DecodersT()),
-	//	Res:     receiver.ErrorHandler.ResponseT(),
+	//	TransformerSchema:     receiver.ErrorHandler.ResponseT(),
 	//	Get: receiver.ErrorHandler.HandleT,
 	//}
 
@@ -92,7 +92,7 @@ func (receiver ErrorHandler[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 	//		return err
 	//	}
 	//
-	//	parameter := encoder2.Parameter[Res]{
+	//	parameter := encoder2.Parameter[TransformerSchema]{
 	//		RequestT:    req,
 	//		StatusCode: receiver.ResponseT().Status(),
 	//		Data:       resBody,

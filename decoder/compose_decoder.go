@@ -15,10 +15,10 @@ type ComposeDecoder[Target any] struct {
 }
 
 //func NewComposeDecoder[Target any](
-//	Decoder ComposeDecoderParam[Target],
+//	TransformerDecoder ComposeDecoderParam[Target],
 //) *ComposeDecoder[Target] {
 //	return &ComposeDecoder[Target]{
-//		Decoder: Decoder,
+//		TransformerDecoder: TransformerDecoder,
 //	}
 //}
 

@@ -37,7 +37,7 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) R
 }
 
 //
-//func (receiver *ComposeHandler[T, Res, ReqBody, ResBody /*, ParamHandler*/]) HandleT(
+//func (receiver *ComposeHandler[T, TransformerSchema, ReqBody, ResBody /*, ParamHandler*/]) HandleT(
 //	reqHttp *http.Request,
 //	rs http.ResponseWriter,
 //	paramFn func(*handler.Param[ReqBody, ResBody]) ParamHandler,
@@ -84,7 +84,7 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) R
 //		rs.WriteHeader(status)
 //	}
 //
-//	for _, value := range encoder.Encoder {
+//	for _, value := range encoder.TransformerEncoder {
 //		err = value.EncodeT(parameter)
 //		if err != nil {
 //			return err

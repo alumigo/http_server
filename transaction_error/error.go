@@ -35,47 +35,47 @@ type Error interface {
 //	"github.com/aeralia/http_server/response/container"
 //)
 //
-////type responseContainer[Res any] response_container.ResponseContainer[Res]
+////type responseContainer[TransformerSchema any] response_container.ResponseContainer[TransformerSchema]
 ////type decoderContainers[StdRequest any] decoders_container.DecodersContainer[StdRequest]
-////type handlerContainer[StdRequest error, Res any] handler_error_container.HandlerErrorContainerContainer[StdRequest, Res]
+////type handlerContainer[StdRequest error, TransformerSchema any] handler_error_container.HandlerErrorContainerContainer[StdRequest, TransformerSchema]
 //
 //// StdErrorExchangeOption defines configuration options for initializing a StdErrorExchange instance.
 //// It specifies decoders, a response handler, and a request-response handler function.
-////type StdErrorExchangeOption[StdRequest error, Res any] struct {
+////type StdErrorExchangeOption[StdRequest error, TransformerSchema any] struct {
 ////	//DecodersT []decoder.DecoderT[StdRequest]
 ////	RequestT  request.RequestError[StdRequest]
-////	ResponseT response.ResponseT[Res]
-////	HandlerT  handler.HandlerT[StdRequest, Res]
+////	ResponseT response.ResponseT[TransformerSchema]
+////	HandlerT  handler.HandlerT[StdRequest, TransformerSchema]
 ////}
 //
 //// StdErrorExchange represents a generic structure for handling error requests and responses in a standardized manner.
 //// It combines response management, decoder handling, and request-response processing functionality.
-//type StdErrorExchange[Req error, Res any] struct {
-//	container.ResponseContainer[response.ResponseT[Res]]
+//type StdErrorExchange[Req error, TransformerSchema any] struct {
+//	container.ResponseContainer[response.ResponseT[TransformerSchema]]
 //	//container2.DecodersContainer[StdRequest]
 //	container3.RequestContainer[request.RequestError[Req]]
 //	//DecodersContainer[StdRequest]
-//	handler.HandlerT[Req, Res]
+//	handler.HandlerT[Req, TransformerSchema]
 //	priority int
 //}
 //
 //// NewStdErrorExchange initializes and returns a new StdErrorExchange instance using the specified option configuration.
-////func NewStdErrorExchange[StdRequest error, Res any](
-////	option StdErrorExchangeOption[StdRequest, Res],
-////) *StdErrorExchange[StdRequest, Res] {
+////func NewStdErrorExchange[StdRequest error, TransformerSchema any](
+////	option StdErrorExchangeOption[StdRequest, TransformerSchema],
+////) *StdErrorExchange[StdRequest, TransformerSchema] {
 ////
 ////	return NewStdErrorExchangeParameter(option.RequestT, option.ResponseT, option.HandlerT)
 ////}
 //
 //// NewStdErrorExchangeParameter creates a new StdErrorExchange instance with the provided decoders, response, and handler.
-//func NewStdErrorExchange[Req error, Res any /*, Err error*/](
+//func NewStdErrorExchange[Req error, TransformerSchema any /*, Err error*/](
 //	priority int,
 //	decoders request.RequestError[Req],
-//	res response.ResponseT[Res],
-//	handler handler.HandlerT[Req, Res],
-//) *StdErrorExchange[Req, Res] {
+//	res response.ResponseT[TransformerSchema],
+//	handler handler.HandlerT[Req, TransformerSchema],
+//) *StdErrorExchange[Req, TransformerSchema] {
 //
-//	return &StdErrorExchange[Req, Res]{
+//	return &StdErrorExchange[Req, TransformerSchema]{
 //		ResponseContainer: container.NewStdResponseContainer(res),
 //		RequestContainer:  container3.NewStdRequestContainer[request.RequestError[Req]](decoders),
 //		HandlerT:           handler,
@@ -83,13 +83,13 @@ type Error interface {
 //	}
 //}
 //
-//func (receiver *StdErrorExchange[Req, Res]) Priority() int {
+//func (receiver *StdErrorExchange[Req, TransformerSchema]) Priority() int {
 //
 //	return receiver.priority
 //}
 //
-//func (receiver *StdErrorExchange[Req, Res]) HandleT(h handleable.HandleableErrorGetter[Req]) error {
-//	//func (receiver *StdErrorExchange[Req, Res]) HandleT(err Err, res http.ResponseWriter, req *http.RequestT) error {
+//func (receiver *StdErrorExchange[Req, TransformerSchema]) HandleT(h handleable.HandleableErrorGetter[Req]) error {
+//	//func (receiver *StdErrorExchange[Req, TransformerSchema]) HandleT(err Err, res http.ResponseWriter, req *http.RequestT) error {
 //
 //	data, err := receiver.RequestContainer.RequestT().HandleT(h.Error(), h.RequestT())
 //	if err != nil {
@@ -110,7 +110,7 @@ type Error interface {
 //		return err
 //	}
 //
-//	parameter := encoder2.Parameter[Res]{
+//	parameter := encoder2.Parameter[TransformerSchema]{
 //		RequestT:     h.RequestT(),
 //		StatusCode:  ResponseT.Status(),
 //		Data:        resBody,

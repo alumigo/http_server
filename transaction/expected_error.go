@@ -1,26 +1,26 @@
 package transaction
 
-//type ExpectedError[Req any, Res any] struct {
-//	TransactionT[Req, Res]
+//type ExpectedError[Req any, TransformerSchema any] struct {
+//	TransactionT[Req, TransformerSchema]
 //	errors []error
 //}
 //
-//func NewExpectedError[Req any, Res any](
-//	transaction TransactionT[Req, Res],
+//func NewExpectedError[Req any, TransformerSchema any](
+//	transaction TransactionT[Req, TransformerSchema],
 //	errors []error,
-//) *ExpectedError[Req, Res] {
-//	return &ExpectedError[Req, Res]{
+//) *ExpectedError[Req, TransformerSchema] {
+//	return &ExpectedError[Req, TransformerSchema]{
 //		TransactionT: transaction,
 //		errors:      errors,
 //	}
 //}
 //
-//func (e *ExpectedError[Req, Res]) Unwrap() any {
+//func (e *ExpectedError[Req, TransformerSchema]) Unwrap() any {
 //
 //	return e.TransactionT
 //}
 //
-//func (e *ExpectedError[Req, Res]) Errors() []error {
+//func (e *ExpectedError[Req, TransformerSchema]) Errors() []error {
 //
 //	return e.errors
 //}

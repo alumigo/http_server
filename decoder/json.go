@@ -4,6 +4,7 @@ import (
 	io2 "io"
 	"net/http"
 
+	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/http_server/errors"
 	"github.com/aeralia/value/container"
@@ -14,14 +15,14 @@ var jsonContentTypes = []contenttype.MediaType{
 	contenttype.NewMediaType("application/json"),
 }
 
-type Json struct {
+type JsonSonic struct {
 	ComposeInitializeNoop
 	ComposeDecoder[func(container.MapGetValue) error]
 }
 
-func NewJson() *Json {
+func NewJsonSonic() *JsonSonic {
 
-	result := &Json{}
+	result := &JsonSonic{}
 
 	//func(DecoderT[func(container.MapGetValue) error]) {}(result)
 
@@ -32,23 +33,23 @@ func NewJson() *Json {
 	return result
 }
 
-//func (receiver *Json) Initialize(Request) bool {
+//func (receiver *JsonSonic) Initialize(Request) bool {
 //
 //	return true
 //}
 
-func (receiver *Json) ContentTypes() []contenttype.MediaType {
+func (receiver *JsonSonic) ContentTypes() []contenttype.MediaType {
 
-	return jsonContentTypes
+	return content_types.Jsons
 }
 
-func (receiver *Json) Source() component.Component {
+func (receiver *JsonSonic) Source() component.Component {
 
 	return component.Body
 
 }
 
-func (receiver *Json) DecodeT(
+func (receiver *JsonSonic) DecodeT(
 	//rr Request,
 	req *http.Request,
 	data func(container.MapGetValue) error,

@@ -4,13 +4,14 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
+	"github.com/elnormous/contenttype"
 )
 
 type Header struct {
-	content_types.All
+	//content_types.All
 	WrapEncoder[http.Header]
+	ComposeContentTypes
 }
 
 func NewHeader() *Header {
@@ -24,6 +25,10 @@ func NewHeader() *Header {
 	result.WrapEncoder = WrapEncoder[http.Header]{
 		ComposeEncoderT: result,
 	}
+	result.ComposeContentTypes = []contenttype.MediaType{
+		contenttype.NewMediaType("*/*"),
+	}
+
 	return result
 }
 
@@ -37,19 +42,7 @@ func (receiver *Header) EncodeT(
 func (receiver *Header) Component() component.Component {
 
 	return component.Header
-
 }
-
-//func (receiver *Header[reflection]) EncodeT(writer http.ResponseWriter, response body.BodyT[reflection]) error {
-//
-//	header, ok := any(response.Get()).(body.Header)
-//	if ok {
-//		//header.Header().
-//		return header.Header().Write(writer)
-//	}
-//
-//	return nil
-//}
 
 func HeaderEncode(writer http.ResponseWriter, header http.Header) error {
 

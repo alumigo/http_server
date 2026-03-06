@@ -3,16 +3,17 @@ package decoder
 import (
 	"net/http"
 
+	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
 )
 
-const UrlEncodedType = "application/x-www-form-urlencoded"
-
-var urlEncodedContentTypes = []contenttype.MediaType{
-	contenttype.NewMediaType(UrlEncodedType),
-}
+//const UrlEncodedType = "application/x-www-form-urlencoded"
+//
+//var urlEncodedContentTypes = []contenttype.MediaType{
+//	contenttype.NewMediaType(UrlEncodedType),
+//}
 
 type UrlEncoded struct {
 	ComposeInitializeNoop
@@ -41,7 +42,7 @@ func NewUrlEncoded(
 
 func (receiver *UrlEncoded) ContentTypes() []contenttype.MediaType {
 
-	return urlEncodedContentTypes
+	return content_types.UrlEncodeds
 }
 
 func (receiver *UrlEncoded) Source() component.Component {

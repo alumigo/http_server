@@ -3,9 +3,17 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
+	"github.com/elnormous/contenttype"
 )
+
+//	type ContentTypes interface {
+//		container.MapGetT[int, contenttype.MediaType]
+//		container.GetT[[]contenttype.MediaType]
+//	}
+type ContentTypesContainer interface {
+	ContentTypes() []contenttype.MediaType
+}
 
 type DecoderT[Target any] interface {
 	Decoder
@@ -18,7 +26,7 @@ type Decoder interface {
 }
 
 type Base interface {
-	content_types.ContentTypesGetter
+	ContentTypesContainer
 	//TODO Rename To Component
 	Source() component.Component
 	Initialize(Request) error

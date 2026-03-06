@@ -3,22 +3,31 @@ package encoder
 import (
 	"context"
 
-	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
 	"github.com/elnormous/contenttype"
 
 	"net/http"
 )
 
+//	type ContentTypes interface {
+//		container.MapGetT[int, contenttype.MediaType]
+//		container.GetT[[]contenttype.MediaType]
+//	}
+type ContentTypesContainer interface {
+	ContentTypes() []contenttype.MediaType
+}
+
 type EncoderT[Type any] interface {
-	content_types.ContentTypesGetter
+	//content_types.ContentTypesGetter
+	ContentTypesContainer
 	Component() component.Component
 	ComposeEncoder
 	ComposeEncoderT[Type]
 }
 
 type Encoder interface {
-	content_types.ContentTypesGetter
+	//content_types.ContentTypesGetter
+	ContentTypesContainer
 	Component() component.Component
 	ComposeEncoder
 }

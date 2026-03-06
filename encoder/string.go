@@ -3,28 +3,25 @@ package encoder
 import (
 	"errors"
 
-	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 
 type String[Data string | *string | []byte] struct {
-	content_types.ContentTypesGetter
-
+	ComposeContentTypes
 	WrapEncoder[Data]
 }
 
 func NewString[Data string | *string | []byte](
-	contentType []contenttype.MediaType,
+	contentTypes []contenttype.MediaType,
 ) *String[Data] {
 
-	instance := &String[Data]{
-		ContentTypesGetter: content_types.New(contentType),
-	}
+	instance := &String[Data]{}
 
 	instance.WrapEncoder = WrapEncoder[Data]{
 		ComposeEncoderT: instance,
 	}
+	instance.ComposeContentTypes = contentTypes
 
 	return instance
 }

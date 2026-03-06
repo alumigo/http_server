@@ -106,7 +106,7 @@ func (receiver EncodersT[Type]) Filter(filter func(v EncoderT[Type]) bool) Encod
 	return arrutil.Filter(receiver, filter)
 }
 
-func (receiver EncodersT[Type]) FilterContentType(request content_types.ContentTypesGetter) EncodersT[Type] {
+func (receiver EncodersT[Type]) FilterContentType(request ContentTypesContainer) EncodersT[Type] {
 
 	return receiver.Filter(func(v EncoderT[Type]) bool {
 

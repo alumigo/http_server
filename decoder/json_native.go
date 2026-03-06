@@ -5,6 +5,7 @@ import (
 	io2 "io"
 	"net/http"
 
+	"github.com/aeralia/content_type/content_types"
 	"github.com/aeralia/http_server/component"
 	"github.com/elnormous/contenttype"
 )
@@ -12,6 +13,7 @@ import (
 type JsonNative[Data any] struct {
 	ComposeInitializeNoop
 	ComposeDecoder[Data]
+	ComposeContentTypes
 }
 
 func NewJsonNative[Data any]() *JsonNative[Data] {
@@ -22,6 +24,10 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 		result,
 	}
 
+	result.ComposeContentTypes = []contenttype.MediaType{
+		contenttype.NewMediaType("application/json"),
+	}
+
 	//func(DecoderT[func(value.GetKeyValue) error]) {}(result)
 
 	return result
@@ -29,7 +35,8 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 
 func (receiver *JsonNative[Data]) ContentTypes() []contenttype.MediaType {
 
-	return jsonContentTypes
+	return content_types.Jsons
+
 }
 
 func (receiver *JsonNative[Data]) Source() component.Component {

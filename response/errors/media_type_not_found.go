@@ -1,7 +1,7 @@
 package errors
 
 import (
-	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/http_server/encoder"
 	contenttype2 "github.com/elnormous/contenttype"
 	"github.com/samber/lo"
 
@@ -13,7 +13,7 @@ type MediaTypeNotFound struct {
 	Accepted  []contenttype2.MediaType
 }
 
-func NewMediaTypeNotFoundFromRequestDecoders[Type content_types.ContentTypesGetter](req *http.Request, encoders []Type) *MediaTypeNotFound {
+func NewMediaTypeNotFoundFromRequestDecoders[Type encoder.ContentTypesContainer](req *http.Request, encoders []Type) *MediaTypeNotFound {
 
 	return &MediaTypeNotFound{
 		Requested: req.Header.Values("Accept"),

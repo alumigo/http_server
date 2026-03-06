@@ -55,7 +55,7 @@ func (receiver *Query) DecodeT(
 
 	maps := container.UrlValue(req.URL.Query())
 
-	accessors := container.FromFormValue(receiver.affixes, maps)
+	accessors := container.NewHttpFromMap(receiver.affixes, maps)
 
 	return data, data(accessors)
 }

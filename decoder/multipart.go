@@ -87,7 +87,7 @@ func (receiver *Multipart) DecodeT(
 		maps[key] = append(maps[key], lo.ToAnySlice(values)...)
 	}
 
-	accessors := container.FromFormValue(receiver.Affixes, maps)
+	accessors := container.NewHttpFromMap(receiver.Affixes, maps)
 
 	return data, data(accessors)
 

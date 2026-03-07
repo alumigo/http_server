@@ -47,7 +47,7 @@ func (receiver *Validator) Handle(
 	Types := translatable.NewTypeEn().TranslateValue
 
 	var err error
-	_, err = translation.NewEn(
+	_, err = template.NewEn(
 		tmpl,
 		Types,
 		translatable.NewValueEn(Types).TranslateValue,

@@ -1,17 +1,27 @@
 package handler
 
-import (
-	"github.com/aeralia/http_server/handler"
-	"github.com/samber/lo"
-)
-
 func Handlers[Req any, Res any, Err error](handlers ...Handler[Req, Res, Err]) Handler[Req, Res, Err] {
 
-	return Handler[Req, Res, Err](handler.Handlers[*Param[Req, Res, Err]](lo.Map(handlers, func(item Handler[Req, Res, Err], index int) handler.Handler[*Param[Req, Res, Err]] {
+	return func(req *Param[Req, Res, Err]) error {
 
-		return handler.Handler[*Param[Req, Res, Err]](item)
+		var err error
 
-	})...))
+		for _, v := range handlers {
+
+			err = v(req)
+			if err == nil {
+				return nil
+			}
+		}
+
+		return nil
+	}
+
+	//return Handler[Req, Res, Err](handler.Handlers[*Param[Req, Res, Err]](lo.Map(handlers, func(item Handler[Req, Res, Err], index int) handler.Handler[*Param[Req, Res, Err]] {
+	//
+	//	return handler.Handler[*Param[Req, Res, Err]](item)
+	//
+	//})...))
 
 }
 

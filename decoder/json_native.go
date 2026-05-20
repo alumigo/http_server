@@ -28,8 +28,6 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 		contenttype.NewMediaType("application/json"),
 	}
 
-	//func(DecoderT[func(value.GetKeyValue) error]) {}(result)
-
 	return result
 }
 
@@ -46,7 +44,6 @@ func (receiver *JsonNative[Data]) Source() component.Component {
 }
 
 func (receiver *JsonNative[Data]) DecodeT(
-	//rr Request,
 	req *http.Request,
 	data Data,
 ) (Data, error) {

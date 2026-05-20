@@ -9,15 +9,9 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-//const UrlEncodedType = "application/x-www-form-urlencoded"
-//
-//var urlEncodedContentTypes = []contenttype.MediaType{
-//	contenttype.NewMediaType(UrlEncodedType),
-//}
-
 type UrlEncoded struct {
 	ComposeInitializeNoop
-	affixes container.Affixes
+	affixes *container.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
 }
@@ -30,7 +24,7 @@ func NewUrlEncoded(
 	affixes [][2]rune,
 ) *UrlEncoded {
 	result := &UrlEncoded{
-		affixes: affixes,
+		affixes: container.NewHttpAffixes(affixes),
 	}
 
 	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
@@ -63,7 +57,7 @@ func (receiver *UrlEncoded) DecodeT(
 
 	maps := container.UrlValue(req.PostForm)
 
-	accessors := container.NewHttpFromMap(receiver.affixes, maps)
+	accessors := container.NewHttpFrom2Map(receiver.affixes, maps)
 
 	return data, data(accessors)
 

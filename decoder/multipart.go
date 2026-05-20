@@ -14,7 +14,7 @@ type MultipartOpt func(*Multipart)
 
 func MultipartOptAffixes(affixes [][2]rune) MultipartOpt {
 	return func(m *Multipart) {
-		m.Affixes = affixes
+		m.Affixes = container.NewHttpAffixes(affixes)
 	}
 }
 func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
@@ -30,7 +30,7 @@ var multipartContentTypes = []contenttype.MediaType{
 type Multipart struct {
 	ComposeInitializeNoop
 
-	Affixes   container.Affixes
+	Affixes   *container.HttpAffixes
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
@@ -88,7 +88,7 @@ func (receiver *Multipart) DecodeT(
 		maps[key] = append(maps[key], lo.ToAnySlice(values)...)
 	}
 
-	accessors := container.NewHttpFromMap(receiver.Affixes, maps)
+	accessors := container.NewHttpFrom2Map(receiver.Affixes, maps)
 
 	return data, data(accessors)
 

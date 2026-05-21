@@ -34,7 +34,7 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 }
 
 func (receiver *Header) DecodeT(
-	//rr Request,
+
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (

@@ -9,5 +9,5 @@ package request
 //	decoder []decoder.decoders[Data],
 //) RequestT[Data] {
 //
-//	return NewRequest[Data]("", "", body.NewStatic(*new(Data)), decoder)
+//	return NewStd[Data]("", "", body.NewStatic(*new(Data)), decoder)
 //}

@@ -1,7 +1,7 @@
 package encoder
 
 import (
-	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/content_type/content_type"
 	"github.com/gookit/goutil/arrutil"
 )
 
@@ -14,7 +14,7 @@ type EncodersT[Type any] []EncoderT[Type]
 //	})
 //}
 
-func (receiver EncodersT[Type]) GetContentTypes() (result content_types.MediaTypes) {
+func (receiver EncodersT[Type]) GetContentTypes() (result content_type.MediaTypes) {
 
 	for _, encoder := range receiver {
 

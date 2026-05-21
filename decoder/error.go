@@ -24,13 +24,13 @@ func (this *Error[Target]) Unwrap() any {
 	return this.DecoderT
 }
 
-func (this *Error[Target]) Decode( /*rr Request,*/ r *http.Request, e error) (error, error) {
+func (this *Error[Target]) Decode(r *http.Request, e error) (error, error) {
 
 	asserted, ok := e.(Target)
 	if !ok {
 		return asserted, errors.NewTypeFromValue(*new(Target), e, nil)
 	}
 
-	return this.DecoderT.DecodeT( /*rr,*/ r, asserted)
+	return this.DecoderT.DecodeT(r, asserted)
 
 }

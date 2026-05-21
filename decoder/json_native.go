@@ -5,7 +5,7 @@ import (
 	io2 "io"
 	"net/http"
 
-	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/content_type/content_type"
 	"github.com/aeralia/http_server/component"
 	"github.com/elnormous/contenttype"
 )
@@ -33,7 +33,7 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 
 func (receiver *JsonNative[Data]) ContentTypes() []contenttype.MediaType {
 
-	return content_types.Jsons
+	return content_type.Jsons
 
 }
 

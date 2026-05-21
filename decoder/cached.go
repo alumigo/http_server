@@ -1,10 +1,9 @@
-package decoders
+package decoder
 
 import (
 	"net/http"
 	"sync"
 
-	"github.com/aeralia/http_server/decoder"
 	"github.com/elnormous/contenttype"
 )
 
@@ -13,14 +12,14 @@ type Cached[Req any] struct {
 	decoders[Req]
 }
 
-func NewCached[Req any](decoders []decoder.DecoderT[Req]) *Cached[Req] {
+func NewCached[Req any](decoders []DecoderT[Req]) *Cached[Req] {
 	return &Cached[Req]{
 		decoders: decoders,
 	}
 
 }
 
-func (receiver *Cached[Req]) Decoders() []decoder.DecoderT[Req] {
+func (receiver *Cached[Req]) Decoders() []DecoderT[Req] {
 
 	return receiver.decoders
 }
@@ -35,7 +34,7 @@ func (receiver *Cached[Req]) CacheKey(req *http.Request) (string, error) {
 	return mediaType.MIME(), nil
 }
 
-func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []decoder.DecoderT[Req], err error) {
+func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []DecoderT[Req], err error) {
 
 	key, err := receiver.CacheKey(req)
 	if err != nil {
@@ -44,7 +43,7 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []decoder.Dec
 
 	cached, ok := receiver.caches.Load(key)
 	if ok {
-		return cached.([]decoder.DecoderT[Req]), nil
+		return cached.([]DecoderT[Req]), nil
 	}
 
 	res, err = receiver.decoders.FilterRequest(req)
@@ -59,7 +58,7 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []decoder.Dec
 
 func (receiver *Cached[Req]) Decode( /*rr decoder.Request,*/ req *http.Request, target Req) (res Req, err error) {
 
-	var decs []decoder.DecoderT[Req]
+	var decs []DecoderT[Req]
 	decs, err = receiver.FilterRequest(req)
 	if err != nil {
 		return

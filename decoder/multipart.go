@@ -3,7 +3,7 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/content_type/content_type"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
@@ -59,7 +59,7 @@ func NewMultipart(
 
 func (receiver *Multipart) ContentTypes() []contenttype.MediaType {
 
-	return content_types.Multiparts
+	return content_type.Multiparts
 }
 
 func (receiver *Multipart) Source() component.Component {

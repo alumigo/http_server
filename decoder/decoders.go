@@ -1,11 +1,10 @@
-package decoders
+package decoder
 
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/content_type/content_type"
 	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/http_server/decoder"
 	errors2 "github.com/aeralia/http_server/errors"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
@@ -13,24 +12,24 @@ import (
 )
 
 type decoders[Target any] = Decoders[Target]
-type Decoders[Target any] []decoder.DecoderT[Target]
+type Decoders[Target any] []DecoderT[Target]
 
-func (this Decoders[Target]) Initialize(t Target) error {
-
-	//var errs []error
-	//
-	//for _, val := range this {
-	//
-	//	errs = append(errs, val.Initialize(t))
-	//}
-	//
-	//return errorss.NewErrors(errs)
-	return nil
-}
+//func (this Decoders[Target]) Initialize(t Target) error {
+//
+//	//var errs []error
+//	//
+//	//for _, val := range this {
+//	//
+//	//	errs = append(errs, val.Initialize(t))
+//	//}
+//	//
+//	//return errorss.NewErrors(errs)
+//	return nil
+//}
 
 func (this Decoders[Target]) ContentTypes() []contenttype.MediaType {
 
-	return lo.FlatMap(this, func(item decoder.DecoderT[Target], _ int) []contenttype.MediaType {
+	return lo.FlatMap(this, func(item DecoderT[Target], _ int) []contenttype.MediaType {
 		return item.ContentTypes()
 	})
 }
@@ -67,7 +66,7 @@ func (this Decoders[Target]) Decode( /*rr decoder.Request, */ req *http.Request,
 	return target, errors2.NewInput(errors.NewMap(errs))
 }
 
-func (this Decoders[Target]) FilterRequest(req *http.Request) ([]decoder.DecoderT[Target], error) {
+func (this Decoders[Target]) FilterRequest(req *http.Request) ([]DecoderT[Target], error) {
 
 	mediaType, mediaTypeError := contenttype.GetMediaType(req)
 
@@ -76,8 +75,8 @@ func (this Decoders[Target]) FilterRequest(req *http.Request) ([]decoder.Decoder
 		return nil, mediaTypeError
 	}
 
-	result := lo.Filter(this, func(target decoder.DecoderT[Target], _ int) bool {
-		return content_types.MediaTypes(target.ContentTypes()).MatchContentType(mediaType)
+	result := lo.Filter(this, func(target DecoderT[Target], _ int) bool {
+		return content_type.MediaTypes(target.ContentTypes()).MatchContentType(mediaType)
 		//return UtilMatchMediaType(target, mediaType)
 	})
 
@@ -142,7 +141,7 @@ func Decodes[Target any](receiver Decoders[Target] /*rr decoder.Request,*/, req 
 //	return contentType.ContentTypesGetter[decoders[Source, Target]](receiver)
 //}
 
-func MatchRequestMediaTypeMediaType[Target any](receiver Decoders[Target], mediaType contenttype.MediaType) []decoder.DecoderT[Target] {
+func MatchRequestMediaTypeMediaType[Target any](receiver Decoders[Target], mediaType contenttype.MediaType) []DecoderT[Target] {
 
 	//mediaType, mediaTypeError := contenttype.GetMediaType(req)
 
@@ -151,7 +150,7 @@ func MatchRequestMediaTypeMediaType[Target any](receiver Decoders[Target], media
 	//	return nil, mediaTypeError
 	//}
 
-	result := arrutil.Filter(receiver, func(target decoder.DecoderT[Target]) bool {
+	result := arrutil.Filter(receiver, func(target DecoderT[Target]) bool {
 
 		contentTypes := target.ContentTypes()
 

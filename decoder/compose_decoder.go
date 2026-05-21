@@ -7,7 +7,7 @@ import (
 )
 
 type ComposeDecoderParam[Target any] interface {
-	DecodeT( /*Request,*/ *http.Request, Target) (Target, error)
+	DecodeT(*http.Request, Target) (Target, error)
 }
 
 type ComposeDecoder[Target any] struct {

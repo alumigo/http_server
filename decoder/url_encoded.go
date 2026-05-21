@@ -3,7 +3,7 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_types"
+	"github.com/aeralia/content_type/content_type"
 	"github.com/aeralia/http_server/component"
 	"github.com/aeralia/value/container"
 	"github.com/elnormous/contenttype"
@@ -36,7 +36,7 @@ func NewUrlEncoded(
 
 func (receiver *UrlEncoded) ContentTypes() []contenttype.MediaType {
 
-	return content_types.UrlEncodeds
+	return content_type.UrlEncodeds
 }
 
 func (receiver *UrlEncoded) Source() component.Component {

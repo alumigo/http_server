@@ -24,17 +24,17 @@ type ComposeHandler[
 	Response Res
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) RequestT() Req {
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) RequestT() Req {
 
 	return receiver.Request
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) ResponseT() Res {
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) ResponseT() Res {
 
 	return receiver.Response
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) PostHandle(
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
 	reqHttp *http.Request,
 	rs http.ResponseWriter,
 	p *ComposeHandlerPreResult[ReqBody, ResBody],
@@ -63,7 +63,7 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) P
 	return nil
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody /*, ParamHandler*/]) PreHandle(
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PreHandle(
 	reqHttp *http.Request,
 ) (*ComposeHandlerPreResult[ReqBody, ResBody], error) {
 

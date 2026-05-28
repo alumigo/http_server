@@ -36,7 +36,7 @@ func NewTransaction[Req any, Res any](
 
 	result := &StdTransaction[Req, Res]{
 		Handler: h,
-		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, TransformerSchema]*/]{
+		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res]{
 			Request:  req,
 			Response: res,
 		},

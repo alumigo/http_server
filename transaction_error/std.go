@@ -15,7 +15,7 @@ type TransactionErrorOpt[Req any, Res any, Err error] struct {
 }
 
 type StdError[Req any, Res any, Err error] struct {
-	handler transaction.ComposeHandler[request.HandlerT[Req], response.ResponseT[Res], Req, Res /*, *handler.ParamError[T, TransformerSchema, Err]*/]
+	handler transaction.ComposeHandler[request.HandlerT[Req], response.ResponseT[Res], Req, Res]
 	Handler handler.Handler[Req, Res, Err]
 
 	ComposeTransactionErrorT[Req, Res, Err]

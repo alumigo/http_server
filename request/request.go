@@ -35,12 +35,6 @@ type Handler interface {
 	Handle(*http.Request) (any, error)
 }
 
-//type Handler interface {
-//	BodyT() any
-//	DecodersT() []decoder.DecoderT[Req]
-//	HandleT(*http.RequestT) (Req, error)
-//}
-
 type EndPoint interface {
 	Method() string
 	Path() string

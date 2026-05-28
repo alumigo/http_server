@@ -9,16 +9,11 @@ import (
 	"net/http"
 )
 
-//	type ContentTypes interface {
-//		container.MapGetT[int, contenttype.MediaType]
-//		container.GetT[[]contenttype.MediaType]
-//	}
 type ContentTypesContainer interface {
 	ContentTypes() []contenttype.MediaType
 }
 
 type EncoderT[Type any] interface {
-	//content_types.ContentTypesGetter
 	ContentTypesContainer
 	Component() component.Component
 	ComposeEncoder
@@ -26,7 +21,6 @@ type EncoderT[Type any] interface {
 }
 
 type Encoder interface {
-	//content_types.ContentTypesGetter
 	ContentTypesContainer
 	Component() component.Component
 	ComposeEncoder
@@ -40,13 +34,7 @@ type ComposeEncoder interface {
 	Encode(Parameter[any]) error
 }
 
-//type Schema /*[Type any] */ interface {
-//	Schema() map[component.Component]schema2.Schema
-//}
-
 type Base[Type any] interface {
-	//contentType.ContentType
-	//EncodeT(Writer http.ResponseWriter, response response.Header[reflection]) error
 }
 
 type Parameter[Type any] struct {

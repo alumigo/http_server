@@ -19,6 +19,7 @@ func NewQueryDefault() (result *Query) {
 
 	return NewQuery([][2]rune{{'[', ']'}})
 }
+
 func NewQuery(
 	affixes [][2]rune,
 ) (result *Query) {
@@ -45,7 +46,6 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 }
 
 func (receiver *Query) DecodeT(
-	//rr Request,
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (

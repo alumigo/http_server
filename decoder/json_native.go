@@ -25,17 +25,17 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 	}
 
 	result.ComposeContentTypes = []contenttype.MediaType{
-		contenttype.NewMediaType("application/json"),
+		content_type.Json,
 	}
 
 	return result
 }
 
-func (receiver *JsonNative[Data]) ContentTypes() []contenttype.MediaType {
-
-	return content_type.Jsons
-
-}
+//func (receiver *JsonNative[Data]) ContentTypes() []contenttype.MediaType {
+//
+//	return content_type.Json
+//
+//}
 
 func (receiver *JsonNative[Data]) Source() component.Component {
 

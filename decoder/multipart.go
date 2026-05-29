@@ -23,10 +23,6 @@ func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
 	}
 }
 
-var multipartContentTypes = []contenttype.MediaType{
-	contenttype.NewMediaType("multipart/form-data"),
-}
-
 type Multipart struct {
 	ComposeInitializeNoop
 
@@ -34,6 +30,7 @@ type Multipart struct {
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeContentTypes
 }
 
 func NewMultipart(
@@ -49,17 +46,15 @@ func NewMultipart(
 	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
 		result,
 	}
+	result.ComposeContentTypes = []contenttype.MediaType{
+		content_type.Multipart,
+	}
 
 	for _, opt := range option {
 		opt(result)
 	}
 
 	return result
-}
-
-func (receiver *Multipart) ContentTypes() []contenttype.MediaType {
-
-	return content_type.Multiparts
 }
 
 func (receiver *Multipart) Source() component.Component {

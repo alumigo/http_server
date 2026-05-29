@@ -14,6 +14,7 @@ import (
 type JsonSonic struct {
 	ComposeInitializeNoop
 	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeContentTypes
 }
 
 func NewJsonSonic() *JsonSonic {
@@ -23,14 +24,17 @@ func NewJsonSonic() *JsonSonic {
 	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
 		result,
 	}
+	result.ComposeContentTypes = []contenttype.MediaType{
+		content_type.Json,
+	}
 
 	return result
 }
 
-func (receiver *JsonSonic) ContentTypes() []contenttype.MediaType {
-
-	return content_type.Jsons
-}
+//func (receiver *JsonSonic) ContentTypes() []contenttype.MediaType {
+//
+//	return content_type.Jsons
+//}
 
 func (receiver *JsonSonic) Source() component.Component {
 

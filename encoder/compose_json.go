@@ -42,8 +42,6 @@ func NewComposeJson[Body any](
 		ComposeEncoderT: instance,
 	}
 
-	//instance.ComposeContentType = NewComposeContentType()
-
 	instance.SetContentTypeParameter(nil)
 
 	for _, option := range options {
@@ -65,11 +63,6 @@ func (receiver *ComposeJson[Body]) SetContentTypeParameter(
 		},
 	}
 }
-
-//func (receiver *ComposeJson[Body]) ContentTypes() []contenttype.MediaType {
-//
-//	return receiver.contentType.GetT()
-//}
 
 func (receiver *ComposeJson[Body]) Component() component.Component {
 

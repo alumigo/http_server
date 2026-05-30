@@ -63,7 +63,6 @@ func (receiver *Multipart) Source() component.Component {
 }
 
 func (receiver *Multipart) DecodeT(
-	// rr Request,
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {

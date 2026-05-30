@@ -15,14 +15,9 @@ type EncodersAcceptableMediaTypeResultT[Type any] struct {
 }
 
 type Acceptable[Type any] struct {
-	//body  map[string]EncoderT[Type]
 	types []contenttype.MediaType
 
 	encoders map[string][]EncoderT[Type]
-
-	//bodies  []EncoderT[Type]
-	//status  []EncoderT[Type]
-	//headers []EncoderT[Type]
 }
 
 func NewAcceptable[Type any](
@@ -30,12 +25,9 @@ func NewAcceptable[Type any](
 ) *Acceptable[Type] {
 
 	result := &Acceptable[Type]{
-		//encodes: encoders,
-		//body:    make(map[string]EncoderT[Type]),
 		encoders: make(map[string][]EncoderT[Type]),
 	}
 
-	var status []EncoderT[Type]
 	var headers []EncoderT[Type]
 
 	for _, value := range encoders {
@@ -44,9 +36,6 @@ func NewAcceptable[Type any](
 
 		case component.Header:
 			headers = append(headers, value)
-
-			//case component.Status:
-			//	status = append(status, value)
 		}
 
 	}
@@ -61,7 +50,6 @@ func NewAcceptable[Type any](
 		for _, mediaType := range encoder.ContentTypes() {
 
 			var encodes []EncoderT[Type]
-			encodes = append(encodes, status...)
 			encodes = append(encodes, headers...)
 			encodes = append(encodes, encoder)
 
@@ -69,22 +57,6 @@ func NewAcceptable[Type any](
 			result.types = append(result.types, mediaType)
 		}
 	}
-
-	//mapped := make(map[string]EncoderT[Type])
-	//types := make([]contenttype.MediaType, 0, len(encoders))
-
-	//for i, encoder := range encoders {
-	//
-	//	if encoder.Component() != component.Body {
-	//		continue
-	//	}
-	//
-	//	for _, mediaType := range encoder.ContentTypes() {
-	//		//result.body[mediaType.MIME()] = encoder
-	//		result.types = append(result.types, mediaType)
-	//		result.body2[mediaType.MIME()] = i
-	//	}
-	//}
 
 	return result
 }
@@ -103,27 +75,11 @@ func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptable
 	}
 
 	var ok bool
-	//result.TransformerEncoder, ok = receiver.body[result.MediaType.MIME()]
-	//if ok {
-	//	return &result, nil
-	//}
+
 	result.Encoder, ok = receiver.encoders[result.MediaType.MIME()]
 	if !ok {
 		return nil, nil
 	}
-
-	//for i, value := range receiver.body {
-	//
-	//	if i == body {
-	//		result.TransformerEncoder = append(result.TransformerEncoder, value)
-	//		continue
-	//	}
-	//
-	//	if arrutil.In(i, receiver.nonBody) {
-	//		result.TransformerEncoder = append(result.TransformerEncoder, value)
-	//		continue
-	//	}
-	//}
 
 	return &result, nil
 

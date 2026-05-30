@@ -8,21 +8,21 @@ import (
 	"github.com/aeralia/http_server/response/errors"
 )
 
-type StdOption[Data any] struct {
+type StdParam[Data any] struct {
 	StatusCode int
 	Body       function.Factory[Data]
 	Encoders   []encoder.EncoderT[Data]
 }
 
 type Std[Data any] struct {
-	option     StdOption[Data]
+	option     StdParam[Data]
 	acceptable *encoder.Acceptable[Data]
 
 	WrapResponse[Data]
 }
 
 func NewStd[Data any](
-	option StdOption[Data],
+	option StdParam[Data],
 ) ResponseT[Data] {
 
 	result := &Std[Data]{
@@ -44,7 +44,7 @@ func NewStdParam[Data any](
 	encoders ...encoder.EncoderT[Data],
 ) ResponseT[Data] {
 
-	return NewStd(StdOption[Data]{
+	return NewStd(StdParam[Data]{
 		StatusCode: status,
 		Body:       body,
 		Encoders:   encoders,
@@ -56,6 +56,7 @@ func (this *Std[Data]) SetEncoders(encoders []encoder.EncoderT[Data]) {
 	this.option.Encoders = encoders
 	this.acceptable = encoder.NewAcceptable[Data](encoders)
 }
+
 func (this *Std[Data]) EncodersT() []encoder.EncoderT[Data] {
 
 	return this.option.Encoders

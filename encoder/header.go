@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/aeralia/content_type/content_type"
 	"github.com/aeralia/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 
 type Header struct {
-	//content_types.All
 	WrapEncoder[http.Header]
 	ComposeContentTypes
 }
@@ -26,7 +26,7 @@ func NewHeader() *Header {
 		ComposeEncoderT: result,
 	}
 	result.ComposeContentTypes = []contenttype.MediaType{
-		contenttype.NewMediaType("*/*"),
+		content_type.All,
 	}
 
 	return result

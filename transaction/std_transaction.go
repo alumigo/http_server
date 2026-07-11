@@ -15,8 +15,8 @@ type TransactionOpt[Req any, Res any] struct {
 }
 
 type StdTransaction[Req any, Res any] struct {
-	handler ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, TransformerSchema]*/]
-	Handler handler.Handler[Req, Res]
+	ComposeHandler ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res /*, *handler.Param[T, TransformerSchema]*/]
+	Handler        handler.Handler[Req, Res]
 	WrapTransaction[Req, Res]
 }
 
@@ -36,7 +36,7 @@ func NewTransaction[Req any, Res any](
 
 	result := &StdTransaction[Req, Res]{
 		Handler: h,
-		handler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res]{
+		ComposeHandler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res]{
 			Request:  req,
 			Response: res,
 		},
@@ -51,17 +51,17 @@ func NewTransaction[Req any, Res any](
 
 func (receiver *StdTransaction[Req, Res]) RequestT() request.RequestT[Req] {
 
-	return receiver.handler.Request
+	return receiver.ComposeHandler.Request
 }
 
 func (receiver *StdTransaction[Req, Res]) ResponseT() response.ResponseT[Res] {
 
-	return receiver.handler.Response
+	return receiver.ComposeHandler.Response
 }
 
 func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 
-	result, err := receiver.handler.PreHandle(reqHttp)
+	result, err := receiver.ComposeHandler.PreHandle(reqHttp)
 	if err != nil {
 		return err
 	}
@@ -73,6 +73,6 @@ func (receiver *StdTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.
 		return err
 	}
 
-	return receiver.handler.PostHandle(reqHttp, rs, result)
+	return receiver.ComposeHandler.PostHandle(reqHttp, rs, result)
 
 }

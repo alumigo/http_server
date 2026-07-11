@@ -31,12 +31,6 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 	return result
 }
 
-//func (receiver *JsonNative[Data]) ContentTypes() []contenttype.MediaType {
-//
-//	return content_type.Json
-//
-//}
-
 func (receiver *JsonNative[Data]) Source() component.Component {
 
 	return component.Body

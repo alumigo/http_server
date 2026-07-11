@@ -36,7 +36,8 @@ func (receiver *Cached[Req]) CacheKey(req *http.Request) (string, error) {
 
 func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []DecoderT[Req], err error) {
 
-	key, err := receiver.CacheKey(req)
+	var key string
+	key, err = receiver.CacheKey(req)
 	if err != nil {
 		return nil, err
 	}

@@ -16,11 +16,6 @@ type Header struct {
 
 func NewHeader() *Header {
 
-	// TODO REMOVE
-	var temp EncoderT[http.Header]
-	temp = &Header{}
-	_ = temp
-
 	result := &Header{}
 	result.WrapEncoder = WrapEncoder[http.Header]{
 		ComposeEncoderT: result,

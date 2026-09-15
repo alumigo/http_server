@@ -3,7 +3,7 @@ package response
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/encoder"
+	"github.com/alumigo/http_server/encoder"
 	"github.com/elnormous/contenttype"
 )
 

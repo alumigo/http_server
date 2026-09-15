@@ -3,10 +3,10 @@ package transaction
 import (
 	"net/http"
 
-	encoder2 "github.com/aeralia/http_server/encoder"
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
-	"github.com/aeralia/http_server/transaction/handler"
+	encoder2 "github.com/alumigo/http_server/encoder"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
+	"github.com/alumigo/http_server/transaction/handler"
 )
 
 type ComposeHandlerPreResult[Req any, Res any] struct {

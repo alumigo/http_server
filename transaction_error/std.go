@@ -3,10 +3,10 @@ package transaction_error
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
-	"github.com/aeralia/http_server/transaction"
-	"github.com/aeralia/http_server/transaction_error/handler"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
+	"github.com/alumigo/http_server/transaction"
+	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
 type TransactionErrorOpt[Req any, Res any, Err error] struct {

@@ -3,7 +3,7 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 )
 
 type Error[Target error] struct {

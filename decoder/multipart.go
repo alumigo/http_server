@@ -3,9 +3,10 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_type"
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
+	"github.com/alumigo/content_type"
+	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/http_server/data"
 	"github.com/elnormous/contenttype"
 	"github.com/samber/lo"
 )
@@ -14,7 +15,7 @@ type MultipartOpt func(*Multipart)
 
 func MultipartOptAffixes(affixes [][2]rune) MultipartOpt {
 	return func(m *Multipart) {
-		m.Affixes = container.NewHttpAffixes(affixes)
+		m.Affixes = data.NewHttpAffixes(affixes)
 	}
 }
 func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
@@ -26,7 +27,7 @@ func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
 type Multipart struct {
 	ComposeInitializeNoop
 
-	Affixes   *container.HttpAffixes
+	Affixes   *data.HttpAffixes
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
@@ -64,13 +65,13 @@ func (receiver *Multipart) Source() component.Component {
 
 func (receiver *Multipart) DecodeT(
 	req *http.Request,
-	data func(container.MapGetValue) error,
+	Data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {
 
 	err := req.ParseMultipartForm(receiver.MaxMemory)
 
 	if err != nil {
-		return data, err
+		return Data, err
 	}
 
 	maps := make(map[string][]any, len(req.MultipartForm.File)+len(req.MultipartForm.Value))
@@ -82,8 +83,8 @@ func (receiver *Multipart) DecodeT(
 		maps[key] = append(maps[key], lo.ToAnySlice(values)...)
 	}
 
-	accessors := container.NewHttpFrom2Map(receiver.Affixes, maps)
+	accessors := data.NewHttpFrom2Map(receiver.Affixes, maps)
 
-	return data, data(accessors)
+	return Data, Data(accessors)
 
 }

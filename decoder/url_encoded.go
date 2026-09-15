@@ -3,15 +3,16 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_type"
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
+	"github.com/alumigo/content_type"
+	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/http_server/data"
 	"github.com/elnormous/contenttype"
 )
 
 type UrlEncoded struct {
 	ComposeInitializeNoop
-	affixes *container.HttpAffixes
+	affixes *data.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
 	ComposeContentTypes
@@ -25,7 +26,7 @@ func NewUrlEncoded(
 	affixes [][2]rune,
 ) *UrlEncoded {
 	result := &UrlEncoded{
-		affixes: container.NewHttpAffixes(affixes),
+		affixes: data.NewHttpAffixes(affixes),
 	}
 
 	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
@@ -46,18 +47,18 @@ func (receiver *UrlEncoded) Source() component.Component {
 func (receiver *UrlEncoded) DecodeT(
 	//rr Request,
 	req *http.Request,
-	data func(container.MapGetValue) error,
+	Data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {
 
 	err := req.ParseForm()
 	if err != nil {
-		return data, err
+		return Data, err
 	}
 
-	maps := container.UrlValue(req.PostForm)
+	maps := data.UrlValue(req.PostForm)
 
-	accessors := container.NewHttpFrom2Map(receiver.affixes, maps)
+	accessors := data.NewHttpFrom2Map(receiver.affixes, maps)
 
-	return data, data(accessors)
+	return Data, Data(accessors)
 
 }

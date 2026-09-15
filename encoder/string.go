@@ -3,7 +3,7 @@ package encoder
 import (
 	"errors"
 
-	"github.com/aeralia/http_server/component"
+	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 

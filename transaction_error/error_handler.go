@@ -3,7 +3,7 @@ package transaction_error
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/transaction"
+	"github.com/alumigo/http_server/transaction"
 )
 
 type ErrorHandler[Req any, Res any] struct {

@@ -3,9 +3,10 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/content_type/content_type"
-	"github.com/aeralia/errors/errors"
-	errors2 "github.com/aeralia/http_server/errors"
+	"github.com/alumigo/errors"
+
+	"github.com/alumigo/content_type"
+	errors2 "github.com/alumigo/http_server/errors"
 	"github.com/elnormous/contenttype"
 	"github.com/gookit/goutil/arrutil"
 	"github.com/samber/lo"

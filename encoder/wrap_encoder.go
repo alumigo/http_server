@@ -1,8 +1,6 @@
 package encoder
 
-import (
-	"github.com/aeralia/errors/errors"
-)
+import "github.com/alumigo/errors"
 
 type WrapEncoderSubject[Req any] interface {
 	ComposeEncoderT[Req]

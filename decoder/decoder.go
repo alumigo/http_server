@@ -3,7 +3,7 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/component"
+	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 

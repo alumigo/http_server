@@ -1,7 +1,7 @@
 package encoder
 
 import (
-	"github.com/aeralia/http_server/component"
+	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 	"github.com/goccy/go-json"
 )

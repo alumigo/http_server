@@ -1,7 +1,7 @@
 package errors
 
 import (
-	"github.com/aeralia/http_server/encoder"
+	"github.com/alumigo/http_server/encoder"
 	contenttype2 "github.com/elnormous/contenttype"
 	"github.com/samber/lo"
 

@@ -1,7 +1,7 @@
 package decoder
 
 import (
-	"github.com/aeralia/conversion/conversion"
+	"github.com/alumigo/conversion"
 )
 
 type Parsers struct {

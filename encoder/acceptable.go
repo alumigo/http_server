@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/aeralia/http_server/component"
+	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 

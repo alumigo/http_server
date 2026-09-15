@@ -1,7 +1,7 @@
 package handler
 
 import (
-	"github.com/aeralia/http_server/body"
+	"github.com/alumigo/http_server/body"
 )
 
 func Validated[Req body.Validatable, Res any](p *Param[Req, Res]) error {

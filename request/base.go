@@ -3,9 +3,9 @@ package request
 import (
 	"net/http"
 
-	"github.com/aeralia/function/function"
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/http_server/decoder"
+	"github.com/alumigo/function/function"
+	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/http_server/decoder"
 	"github.com/samber/lo"
 )
 

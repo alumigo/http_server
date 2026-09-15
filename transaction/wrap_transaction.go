@@ -1,8 +1,8 @@
 package transaction
 
 import (
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
 )
 
 type WrapTransaction[Req any, Res any] struct {

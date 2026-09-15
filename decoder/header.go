@@ -3,8 +3,9 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
+	"github.com/alumigo/http_server/component"
+	data2 "github.com/alumigo/http_server/data"
 	"github.com/elnormous/contenttype"
 )
 
@@ -41,6 +42,6 @@ func (receiver *Header) DecodeT(
 	error,
 ) {
 
-	accessors := container.NewHeader(req.Header)
+	accessors := data2.NewHeader(req.Header)
 	return data, data(accessors)
 }

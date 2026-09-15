@@ -3,9 +3,9 @@ package transaction
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
-	"github.com/aeralia/http_server/transaction/handler"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
+	"github.com/alumigo/http_server/transaction/handler"
 )
 
 type TransactionOpt[Req any, Res any] struct {

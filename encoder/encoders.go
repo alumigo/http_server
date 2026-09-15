@@ -1,7 +1,7 @@
 package encoder
 
 import (
-	"github.com/aeralia/content_type/content_type"
+	"github.com/alumigo/content_type"
 	"github.com/gookit/goutil/arrutil"
 )
 

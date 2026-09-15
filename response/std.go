@@ -3,9 +3,9 @@ package response
 import (
 	"net/http"
 
-	"github.com/aeralia/function/function"
-	"github.com/aeralia/http_server/encoder"
-	"github.com/aeralia/http_server/response/errors"
+	"github.com/alumigo/function/function"
+	"github.com/alumigo/http_server/encoder"
+	"github.com/alumigo/http_server/response/errors"
 )
 
 type StdParam[Data any] struct {

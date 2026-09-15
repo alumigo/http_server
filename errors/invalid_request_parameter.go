@@ -1,6 +1,6 @@
 package errors
 
-import "github.com/aeralia/errors/errors"
+import errors "github.com/alumigo/errors"
 
 type InvalidRequestParameter struct {
 	errors.PreviousError

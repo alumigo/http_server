@@ -3,7 +3,7 @@ package request
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/decoder"
+	"github.com/alumigo/http_server/decoder"
 )
 
 type RequestT[Req any] interface {

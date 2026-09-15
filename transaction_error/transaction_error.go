@@ -3,8 +3,8 @@ package transaction_error
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/request"
-	"github.com/aeralia/http_server/response"
+	"github.com/alumigo/http_server/request"
+	"github.com/alumigo/http_server/response"
 )
 
 type TransactionErrorT[Req any, Res any, Err error] interface {

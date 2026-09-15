@@ -3,14 +3,15 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/aeralia/http_server/component"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
+	"github.com/alumigo/http_server/component"
+	"github.com/alumigo/http_server/data"
 	"github.com/elnormous/contenttype"
 )
 
 type Query struct {
 	ComposeInitializeNoop
-	affixes *container.HttpAffixes
+	affixes *data.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
 }
@@ -25,7 +26,7 @@ func NewQuery(
 ) (result *Query) {
 
 	result = &Query{
-		affixes: container.NewHttpAffixes(affixes),
+		affixes: data.NewHttpAffixes(affixes),
 	}
 
 	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
@@ -47,15 +48,15 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Query) DecodeT(
 	req *http.Request,
-	data func(container.MapGetValue) error,
+	Data func(container.MapGetValue) error,
 ) (
 	func(container.MapGetValue) error,
 	error,
 ) {
 
-	maps := container.UrlValue(req.URL.Query())
+	maps := data.UrlValue(req.URL.Query())
 
-	accessors := container.NewHttpFrom2Map(receiver.affixes, maps)
+	accessors := data.NewHttpFrom2Map(receiver.affixes, maps)
 
-	return data, data(accessors)
+	return Data, Data(accessors)
 }

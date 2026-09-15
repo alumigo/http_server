@@ -1,8 +1,8 @@
 package request
 
 import (
-	"github.com/aeralia/function/function"
-	"github.com/aeralia/http_server/decoder"
+	"github.com/alumigo/function/function"
+	"github.com/alumigo/http_server/decoder"
 )
 
 type Std[Data any] struct {

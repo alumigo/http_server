@@ -1,7 +1,7 @@
 package handler
 
 import (
-	thandler "github.com/aeralia/http_server/transaction/handler"
+	thandler "github.com/alumigo/http_server/transaction/handler"
 )
 
 // type Handler[Req any, Res any, Err error] handler.Handler[*Param[Req, Res, Err]]

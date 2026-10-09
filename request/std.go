@@ -1,7 +1,7 @@
 package request
 
 import (
-	"github.com/alumigo/function/function"
+	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/decoder"
 )
 

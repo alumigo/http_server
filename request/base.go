@@ -3,7 +3,7 @@ package request
 import (
 	"net/http"
 
-	"github.com/alumigo/function/function"
+	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/http_server/decoder"
 	"github.com/samber/lo"

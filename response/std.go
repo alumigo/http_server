@@ -3,7 +3,7 @@ package response
 import (
 	"net/http"
 
-	"github.com/alumigo/function/function"
+	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/response/errors"
 )

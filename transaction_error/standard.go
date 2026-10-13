@@ -3,6 +3,7 @@ package transaction_error
 import (
 	"net/http"
 
+	"github.com/alumigo/errors"
 	"github.com/alumigo/http_server/request"
 	"github.com/alumigo/http_server/response"
 	"github.com/alumigo/http_server/transaction"
@@ -68,9 +69,12 @@ func (this *Standard[Req, Res, Err]) HandleT(
 		Error: value,
 	}
 
-	err = this.Handler(param)
-	if err != nil {
-		return err
+	ok, err2 := this.Handler(param)
+	if err2 != nil {
+		return errors.Errors{err2, value}
+	}
+	if !ok {
+		return value
 	}
 
 	return this.handler.PostHandle(req, res, result)

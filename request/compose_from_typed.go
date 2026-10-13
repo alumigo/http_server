@@ -6,12 +6,12 @@ import (
 	"github.com/alumigo/http_server/decoder"
 )
 
-type WrapRequestSubject[Req any] interface {
+type ComposeFromTyped[Req any] interface {
 	ComposeHandlerT[Req]
 }
 
 type WrapRequest[Req any] struct {
-	WrapRequestSubject[Req]
+	ComposeFromTyped[Req]
 }
 
 func (this *WrapRequest[Req]) Body() any {

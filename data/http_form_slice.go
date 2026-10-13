@@ -45,7 +45,7 @@ func (this *HttpFormSlice) GetItem(key any) (any, bool, error) {
 
 	asserted, ok := key.(string)
 	if !ok {
-		return nil, false, errors2.NewTypeFromValue(asserted, key, nil)
+		return nil, false, errors2.NewTypeFromValue(asserted, key)
 	}
 
 	return this.GetItemT(asserted)

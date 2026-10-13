@@ -8,28 +8,28 @@ import (
 	"github.com/alumigo/http_server/response/errors"
 )
 
-type StdParam[Data any] struct {
+type StandardParam[Data any] struct {
 	StatusCode int
 	Body       function.Factory[Data]
 	Encoders   []encoder.EncoderT[Data]
 }
 
-type Std[Data any] struct {
-	option     StdParam[Data]
+type Standard[Data any] struct {
+	option     StandardParam[Data]
 	acceptable *encoder.Acceptable[Data]
 
-	WrapResponse[Data]
+	ComposeFromTyped[Data]
 }
 
-func NewStd[Data any](
-	option StdParam[Data],
+func NewStandard[Data any](
+	option StandardParam[Data],
 ) ResponseT[Data] {
 
-	result := &Std[Data]{
+	result := &Standard[Data]{
 		option: option,
 	}
 
-	result.WrapResponse = WrapResponse[Data]{
+	result.ComposeFromTyped = ComposeFromTyped[Data]{
 		ComposeResponseT: result,
 	}
 
@@ -38,41 +38,41 @@ func NewStd[Data any](
 	return result
 }
 
-func NewStdParam[Data any](
+func NewDefaultParam[Data any](
 	status int,
 	body function.Factory[Data],
 	encoders ...encoder.EncoderT[Data],
 ) ResponseT[Data] {
 
-	return NewStd(StdParam[Data]{
+	return NewStandard(StandardParam[Data]{
 		StatusCode: status,
 		Body:       body,
 		Encoders:   encoders,
 	})
 }
 
-func (this *Std[Data]) SetEncoders(encoders []encoder.EncoderT[Data]) {
+func (this *Standard[Data]) SetEncoders(encoders []encoder.EncoderT[Data]) {
 
 	this.option.Encoders = encoders
 	this.acceptable = encoder.NewAcceptable[Data](encoders)
 }
 
-func (this *Std[Data]) EncodersT() []encoder.EncoderT[Data] {
+func (this *Standard[Data]) EncodersT() []encoder.EncoderT[Data] {
 
 	return this.option.Encoders
 }
 
-func (this *Std[Data]) BodyT() Data {
+func (this *Standard[Data]) BodyT() Data {
 
 	return this.option.Body()
 }
 
-func (this *Std[Body]) Status() int {
+func (this *Standard[Body]) Status() int {
 
 	return this.option.StatusCode
 }
 
-func (this *Std[Res]) HandleT(
+func (this *Standard[Res]) HandleT(
 	r *http.Request,
 ) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error) {
 

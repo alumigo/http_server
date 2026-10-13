@@ -28,7 +28,7 @@ func (this *Error[Target]) Decode(r *http.Request, e error) (error, error) {
 
 	asserted, ok := e.(Target)
 	if !ok {
-		return asserted, errors.NewTypeFromValue(*new(Target), e, nil)
+		return asserted, errors.NewTypeFromValue(*new(Target), e)
 	}
 
 	return this.DecoderT.DecodeT(r, asserted)

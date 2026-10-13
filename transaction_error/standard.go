@@ -9,67 +9,70 @@ import (
 	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
-type TransactionErrorOpt[Req any, Res any, Err error] struct {
+type StandardOpt[Req any, Res any, Err error] struct {
 	Response response.ResponseT[Res]
 	Request  request.HandlerT[Req]
 }
 
-type StdError[Req any, Res any, Err error] struct {
+type Standard[Req any, Res any, Err error] struct {
 	handler transaction.ComposeHandler[request.HandlerT[Req], response.ResponseT[Res], Req, Res]
 	Handler handler.Handler[Req, Res, Err]
-
-	ComposeTransactionErrorT[Req, Res, Err]
+	ComposeFromTyped[Req, Res, Err]
 }
 
-func NewError[Req any, Res any, Err error](
+func NewStandard[Req any, Res any, Err error](
 	req request.HandlerT[Req],
 	res response.ResponseT[Res],
-	Handler handler.Handler[Req, Res, Err],
-) *StdError[Req, Res, Err] {
+	handler handler.Handler[Req, Res, Err],
+) *Standard[Req, Res, Err] {
 
-	result := &StdError[Req, Res, Err]{
+	result := &Standard[Req, Res, Err]{
 
 		handler: transaction.ComposeHandler[request.HandlerT[Req], response.ResponseT[Res], Req, Res /*, *handler.ParamError[T, TransformerSchema, Err]*/]{
 			Request:  req,
 			Response: res,
 		},
-		Handler: Handler,
+		Handler: handler,
 	}
 
-	result.ComposeTransactionErrorT = ComposeTransactionErrorT[Req, Res, Err]{
+	result.ComposeFromTyped = ComposeFromTyped[Req, Res, Err]{
 		ComposeErrorT: result,
 	}
 
 	return result
 }
 
-func (receiver *StdError[Req, Res, Err]) RequestT() request.HandlerT[Req] {
+func (this *Standard[Req, Res, Err]) RequestT() request.HandlerT[Req] {
 
-	return receiver.handler.Request
+	return this.handler.Request
 }
 
-func (receiver *StdError[Req, Res, Err]) ResponseT() response.ResponseT[Res] {
+func (this *Standard[Req, Res, Err]) ResponseT() response.ResponseT[Res] {
 
-	return receiver.handler.Response
+	return this.handler.Response
 }
 
-func (receiver *StdError[Req, Res, Err]) HandleT(req *http.Request, res http.ResponseWriter, Er Err) error {
+func (this *Standard[Req, Res, Err]) HandleT(
+	req *http.Request,
+	res http.ResponseWriter,
+	value Err,
+) error {
 
-	result, err := receiver.handler.PreHandle(req)
+	result, err := this.handler.PreHandle(req)
 	if err != nil {
 		return err
 	}
 
 	param := &handler.Param[Req, Res, Err]{
 		Param: result.Param,
-		Error: Er,
+		Error: value,
 	}
 
-	err = receiver.Handler(param)
+	err = this.Handler(param)
 	if err != nil {
 		return err
 	}
 
-	return receiver.handler.PostHandle(req, res, result)
+	return this.handler.PostHandle(req, res, result)
 
 }

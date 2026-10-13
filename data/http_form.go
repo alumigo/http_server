@@ -71,7 +71,7 @@ func (this *HttpForm) GetItem(key any) (any, bool, error) {
 
 	str, ok := key.(string)
 	if !ok {
-		return nil, false, errors2.NewTypeFromValue(str, key, nil)
+		return nil, false, errors2.NewTypeFromValue(str, key)
 	}
 
 	return this.GetItemT(str)

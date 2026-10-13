@@ -5,7 +5,7 @@ import (
 	"github.com/alumigo/http_server/decoder"
 )
 
-type Std[Data any] struct {
+type Standard[Data any] struct {
 	*Base[Data]
 	method string
 	path   string
@@ -13,19 +13,19 @@ type Std[Data any] struct {
 	WrapRequest[Data]
 }
 
-func NewStd[Data any](
+func NewStandard[Data any](
 	method string,
 	path string,
 	body function.Factory[Data],
 	decoders ...decoder.DecoderT[Data],
-) *Std[Data] {
+) *Standard[Data] {
 
-	result := &Std[Data]{
+	result := &Standard[Data]{
 		Base: NewBase(body, decoders),
 	}
 
 	result.WrapRequest = WrapRequest[Data]{
-		WrapRequestSubject: result,
+		ComposeFromTyped: result,
 	}
 	//result.SetBodyFactory(body)
 	//result.SetDecoders(decoders)
@@ -34,22 +34,22 @@ func NewStd[Data any](
 	return result
 }
 
-func (receiver *Std[Body]) SetMethod(method string) {
+func (receiver *Standard[Body]) SetMethod(method string) {
 
 	receiver.method = method
 }
 
-func (receiver *Std[Body]) Method() string {
+func (receiver *Standard[Body]) Method() string {
 
 	return receiver.method
 }
 
-func (receiver *Std[Body]) SetPath(path string) {
+func (receiver *Standard[Body]) SetPath(path string) {
 
 	receiver.path = path
 }
 
-func (receiver *Std[Body]) Path() string {
+func (receiver *Standard[Body]) Path() string {
 
 	return receiver.path
 }

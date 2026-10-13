@@ -35,7 +35,7 @@ func (this *Header) Set(header any) error {
 		return nil
 	}
 
-	return errors.NewTypeFromValue(header, http.Header{}, nil)
+	return errors.NewTypeFromValue(header, http.Header{})
 }
 
 func (this *Header) Get() any {
@@ -64,7 +64,7 @@ func (this *Header) SetItem(key any, value any) error {
 
 	assertedKey, ok := key.(string)
 	if !ok {
-		return errors.NewTypeFromValue(assertedKey, key, nil)
+		return errors.NewTypeFromValue(assertedKey, key)
 	}
 
 	switch asserted := value.(type) {
@@ -76,7 +76,7 @@ func (this *Header) SetItem(key any, value any) error {
 		return this.SetItemT(assertedKey, []string{asserted})
 
 	default:
-		return errors.NewTypeFromValue([]string{}, asserted, nil)
+		return errors.NewTypeFromValue([]string{}, asserted)
 	}
 
 }
@@ -85,7 +85,7 @@ func (this *Header) GetItem(key any) (any, bool, error) {
 
 	assertedKey, ok := key.(string)
 	if !ok {
-		return nil, false, errors.NewTypeFromValue(assertedKey, key, nil)
+		return nil, false, errors.NewTypeFromValue(assertedKey, key)
 	}
 
 	return this.GetItemT(assertedKey)

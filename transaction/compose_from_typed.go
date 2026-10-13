@@ -5,16 +5,16 @@ import (
 	"github.com/alumigo/http_server/response"
 )
 
-type WrapTransaction[Req any, Res any] struct {
+type ComposeFromTyped[Req any, Res any] struct {
 	ComposeTransactionT[Req, Res]
 }
 
-func (this *WrapTransaction[Req, Res]) Request() request.Request {
+func (this *ComposeFromTyped[Req, Res]) Request() request.Request {
 
 	return this.RequestT()
 }
 
-func (this *WrapTransaction[Req, Res]) Response() response.Response {
+func (this *ComposeFromTyped[Req, Res]) Response() response.Response {
 
 	return this.ResponseT()
 

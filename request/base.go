@@ -24,7 +24,7 @@ func NewBase[Data any](
 
 	result := &Base[Data]{}
 	result.WrapRequest = WrapRequest[Data]{
-		WrapRequestSubject: result,
+		ComposeFromTyped: result,
 	}
 	result.SetBodyFactory(body)
 	result.SetDecoders(decoders)

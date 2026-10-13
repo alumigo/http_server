@@ -14,7 +14,7 @@ func (this *WrapEncoder[Req]) Encode(p Parameter[any]) error {
 
 	asserted, ok := p.Data.(Req)
 	if !ok {
-		return errors.NewTypeFromValue(*new(Parameter[Req]), p, nil)
+		return errors.NewTypeFromValue(*new(Parameter[Req]), p)
 	}
 
 	return this.EncodeT(ParameterWithData(p, asserted))

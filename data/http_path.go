@@ -27,7 +27,7 @@ func (h *HttpPath) GetItemT(key any) (container.Get, bool, error) {
 
 	k, ok := key.(string)
 	if !ok {
-		return nil, false, errors.NewType(reflect.TypeOf(""), reflect.TypeOf(k), nil)
+		return nil, false, errors.NewType(reflect.TypeOf(""), reflect.TypeOf(k))
 	}
 
 	result := h.path[k]

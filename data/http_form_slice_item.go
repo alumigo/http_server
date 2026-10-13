@@ -63,7 +63,7 @@ func (this *HttpFormSliceItem) GetItem(key any) (any, bool, error) {
 		return this.Slice.GetItemT(asserted)
 
 	default:
-		return nil, false, errors2.NewTypeFromValue("", key, nil)
+		return nil, false, errors2.NewTypeFromValue("", key)
 	}
 
 }

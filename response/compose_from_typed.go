@@ -7,21 +7,21 @@ import (
 	"github.com/samber/lo"
 )
 
-type WrapResponse[Req any] struct {
+type ComposeFromTyped[Req any] struct {
 	ComposeResponseT[Req]
 }
 
-func (this *WrapResponse[Req]) Body() any {
+func (this *ComposeFromTyped[Req]) Body() any {
 
 	return this.BodyT()
 }
 
-func (this *WrapResponse[Req]) Encoders() []encoder.Encoder {
+func (this *ComposeFromTyped[Req]) Encoders() []encoder.Encoder {
 
 	return encoder.ToEncoders(this.EncodersT())
 }
 
-func (this *WrapResponse[Req]) Handle(req *http.Request) (*EncodersAcceptableMediaTypeResult, any, error) {
+func (this *ComposeFromTyped[Req]) Handle(req *http.Request) (*EncodersAcceptableMediaTypeResult, any, error) {
 
 	result, data, err := this.HandleT(req)
 	if err != nil {

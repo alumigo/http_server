@@ -7,15 +7,15 @@ import (
 	"github.com/alumigo/http_server/response"
 )
 
-type TransactionErrorT[Req any, Res any, Err error] interface {
-	ComposeErrorT[Req, Res, Err]
-	TransactionError
-}
-
 type TransactionError interface {
 	Request() request.Handler
 	Response() response.Response
 	Handle(*http.Request, http.ResponseWriter, error) error
+}
+
+type TransactionErrorT[Req any, Res any, Err error] interface {
+	ComposeErrorT[Req, Res, Err]
+	TransactionError
 }
 
 type ComposeErrorT[Req any, Res any, Err error] interface {

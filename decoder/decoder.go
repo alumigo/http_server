@@ -11,6 +11,7 @@ type ContentTypesContainer interface {
 	ContentTypes() []contenttype.MediaType
 }
 
+type decoderT[Target any] = DecoderT[Target]
 type DecoderT[Target any] interface {
 	Decoder
 	DecodeT(*http.Request, Target) (Target, error)

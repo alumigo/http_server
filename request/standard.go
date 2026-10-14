@@ -17,7 +17,7 @@ func NewStandard[Data any](
 	method string,
 	path string,
 	body function.Factory[Data],
-	decoders ...decoder.DecoderT[Data],
+	decoders decoder.DecoderT[Data],
 ) *Standard[Data] {
 
 	result := &Standard[Data]{

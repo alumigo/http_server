@@ -25,13 +25,13 @@ type HandlerT[Req any] interface {
 
 type ComposeHandlerT[Req any] interface {
 	BodyT() Req
-	DecodersT() []decoder.DecoderT[Req]
+	DecoderT() decoder.DecoderT[Req]
 	HandleT(*http.Request) (Req, error)
 }
 
 type Handler interface {
 	Body() any
-	Decoders() []decoder.Decoder
+	Decoder() decoder.Decoder
 	Handle(*http.Request) (any, error)
 }
 

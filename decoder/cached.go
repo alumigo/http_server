@@ -9,19 +9,19 @@ import (
 
 type Cached[Req any] struct {
 	caches sync.Map
-	decodersT[Req]
+	decoderT[Req]
 }
 
-func NewCached[Req any](decoders []DecoderT[Req]) *Cached[Req] {
+func NewCached[Req any](decoders DecoderT[Req]) *Cached[Req] {
 	return &Cached[Req]{
-		decodersT: decoders,
+		decoderT: decoders,
 	}
 
 }
 
-func (receiver *Cached[Req]) Decoders() []DecoderT[Req] {
+func (receiver *Cached[Req]) DecoderT() DecoderT[Req] {
 
-	return receiver.decodersT
+	return receiver.decoderT
 }
 
 func (receiver *Cached[Req]) CacheKey(req *http.Request) (string, error) {
@@ -48,7 +48,7 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res DecoderT[Req]
 	}
 
 	//res, err = receiver.decodersT.FilterRequest(req)
-	res, _, err = FilterRequestT(receiver.decodersT, req)
+	res, _, err = FilterRequestT(receiver.decoderT, req)
 	if err != nil {
 		return nil, err
 	}

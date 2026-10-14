@@ -7,7 +7,6 @@ import (
 	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/http_server/decoder"
-	"github.com/samber/lo"
 )
 
 type Base[Data any] struct {
@@ -20,7 +19,7 @@ type Base[Data any] struct {
 
 func NewBase[Data any](
 	body function.Factory[Data],
-	decoders []decoder.DecoderT[Data],
+	decoders decoder.DecoderT[Data],
 ) *Base[Data] {
 
 	result := &Base[Data]{}
@@ -32,18 +31,21 @@ func NewBase[Data any](
 	return result
 }
 
-func (receiver *Base[Data]) SetDecoders(Decoders []decoder.DecoderT[Data]) {
+func (receiver *Base[Data]) SetDecoders(Decoders decoder.DecoderT[Data]) {
 
 	receiver.decoders = decoder.NewCached(Decoders)
-	receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](Decoders, nil, func(item decoder.DecoderT[Data]) bool {
-		return slices.Contains(item.Source(), component.Body)
-	}) != nil
+
+	receiver.hasBodyDecoder = slices.Contains(Decoders.Source(), component.Body)
+
+	//receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](Decoders, nil, func(item decoder.DecoderT[Data]) bool {
+	//	return slices.Contains(item.Source(), component.Body)
+	//}) != nil
 
 }
 
-func (receiver *Base[Data]) DecodersT() []decoder.DecoderT[Data] {
+func (receiver *Base[Data]) DecoderT() decoder.DecoderT[Data] {
 
-	return receiver.decoders.Decoders()
+	return receiver.decoders.DecoderT()
 }
 
 func (receiver *Base[Data]) SetBodyFactory(body function.Factory[Data]) {

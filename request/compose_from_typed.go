@@ -19,9 +19,9 @@ func (this *WrapRequest[Req]) Body() any {
 	return this.BodyT()
 }
 
-func (this *WrapRequest[Req]) Decoders() []decoder.Decoder {
+func (this *WrapRequest[Req]) Decoder() decoder.Decoder {
 
-	return decoder.ToDecoders(this.DecodersT())
+	return this.DecoderT()
 }
 
 func (this *WrapRequest[Req]) Handle(req *http.Request) (any, error) {

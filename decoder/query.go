@@ -10,10 +10,13 @@ import (
 )
 
 type Query struct {
-	ComposeInitializeNoop
+	//ComposeInitializeNoop
 	affixes *data.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeFilter[func(container.MapGetValue) error]
+
+	//ComposeFilterRequest[func(container.MapGetValue) error]
 }
 
 func NewQueryDefault() (result *Query) {
@@ -29,16 +32,19 @@ func NewQuery(
 		affixes: data.NewHttpAffixes(affixes),
 	}
 
-	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
-		result,
-	}
+	//result.ComposeFilterRequest.DecoderT = result
+	result.ComposeFilter.DecoderT = result
+
+	result.ComposeDecoder.DecoderT = result
 
 	return result
 }
 
-func (receiver *Query) Source() component.Component {
+func (receiver *Query) Source() []component.Component {
 
-	return component.Query
+	return []component.Component{
+		component.Query,
+	}
 }
 
 func (receiver *Query) ContentTypes() []contenttype.MediaType {

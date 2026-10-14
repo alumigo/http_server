@@ -2,8 +2,6 @@ package decoder
 
 import (
 	"net/http"
-
-	"github.com/alumigo/errors"
 )
 
 type ComposeDecoderParam[Target any] interface {
@@ -11,16 +9,11 @@ type ComposeDecoderParam[Target any] interface {
 }
 
 type ComposeDecoder[Target any] struct {
-	Decoder ComposeDecoderParam[Target]
+	DecoderT[Target]
 }
 
-func (this *ComposeDecoder[Target]) Decode(r *http.Request, a any) (any, error) {
+func (this ComposeDecoder[Target]) Decode(r *http.Request, a any) (any, error) {
 
-	asserted, ok := a.(Target)
-	if !ok {
-		return asserted, errors.NewTypeFromValue(*new(Target), a)
-	}
-
-	return this.Decoder.DecodeT(r, asserted)
+	return DecodeFromTyped[Target](this.DecoderT, r, a)
 
 }

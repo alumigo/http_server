@@ -9,19 +9,19 @@ import (
 
 type Cached[Req any] struct {
 	caches sync.Map
-	decoders[Req]
+	decodersT[Req]
 }
 
 func NewCached[Req any](decoders []DecoderT[Req]) *Cached[Req] {
 	return &Cached[Req]{
-		decoders: decoders,
+		decodersT: decoders,
 	}
 
 }
 
 func (receiver *Cached[Req]) Decoders() []DecoderT[Req] {
 
-	return receiver.decoders
+	return receiver.decodersT
 }
 
 func (receiver *Cached[Req]) CacheKey(req *http.Request) (string, error) {
@@ -34,7 +34,7 @@ func (receiver *Cached[Req]) CacheKey(req *http.Request) (string, error) {
 	return mediaType.MIME(), nil
 }
 
-func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []DecoderT[Req], err error) {
+func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res DecoderT[Req], err error) {
 
 	var key string
 	key, err = receiver.CacheKey(req)
@@ -44,10 +44,11 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []DecoderT[Re
 
 	cached, ok := receiver.caches.Load(key)
 	if ok {
-		return cached.([]DecoderT[Req]), nil
+		return cached.(DecoderT[Req]), nil
 	}
 
-	res, err = receiver.decoders.FilterRequest(req)
+	//res, err = receiver.decodersT.FilterRequest(req)
+	res, _, err = FilterRequestT(receiver.decodersT, req)
 	if err != nil {
 		return nil, err
 	}
@@ -57,13 +58,13 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []DecoderT[Re
 
 }
 
-func (receiver *Cached[Req]) Decode( /*rr decoder.Request,*/ req *http.Request, target Req) (res Req, err error) {
+func (receiver *Cached[Req]) DecodeT( /*rr decoder.Request,*/ req *http.Request, target Req) (res Req, err error) {
 
-	var decs []DecoderT[Req]
+	var decs DecoderT[Req]
 	decs, err = receiver.FilterRequest(req)
 	if err != nil {
 		return
 	}
 
-	return Decoders[Req](decs).Decode( /*rr, */ req, target)
+	return decs.DecodeT( /*rr, */ req, target)
 }

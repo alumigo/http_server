@@ -11,19 +11,19 @@ import (
 )
 
 type JsonNative[Data any] struct {
-	ComposeInitializeNoop
+	//ComposeInitializeNoop
 	ComposeDecoder[Data]
+	ComposeFilter[Data]
 	ComposeContentTypes
+	//ComposeFilterRequest[Data]
 }
 
 func NewJsonNative[Data any]() *JsonNative[Data] {
 
 	result := &JsonNative[Data]{}
 
-	result.ComposeDecoder = ComposeDecoder[Data]{
-		result,
-	}
-
+	result.ComposeDecoder.DecoderT = result
+	result.ComposeFilter.DecoderT = result
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.Json,
 	}
@@ -31,10 +31,11 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 	return result
 }
 
-func (receiver *JsonNative[Data]) Source() component.Component {
+func (receiver *JsonNative[Data]) Source() []component.Component {
 
-	return component.Body
-
+	return []component.Component{
+		component.Body,
+	}
 }
 
 func (receiver *JsonNative[Data]) DecodeT(

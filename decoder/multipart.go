@@ -14,24 +14,31 @@ import (
 type MultipartOpt func(*Multipart)
 
 func MultipartOptAffixes(affixes [][2]rune) MultipartOpt {
+
 	return func(m *Multipart) {
+
 		m.Affixes = data.NewHttpAffixes(affixes)
 	}
 }
+
 func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
+
 	return func(m *Multipart) {
+
 		m.MaxMemory = maxMemory
 	}
 }
 
 type Multipart struct {
-	ComposeInitializeNoop
+	//ComposeInitializeNoop
 
 	Affixes   *data.HttpAffixes
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
 	ComposeContentTypes
+	//ComposeFilterRequest[func(container.MapGetValue) error]
+	ComposeFilter[func(container.MapGetValue) error]
 }
 
 func NewMultipart(
@@ -44,9 +51,10 @@ func NewMultipart(
 	}, option...)
 
 	result := &Multipart{}
-	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
-		result,
-	}
+	result.ComposeDecoder.DecoderT = result
+	//result.ComposeFilterRequest.DecoderT = result
+	result.ComposeFilter.DecoderT = result
+
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.Multipart,
 	}
@@ -58,9 +66,11 @@ func NewMultipart(
 	return result
 }
 
-func (receiver *Multipart) Source() component.Component {
+func (receiver *Multipart) Source() []component.Component {
 
-	return component.Body
+	return []component.Component{
+		component.Body,
+	}
 }
 
 func (receiver *Multipart) DecodeT(

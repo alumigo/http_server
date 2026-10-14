@@ -2,6 +2,7 @@ package request
 
 import (
 	"net/http"
+	"slices"
 
 	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/component"
@@ -35,7 +36,7 @@ func (receiver *Base[Data]) SetDecoders(Decoders []decoder.DecoderT[Data]) {
 
 	receiver.decoders = decoder.NewCached(Decoders)
 	receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](Decoders, nil, func(item decoder.DecoderT[Data]) bool {
-		return item.Source() == component.Body
+		return slices.Contains(item.Source(), component.Body)
 	}) != nil
 
 }
@@ -59,7 +60,7 @@ func (receiver *Base[Req]) HandleT(req *http.Request) (result Req, err error) {
 
 	result = receiver.BodyT()
 
-	result, err = receiver.decoders.Decode(req, result)
+	result, err = receiver.decoders.DecodeT(req, result)
 	if err != nil {
 		return
 	}

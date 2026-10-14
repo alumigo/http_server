@@ -1,6 +1,8 @@
 package handler
 
-func Handlers[Req any, Res any](handlers ...Handler[Req, Res]) Handler[Req, Res] {
+func Handlers[Req any, Res any](
+	handlers ...Handler[Req, Res],
+) Handler[Req, Res] {
 
 	return func(req *Param[Req, Res]) error {
 

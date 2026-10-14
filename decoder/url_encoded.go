@@ -11,11 +11,12 @@ import (
 )
 
 type UrlEncoded struct {
-	ComposeInitializeNoop
+	//ComposeInitializeNoop
 	affixes *data.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
 	ComposeContentTypes
+	ComposeFilter[func(container.MapGetValue) error]
 }
 
 func NewUrlEncodedDefault() *UrlEncoded {
@@ -29,9 +30,8 @@ func NewUrlEncoded(
 		affixes: data.NewHttpAffixes(affixes),
 	}
 
-	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
-		result,
-	}
+	result.ComposeFilter.DecoderT = result
+	result.ComposeDecoder.DecoderT = result
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.UrlEncoded,
 	}
@@ -39,9 +39,9 @@ func NewUrlEncoded(
 	return result
 }
 
-func (receiver *UrlEncoded) Source() component.Component {
+func (receiver *UrlEncoded) Source() []component.Component {
 
-	return component.Body
+	return []component.Component{component.Body}
 }
 
 func (receiver *UrlEncoded) DecodeT(

@@ -10,23 +10,24 @@ import (
 )
 
 type Header struct {
-	ComposeInitializeNoop
-
+	//ComposeInitializeNoop
 	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeFilter[func(container.MapGetValue) error]
 }
 
 func NewHeader() (result *Header) {
 
 	result = &Header{}
-	result.ComposeDecoder = ComposeDecoder[func(container.MapGetValue) error]{
-		result,
-	}
+	result.ComposeFilter.DecoderT = result
+	result.ComposeDecoder.DecoderT = result
 	return result
 }
 
-func (receiver *Header) Source() component.Component {
+func (receiver *Header) Source() []component.Component {
 
-	return component.Header
+	return []component.Component{
+		component.Header,
+	}
 }
 
 func (receiver *Header) ContentTypes() []contenttype.MediaType {

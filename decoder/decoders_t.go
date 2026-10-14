@@ -21,12 +21,12 @@ func (this DecodersT[Target]) ContentTypes() []contenttype.MediaType {
 	})
 }
 
-func (this DecodersT[Target]) Source() []component.Component {
+func (this DecodersT[Target]) Components() []component.Component {
 
 	results := make([]component.Component, 0, len(this))
 
 	for _, item := range this {
-		results = append(results, item.Source()...)
+		results = append(results, item.Components()...)
 	}
 
 	return results
@@ -46,7 +46,7 @@ func (this DecodersT[Target]) DecodeT(req *http.Request, target Target) (Target,
 		var err error
 		target, err = parser.DecodeT( /*rr,*/ req, target)
 		if err != nil {
-			for _, source := range parser.Source() {
+			for _, source := range parser.Components() {
 				errs[source] = err
 			}
 		}
@@ -75,41 +75,61 @@ func (this DecodersT[Target]) DecodeT(req *http.Request, target Target) (Target,
 //
 //	return result, nil
 //}
+//
+//func (this DecodersT[Target]) FilterT(fn func(DecoderT[Target]) (bool, error)) (DecoderT[Target], bool, error) {
+//
+//	results := make(DecodersT[Target], 0, len(this))
+//
+//	for _, value := range this {
+//
+//		result, ok, err := value.FilterT(fn)
+//		if err != nil {
+//			return nil, false, err
+//		}
+//		if ok {
+//			results = append(results, result)
+//		}
+//	}
+//
+//	return results, len(results) > 0, nil
+//}
+//
+//func (this DecodersT[Target]) Filter(fn func(Decoder) (bool, error)) (Decoder, bool, error) {
+//
+//	results := make(Decoders, 0, len(this))
+//
+//	for _, value := range this {
+//
+//		result, ok, err := value.Filter(fn)
+//		if err != nil {
+//			return nil, false, err
+//		}
+//		if ok {
+//			results = append(results, result)
+//		}
+//	}
+//
+//	return results, len(results) > 0, nil
+//}
 
-func (this DecodersT[Target]) FilterT(fn func(DecoderT[Target]) (bool, error)) (DecoderT[Target], bool, error) {
+func (this DecodersT[Target]) Iterate(yield func(Decoder) bool) {
 
-	results := make(DecodersT[Target], 0, len(this))
-
-	for _, value := range this {
-
-		result, ok, err := value.FilterT(fn)
-		if err != nil {
-			return nil, false, err
-		}
-		if ok {
-			results = append(results, result)
-		}
-	}
-
-	return results, len(results) > 0, nil
+	this.IterateT(func(e DecoderT[Target]) bool {
+		return yield(e)
+	})
 }
 
-func (this DecodersT[Target]) Filter(fn func(Decoder) (bool, error)) (Decoder, bool, error) {
-
-	results := make(Decoders, 0, len(this))
+func (this DecodersT[Target]) IterateT(yield func(DecoderT[Target]) bool) {
 
 	for _, value := range this {
 
-		result, ok, err := value.Filter(fn)
-		if err != nil {
-			return nil, false, err
-		}
-		if ok {
-			results = append(results, result)
+		for value2 := range value.IterateT {
+
+			if !yield(value2) {
+				return
+			}
 		}
 	}
-
-	return results, len(results) > 0, nil
 }
 
 //func ContentTypes[Source any, Target any](receiver DecodersT[Target]) (results []contenttype.MediaType) {

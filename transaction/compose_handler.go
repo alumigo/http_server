@@ -54,12 +54,12 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
 		rs.WriteHeader(status)
 	}
 
-	for _, value := range p.Encoder.Encoder {
-		err := value.EncodeT(parameter)
-		if err != nil {
-			return err
-		}
+	//for _, value := range p.Encoder.Encoder {
+	err := p.Encoder.Encoder.EncodeT(parameter)
+	if err != nil {
+		return err
 	}
+	//}
 	return nil
 }
 

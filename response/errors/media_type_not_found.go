@@ -1,11 +1,10 @@
 package errors
 
 import (
+	"net/http"
+
 	"github.com/alumigo/http_server/encoder"
 	contenttype2 "github.com/elnormous/contenttype"
-	"github.com/samber/lo"
-
-	"net/http"
 )
 
 type MediaTypeNotFound struct {
@@ -13,13 +12,11 @@ type MediaTypeNotFound struct {
 	Accepted  []contenttype2.MediaType
 }
 
-func NewMediaTypeNotFoundFromRequestDecoders[Type encoder.ContentTypesContainer](req *http.Request, encoders []Type) *MediaTypeNotFound {
+func NewMediaTypeNotFoundFromRequestDecoders[Type encoder.ContentTypesContainer](req *http.Request, encoders Type) *MediaTypeNotFound {
 
 	return &MediaTypeNotFound{
 		Requested: req.Header.Values("Accept"),
-		Accepted: lo.FlatMap(encoders, func(item Type, index int) []contenttype2.MediaType {
-			return item.ContentTypes()
-		}),
+		Accepted:  encoders.ContentTypes(),
 	}
 }
 

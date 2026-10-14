@@ -1,15 +1,26 @@
 package encoder
 
 import (
-	"github.com/alumigo/content_type"
-	"github.com/gookit/goutil/arrutil"
+	"github.com/alumigo/http_server/component"
+	"github.com/elnormous/contenttype"
 )
 
-type EncodersT[Type any] []EncoderT[Type]
+type Encoders []Encoder
 
-func (receiver EncodersT[Type]) GetContentTypes() (result content_type.MediaTypes) {
+func (this Encoders) Components() []component.Component {
 
-	for _, encoder := range receiver {
+	results := make([]component.Component, 0, len(this))
+
+	for _, item := range this {
+		results = append(results, item.Components()...)
+	}
+
+	return results
+}
+
+func (this Encoders) ContentTypes() (result []contenttype.MediaType) {
+
+	for _, encoder := range this {
 
 		result = append(result, encoder.ContentTypes()...)
 	}
@@ -17,22 +28,67 @@ func (receiver EncodersT[Type]) GetContentTypes() (result content_type.MediaType
 	return result
 }
 
-func (receiver EncodersT[Type]) Filter(filter func(v EncoderT[Type]) bool) EncodersT[Type] {
+//
+//func (this Encoders) Filter(fn func(Encoder) (bool, error)) (Encoder, bool, error) {
+//
+//	results := make(Encoders, 0, len(this))
+//
+//	for _, value := range this {
+//
+//		result, ok, err := value.Filter(fn)
+//		if err != nil {
+//			return nil, false, err
+//		}
+//		if ok {
+//			results = append(results, result)
+//		}
+//	}
+//
+//	return results, len(results) > 0, nil
+//}
 
-	return arrutil.Filter(receiver, filter)
+func (this Encoders) Encode(parameter Parameter[any]) error {
+
+	for _, value := range this {
+		err := value.Encode(parameter)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+
 }
 
-func (receiver EncodersT[Type]) FilterContentType(request ContentTypesContainer) EncodersT[Type] {
+func (this Encoders) Iterate(yield func(Encoder) bool) {
 
-	return receiver.Filter(func(v EncoderT[Type]) bool {
+	for _, value := range this {
 
-		for _, ctype := range v.ContentTypes() {
+		for value2 := range value.Iterate {
 
-			if ctype.MatchesAny(request.ContentTypes()...) {
-				return true
+			if !yield(value2) {
+				return
 			}
 		}
-
-		return false
-	})
+	}
 }
+
+//
+//func (receiver Encoders[Type]) Filter(filter func(v EncoderT[Type]) bool) Encoders[Type] {
+//
+//	return arrutil.Filter(receiver, filter)
+//}
+
+//func (receiver Encoders[Type]) FilterContentType(request ContentTypesContainer) Encoders[Type] {
+//
+//	return receiver.Filter(func(v EncoderT[Type]) bool {
+//
+//		for _, ctype := range v.ContentTypes() {
+//
+//			if ctype.MatchesAny(request.ContentTypes()...) {
+//				return true
+//			}
+//		}
+//
+//		return false
+//	})
+//}

@@ -16,7 +16,8 @@ type UrlEncoded struct {
 
 	ComposeDecoder[func(container.MapGetValue) error]
 	ComposeContentTypes
-	ComposeFilter[func(container.MapGetValue) error]
+	ComposeIterateSelf[func(container.MapGetValue) error]
+	ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
 
 func NewUrlEncodedDefault() *UrlEncoded {
@@ -30,8 +31,10 @@ func NewUrlEncoded(
 		affixes: data.NewHttpAffixes(affixes),
 	}
 
-	result.ComposeFilter.DecoderT = result
 	result.ComposeDecoder.DecoderT = result
+	result.ComposeIterateSelf.DecoderT = result
+	result.ComposeIterateFromTyped.DecoderT = result
+
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.UrlEncoded,
 	}
@@ -39,7 +42,7 @@ func NewUrlEncoded(
 	return result
 }
 
-func (receiver *UrlEncoded) Source() []component.Component {
+func (receiver *UrlEncoded) Components() []component.Component {
 
 	return []component.Component{component.Body}
 }

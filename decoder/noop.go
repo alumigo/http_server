@@ -9,18 +9,20 @@ import (
 
 type Noop[Type any] struct {
 	ComposeDecoder[Type]
-	ComposeFilter[Type]
+	ComposeIterateSelf[Type]
+	ComposeIterateFromTyped[Type]
 }
 
 func NewNoop[Type any]() (result *Noop[Type]) {
 
 	result = &Noop[Type]{}
-	result.ComposeFilter.DecoderT = result
+	result.ComposeIterateSelf.DecoderT = result
+	result.ComposeIterateFromTyped.DecoderT = result
 	result.ComposeDecoder.DecoderT = result
 	return result
 }
 
-func (receiver *Noop[Type]) Source() []component.Component {
+func (receiver *Noop[Type]) Components() []component.Component {
 
 	return nil
 }

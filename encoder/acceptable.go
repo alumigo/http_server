@@ -2,7 +2,6 @@ package encoder
 
 import (
 	"net/http"
-	"slices"
 
 	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
@@ -11,52 +10,58 @@ import (
 type EncodersAcceptableMediaTypeResultT[Type any] struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    []EncoderT[Type]
+	Encoder    EncoderT[Type]
 }
 
 type Acceptable[Type any] struct {
 	types []contenttype.MediaType
 
-	encoders map[string][]EncoderT[Type]
+	header EncoderT[Type]
+	body   map[string]*HeaderBody[Type]
 }
 
 func NewAcceptable[Type any](
-	encoders []EncoderT[Type],
+	encoders EncoderT[Type],
 ) *Acceptable[Type] {
 
 	result := &Acceptable[Type]{
-		encoders: make(map[string][]EncoderT[Type]),
+		body: make(map[string]*HeaderBody[Type]),
 	}
 
-	var headers []EncoderT[Type]
+	//var header EncoderT[Type]
+	//{
+	{
+		header, ok := component.FilterIterator(encoders.IterateT, component.Header)
+		if ok {
+			result.header = EncodersT[Type](header)
+		}
+	}
+	//}
 
-	for _, value := range encoders {
+	//
 
-		switch value.Component() {
+	body, ok := component.FilterIterator(encoders.IterateT, component.Body)
+	if ok {
 
-		case component.Header:
-			headers = append(headers, value)
+		bodies := map[string]EncodersT[Type]{}
+		for _, encoder := range body {
+
+			for _, mediaType := range encoder.ContentTypes() {
+
+				mime := mediaType.MIME()
+				//current := result.body[mediaType.MIME()]
+				bodies[mime] = append(bodies[mime], encoder)
+				result.types = append(result.types, mediaType)
+			}
+		}
+
+		for mime, enc := range bodies {
+			result.body[mime] = NewHeaderBody(result.header, EncoderT[Type](enc))
 		}
 
 	}
 
-	for _, encoder := range encoders {
-
-		if encoder.Component() != component.Body {
-
-			continue
-		}
-
-		for _, mediaType := range encoder.ContentTypes() {
-
-			var encodes []EncoderT[Type]
-			encodes = append(encodes, headers...)
-			encodes = append(encodes, encoder)
-
-			result.encoders[mediaType.MIME()] = slices.Clip(encodes)
-			result.types = append(result.types, mediaType)
-		}
-	}
+	//}
 
 	return result
 }
@@ -76,9 +81,9 @@ func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptable
 
 	var ok bool
 
-	result.Encoder, ok = receiver.encoders[result.MediaType.MIME()]
+	result.Encoder, ok = receiver.body[result.MediaType.MIME()]
 	if !ok {
-		return nil, nil
+		result.Encoder = receiver.header
 	}
 
 	return &result, nil

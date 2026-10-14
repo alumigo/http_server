@@ -10,16 +10,14 @@ import (
 )
 
 type Header struct {
-	WrapEncoder[http.Header]
+	ComposeFromTyped[http.Header]
 	ComposeContentTypes
 }
 
 func NewHeader() *Header {
 
 	result := &Header{}
-	result.WrapEncoder = WrapEncoder[http.Header]{
-		ComposeEncoderT: result,
-	}
+	result.ComposeFromTyped.EncoderT = result
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.All,
 	}

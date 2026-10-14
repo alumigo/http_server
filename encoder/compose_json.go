@@ -27,7 +27,8 @@ type ComposeJson[Body any] struct {
 	header       *Header
 
 	ComposeContentTypes
-	WrapEncoder[Body]
+	//ComposeFromTyped[Body]
+	//ComposeFilter[Body]
 }
 
 func NewComposeJson[Body any](
@@ -38,9 +39,9 @@ func NewComposeJson[Body any](
 		header: NewHeader(),
 	}
 
-	instance.WrapEncoder = WrapEncoder[Body]{
-		ComposeEncoderT: instance,
-	}
+	//instance.ComposeFilter.EncoderT = instance
+
+	//instance.ComposeFromTyped.EncoderT = instance
 
 	instance.SetContentTypeParameter(nil)
 
@@ -64,8 +65,8 @@ func (receiver *ComposeJson[Body]) SetContentTypeParameter(
 	}
 }
 
-func (receiver *ComposeJson[Body]) Component() component.Component {
+func (receiver *ComposeJson[Body]) Components() []component.Component {
 
-	return component.Body
+	return []component.Component{component.Body}
 
 }

@@ -9,7 +9,9 @@ import (
 
 type String[Data string | *string | []byte] struct {
 	ComposeContentTypes
-	WrapEncoder[Data]
+	ComposeFromTyped[Data]
+	ComposeIterateSelf[Data]
+	ComposeIterateFromTyped[Data]
 }
 
 func NewString[Data string | *string | []byte](
@@ -18,17 +20,18 @@ func NewString[Data string | *string | []byte](
 
 	instance := &String[Data]{}
 
-	instance.WrapEncoder = WrapEncoder[Data]{
-		ComposeEncoderT: instance,
-	}
+	instance.ComposeFromTyped.EncoderT = instance
+	instance.ComposeIterateSelf.EncoderT = instance
+	instance.ComposeIterateFromTyped.EncoderT = instance
+
 	instance.ComposeContentTypes = contentTypes
 
 	return instance
 }
 
-func (receiver *String[Data]) Component() component.Component {
+func (receiver *String[Data]) Components() []component.Component {
 
-	return component.Body
+	return []component.Component{component.Body}
 
 }
 

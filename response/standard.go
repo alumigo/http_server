@@ -11,7 +11,7 @@ import (
 type StandardParam[Data any] struct {
 	StatusCode int
 	Body       function.Factory[Data]
-	Encoders   []encoder.EncoderT[Data]
+	Encoders   encoder.EncoderT[Data]
 }
 
 type Standard[Data any] struct {
@@ -41,7 +41,7 @@ func NewStandard[Data any](
 func NewDefaultParam[Data any](
 	status int,
 	body function.Factory[Data],
-	encoders ...encoder.EncoderT[Data],
+	encoders encoder.EncoderT[Data],
 ) ResponseT[Data] {
 
 	return NewStandard(StandardParam[Data]{
@@ -51,13 +51,13 @@ func NewDefaultParam[Data any](
 	})
 }
 
-func (this *Standard[Data]) SetEncoders(encoders []encoder.EncoderT[Data]) {
+func (this *Standard[Data]) SetEncoders(encoders encoder.EncoderT[Data]) {
 
 	this.option.Encoders = encoders
 	this.acceptable = encoder.NewAcceptable[Data](encoders)
 }
 
-func (this *Standard[Data]) EncodersT() []encoder.EncoderT[Data] {
+func (this *Standard[Data]) EncodersT() encoder.EncoderT[Data] {
 
 	return this.option.Encoders
 }

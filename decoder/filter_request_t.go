@@ -16,10 +16,20 @@ func FilterRequestT[Target any](decoder DecoderT[Target], req *http.Request) (De
 		return nil, false, mediaTypeError
 	}
 
-	return decoder.FilterT(func(target DecoderT[Target]) (bool, error) {
+	result := DecodersT[Target]{}
+	for value := range decoder.IterateT {
 
-		return content_type.MediaTypes(target.ContentTypes()).MatchContentType(mediaType), nil
-	})
+		if content_type.MediaTypes(value.ContentTypes()).MatchContentType(mediaType) {
+			result = append(result, value)
+		}
+	}
+
+	return result, len(result) > 0, nil
+
+	//return decoder.FilterT(func(target DecoderT[Target]) (bool, error) {
+	//
+	//	return content_type.MediaTypes(target.ContentTypes()).MatchContentType(mediaType), nil
+	//})
 	//result := lo.Filter(this, func(target DecoderT[Target], _ int) bool {
 	//	return content_type.MediaTypes(target.ContentTypes()).MatchContentType(mediaType)
 	//	//return UtilMatchMediaType(target, mediaType)

@@ -20,13 +20,13 @@ type Response interface {
 
 type ComposeResponseT[Res any] interface {
 	BodyT() Res
-	EncodersT() []encoder.EncoderT[Res]
+	EncodersT() encoder.EncoderT[Res]
 	HandleT(*http.Request) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error)
 }
 
 type ComposeResponse interface {
 	Body() any
-	Encoders() []encoder.Encoder
+	Encoders() encoder.Encoder
 	Handle(*http.Request) (*EncodersAcceptableMediaTypeResult, any, error)
 }
 
@@ -37,5 +37,5 @@ type Status interface {
 type EncodersAcceptableMediaTypeResult struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    []encoder.Encoder
+	Encoder    encoder.Encoder
 }

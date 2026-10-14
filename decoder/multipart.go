@@ -38,7 +38,9 @@ type Multipart struct {
 	ComposeDecoder[func(container.MapGetValue) error]
 	ComposeContentTypes
 	//ComposeFilterRequest[func(container.MapGetValue) error]
-	ComposeFilter[func(container.MapGetValue) error]
+	//ComposeFilter[func(container.MapGetValue) error]
+	ComposeIterateSelf[func(container.MapGetValue) error]
+	ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
 
 func NewMultipart(
@@ -53,7 +55,8 @@ func NewMultipart(
 	result := &Multipart{}
 	result.ComposeDecoder.DecoderT = result
 	//result.ComposeFilterRequest.DecoderT = result
-	result.ComposeFilter.DecoderT = result
+	result.ComposeIterateSelf.DecoderT = result
+	result.ComposeIterateFromTyped.DecoderT = result
 
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.Multipart,
@@ -66,7 +69,7 @@ func NewMultipart(
 	return result
 }
 
-func (receiver *Multipart) Source() []component.Component {
+func (receiver *Multipart) Components() []component.Component {
 
 	return []component.Component{
 		component.Body,

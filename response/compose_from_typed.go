@@ -4,7 +4,6 @@ import (
 	"net/http"
 
 	"github.com/alumigo/http_server/encoder"
-	"github.com/samber/lo"
 )
 
 type ComposeFromTyped[Req any] struct {
@@ -16,9 +15,10 @@ func (this *ComposeFromTyped[Req]) Body() any {
 	return this.BodyT()
 }
 
-func (this *ComposeFromTyped[Req]) Encoders() []encoder.Encoder {
+func (this *ComposeFromTyped[Req]) Encoders() encoder.Encoder {
 
-	return encoder.ToEncoders(this.EncodersT())
+	//return encoder.ToEncoders(this.EncodersT())
+	return this.EncodersT()
 }
 
 func (this *ComposeFromTyped[Req]) Handle(req *http.Request) (*EncodersAcceptableMediaTypeResult, any, error) {
@@ -31,8 +31,9 @@ func (this *ComposeFromTyped[Req]) Handle(req *http.Request) (*EncodersAcceptabl
 	return &EncodersAcceptableMediaTypeResult{
 		MediaType:  result.MediaType,
 		Parameters: result.Parameters,
-		Encoder: lo.Map(result.Encoder, func(item encoder.EncoderT[Req], index int) encoder.Encoder {
-			return item
-		}),
+		Encoder:    result.Encoder,
+		//Encoder: lo.Map(result.Encoder, func(item encoder.EncoderT[Req], index int) encoder.Encoder {
+		//	return item
+		//}),
 	}, data, nil
 }

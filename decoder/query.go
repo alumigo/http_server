@@ -10,14 +10,11 @@ import (
 )
 
 type Query struct {
-	//ComposeInitializeNoop
 	affixes *data.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
 	ComposeIterateSelf[func(container.MapGetValue) error]
 	ComposeIterateFromTyped[func(container.MapGetValue) error]
-
-	//ComposeFilterRequest[func(container.MapGetValue) error]
 }
 
 func NewQueryDefault() (result *Query) {
@@ -33,7 +30,6 @@ func NewQuery(
 		affixes: data.NewHttpAffixes(affixes),
 	}
 
-	//result.ComposeFilterRequest.DecoderT = result
 	result.ComposeDecoder.DecoderT = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result

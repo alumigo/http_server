@@ -187,7 +187,7 @@ func BenchmarkHttpForm(b *testing.B) {
 
 			for i := 0; i < t.N; i++ {
 
-				NewHttpFromMap(tt.affixes, UrlValue(tt.param))
+				NewHttpFrom2Map(NewHttpAffixes(tt.affixes), UrlValue(tt.param))
 			}
 
 			t.StopTimer()

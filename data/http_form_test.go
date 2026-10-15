@@ -4,6 +4,7 @@ import (
 	"net/url"
 	"testing"
 
+	"github.com/alumigo/container"
 	"github.com/gookit/goutil/jsonutil"
 	"github.com/stretchr/testify/assert"
 )
@@ -16,7 +17,7 @@ func TestNestedMap(t *testing.T) {
 		paramSuffix string
 		param       url.Values
 		result      map[string]any
-		resultFn    func(Get)
+		resultFn    func(container.Get)
 	}{
 		{
 			name: "simple",
@@ -33,16 +34,16 @@ func TestNestedMap(t *testing.T) {
 				"name":    []any{"john"},
 				"address": []any{"street example"},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"john"}, result.Get())
 				}
 				{
-					result, ok, err := GetItem(get, "address")
+					result, ok, err := container.GetItem(get, "address")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"street example"}, result.Get())
@@ -75,28 +76,28 @@ func TestNestedMap(t *testing.T) {
 					"office": []any{"office address"},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"john"}, result.Get())
 				}
 				{
-					result, ok, err := GetItemKeys(get, "address", "home")
+					result, ok, err := container.GetItemKeys(get, "address", "home")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"home address"}, result.Get())
 				}
 				{
-					result, ok, err := GetItemKeys(get, "address", "office")
+					result, ok, err := container.GetItemKeys(get, "address", "office")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"office address"}, result.Get())
 				}
 				{
-					result, ok, err := GetItem(get, "address")
+					result, ok, err := container.GetItem(get, "address")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, map[string]any{
@@ -141,16 +142,16 @@ func TestNestedMap(t *testing.T) {
 					},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"john"}, result.Get())
 				}
 				{
-					result, ok, err := get.(MapGetValue).GetItem("phone")
+					result, ok, err := get.(container.MapGet).GetItem("phone")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t,
@@ -161,11 +162,11 @@ func TestNestedMap(t *testing.T) {
 								"083",
 							},
 						},
-						result.(MapGetValue).Get(),
+						result.(container.Get).Get(),
 					)
 
 					{
-						result1, ok1, err1 := result.(MapGetValue).GetItem("")
+						result1, ok1, err1 := result.(container.MapGet).GetItem("")
 						assert.True(t, ok1)
 						assert.NoError(t, err1)
 						assert.Equal(t,
@@ -174,23 +175,23 @@ func TestNestedMap(t *testing.T) {
 								"082",
 								"083",
 							},
-							result1.(MapGetValue).Get(),
+							result1.(container.MapGetValue).Get(),
 						)
 
 						{
-							result2, ok2, err2 := result1.(MapGetValue).GetItem("0")
+							result2, ok2, err2 := result1.(container.MapGetValue).GetItem("0")
 							assert.True(t, ok2)
 							assert.NoError(t, err2)
 							assert.Equal(t, "081", result2)
 						}
 						{
-							result2, ok2, err2 := result1.(MapGetValue).GetItem("1")
+							result2, ok2, err2 := result1.(container.MapGetValue).GetItem("1")
 							assert.True(t, ok2)
 							assert.NoError(t, err2)
 							assert.Equal(t, "082", result2)
 						}
 						{
-							result2, ok2, err2 := result1.(MapGetValue).GetItem("2")
+							result2, ok2, err2 := result1.(container.MapGetValue).GetItem("2")
 							assert.True(t, ok2)
 							assert.NoError(t, err2)
 							assert.Equal(t, "083", result2)
@@ -231,15 +232,15 @@ func TestNestedMap(t *testing.T) {
 					},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"john"}, result.Get())
 				}
 				{
-					result, ok, err := GetItem(get, "postcode")
+					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, map[string]any{
@@ -279,15 +280,15 @@ func TestNestedMap(t *testing.T) {
 					"2": []any{"081", "082"},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"john"}, result.Get())
 				}
 				{
-					result, ok, err := GetItem(get, "postcode")
+					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, map[string]any{
@@ -327,15 +328,15 @@ func TestNestedMap(t *testing.T) {
 					},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, []any{"john"}, result.Get())
 				}
 				{
-					result, ok, err := GetItem(get, "postcode")
+					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, map[string]any{
@@ -379,16 +380,16 @@ func TestNestedMap(t *testing.T) {
 					"1": []any{"083", "084"},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					all := result.Get()
 					assert.Equal(t, []any{"john"}, all)
 				}
 				{
-					result, ok, err := GetItem(get, "postcode")
+					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t, map[string]any{
@@ -429,20 +430,18 @@ func TestNestedMap(t *testing.T) {
 						"B": []any{"081", "082"},
 						"C": []any{"083", "084"},
 					},
-					//"1": map[string]any{},
-					//"2": map[string]any{},
 				},
 			},
-			resultFn: func(get Get) {
+			resultFn: func(get container.Get) {
 				{
-					result, ok, err := GetItem(get, "name")
+					result, ok, err := container.GetItem(get, "name")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					all := result.Get()
 					assert.Equal(t, []any{"john"}, all)
 				}
 				{
-					result, ok, err := GetItem(get, "postcode")
+					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					value := result.Get()
@@ -452,13 +451,49 @@ func TestNestedMap(t *testing.T) {
 							"B": []any{"081", "082"},
 							"C": []any{"083", "084"},
 						},
-						//"1": map[string]any{
-						//
-						//},
-						//"2": map[string]any{
-						//},
 					}, value)
 				}
+			},
+		},
+		{
+			name: "mixed key and without, without first",
+			affixes: [][2]rune{
+				{
+					'[', ']',
+				},
+			},
+			param: url.Values{
+				"postcode": []string{"john"},
+				"postcode[A]": []string{
+					"071",
+					"072",
+				},
+			},
+			result: map[string]any{
+				"postcode": []any{"john"},
+			},
+		},
+		{
+			name: "mixed key and without, with first",
+			affixes: [][2]rune{
+				{
+					'[', ']',
+				},
+			},
+			param: url.Values{
+				"postcode[A]": []string{
+					"071",
+					"072",
+				},
+				"postcode": []string{"john"},
+			},
+			result: map[string]any{
+				"postcode": map[string]any{
+					"A": []any{
+						"071",
+						"072",
+					},
+				},
 			},
 		},
 	}
@@ -484,7 +519,7 @@ func TestNestedMap(t *testing.T) {
 
 				for k, v := range value.Iterate {
 
-					assert.Equal(t, v.(Get).Get(), tt.result[k.(string)])
+					assert.Equal(t, v.(container.Get).Get(), tt.result[k.(string)])
 				}
 
 			}

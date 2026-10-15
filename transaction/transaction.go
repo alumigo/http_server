@@ -33,12 +33,6 @@ type ComposeHandle interface {
 	Handle(*http.Request, http.ResponseWriter) error
 }
 
-//type ComposeTransaction interface {
-//	RequestT() request.RequestT[any]
-//	ResponseT() response.ResponseT[any]
-//	Handle(*http.RequestT, http.ResponseWriter) error
-//}
-
 type MutatorRequest[Req any] interface {
 	SetRequest(request2 request.RequestT[Req])
 }

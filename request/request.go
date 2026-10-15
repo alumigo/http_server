@@ -40,10 +40,10 @@ type EndPoint interface {
 	Path() string
 }
 
-type RequestErrorT[Req error] interface {
-	Decoders() []decoder.DecoderT[Req]
-	Handle(Req, *http.Request) (Req, error)
-}
+//type RequestErrorT[Req error] interface {
+//	Decoders() []decoder.DecoderT[Req]
+//	Handle(Req, *http.Request) (Req, error)
+//}
 
 //type Path interface {
 //	Path() string

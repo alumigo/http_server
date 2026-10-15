@@ -27,8 +27,6 @@ type ComposeJson[Body any] struct {
 	header       *Header
 
 	ComposeContentTypes
-	//ComposeFromTyped[Body]
-	//ComposeFilter[Body]
 }
 
 func NewComposeJson[Body any](
@@ -38,10 +36,6 @@ func NewComposeJson[Body any](
 	instance := &ComposeJson[Body]{
 		header: NewHeader(),
 	}
-
-	//instance.ComposeFilter.EncoderT = instance
-
-	//instance.ComposeFromTyped.EncoderT = instance
 
 	instance.SetContentTypeParameter(nil)
 

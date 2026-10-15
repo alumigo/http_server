@@ -15,31 +15,16 @@ type ContentTypesContainer interface {
 }
 
 type EncoderT[Type any] interface {
-	//ContentTypesContainer
-	//Component() component.Component
 	Encoder
 	ComposeEncoderT[Type]
 	container.IterateValueT[EncoderT[Type]]
-	//IterateT(func(EncoderT[Type]) bool)
-	//FlattenT() []EncoderT[Type]
-
-	//FilterT(
-	//	func(EncoderT[Type]) (bool, error),
-	//) (EncoderT[Type], bool, error)
 }
 
 type Encoder interface {
-	//container.IterateValue[Encoder]
 	ContentTypesContainer
 	component.ContainerGet
-	//Component() []component.Component
 	ComposeEncoder
-	//container.IterateValueT[Encoder]
 	Iterate(func(Encoder) bool)
-	//Flatten() []Encoder
-	//Filter(
-	//	func(Encoder) (bool, error),
-	//) (Encoder, bool, error)
 }
 
 type ComposeEncoderT[Type any] interface {

@@ -28,17 +28,12 @@ func NewAcceptable[Type any](
 		body: make(map[string]*HeaderBody[Type]),
 	}
 
-	//var header EncoderT[Type]
-	//{
 	{
 		header, ok := component.FilterIterator(encoders.IterateT, component.Header)
 		if ok {
 			result.header = EncodersT[Type](header)
 		}
 	}
-	//}
-
-	//
 
 	body, ok := component.FilterIterator(encoders.IterateT, component.Body)
 	if ok {
@@ -49,7 +44,6 @@ func NewAcceptable[Type any](
 			for _, mediaType := range encoder.ContentTypes() {
 
 				mime := mediaType.MIME()
-				//current := result.body[mediaType.MIME()]
 				bodies[mime] = append(bodies[mime], encoder)
 				result.types = append(result.types, mediaType)
 			}
@@ -60,8 +54,6 @@ func NewAcceptable[Type any](
 		}
 
 	}
-
-	//}
 
 	return result
 }

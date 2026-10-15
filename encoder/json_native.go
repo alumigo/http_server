@@ -24,7 +24,6 @@ func NewJsonNative[Body any](
 	instance.ComposeIterateFromTyped.EncoderT = instance
 
 	instance.ComposeJson = NewComposeJson[Body](options...)
-	//instance.Component()
 	return instance
 }
 

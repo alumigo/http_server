@@ -30,15 +30,10 @@ func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
 }
 
 type Multipart struct {
-	//ComposeInitializeNoop
-
 	Affixes   *data.HttpAffixes
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
-	ComposeContentTypes
-	//ComposeFilterRequest[func(container.MapGetValue) error]
-	//ComposeFilter[func(container.MapGetValue) error]
 	ComposeIterateSelf[func(container.MapGetValue) error]
 	ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
@@ -54,13 +49,8 @@ func NewMultipart(
 
 	result := &Multipart{}
 	result.ComposeDecoder.DecoderT = result
-	//result.ComposeFilterRequest.DecoderT = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
-
-	result.ComposeContentTypes = []contenttype.MediaType{
-		content_type.Multipart,
-	}
 
 	for _, opt := range option {
 		opt(result)
@@ -69,19 +59,26 @@ func NewMultipart(
 	return result
 }
 
-func (receiver *Multipart) Components() []component.Component {
+func (this *Multipart) ContentTypes() []contenttype.MediaType {
+
+	return []contenttype.MediaType{
+		content_type.Multipart,
+	}
+}
+
+func (this *Multipart) Components() []component.Component {
 
 	return []component.Component{
 		component.Body,
 	}
 }
 
-func (receiver *Multipart) DecodeT(
+func (this *Multipart) DecodeT(
 	req *http.Request,
 	Data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {
 
-	err := req.ParseMultipartForm(receiver.MaxMemory)
+	err := req.ParseMultipartForm(this.MaxMemory)
 
 	if err != nil {
 		return Data, err
@@ -96,7 +93,7 @@ func (receiver *Multipart) DecodeT(
 		maps[key] = append(maps[key], lo.ToAnySlice(values)...)
 	}
 
-	accessors := data.NewHttpFrom2Map(receiver.Affixes, maps)
+	accessors := data.NewHttpFrom2Map(this.Affixes, maps)
 
 	return Data, Data(accessors)
 

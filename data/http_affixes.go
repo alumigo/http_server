@@ -31,19 +31,16 @@ func NewHttpAffixes(affixes [][2]rune) *HttpAffixes {
 
 func (this *HttpAffixes) Match(key string, sources map[string][]any) HttpAffixesResult {
 
+	results := make(map[string][]any, len(sources))
+
 	// search equal
 	for k, child := range sources {
 
-		if key == k {
+		if key == k && len(results) == 0 {
 			return HttpAffixesResult{
 				Slices: child,
 			}
 		}
-	}
-
-	result := make(map[string][]any, len(sources))
-
-	for k, child := range sources {
 
 		for _, pairs := range this.affix {
 
@@ -53,30 +50,29 @@ func (this *HttpAffixes) Match(key string, sources map[string][]any) HttpAffixes
 				continue
 			}
 
-			if len(next) == 0 {
+			if len(next) == 0 && len(results) == 0 {
 				return HttpAffixesResult{
 					Slices: child,
 				}
 			}
-
-			result[next] = child
-			break
-
+			if len(next) > 0 {
+				results[next] = child
+				break
+			}
 		}
 	}
 
-	if len(result) == 0 {
+	if len(results) == 0 {
 		return HttpAffixesResult{}
 	}
 
 	return HttpAffixesResult{
-		Map: result,
+		Map: results,
 	}
 }
 
 func (this *HttpAffixes) Prefix(key string, pairs [2]string) (string, string) {
 
-	//preKey := key
 	prePosition := 0
 	postPosition := len(key)
 
@@ -97,12 +93,6 @@ func (this *HttpAffixes) Prefix(key string, pairs [2]string) (string, string) {
 	if postPosition == 0 {
 		return "", key[prePosition:]
 	}
-
-	//if len(key) > 0 {
-	//	if key[prePosition:postPosition] != targetKey {
-	//		return "", "", false
-	//	}
-	//}
 
 	preKey := key[0:postPosition]
 	postKey := key[postPosition:]

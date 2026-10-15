@@ -10,8 +10,6 @@ func FilterComponent(encoder Encoder, component component.Component) (Encoder, b
 
 	result := Encoders{}
 
-	//iter.Seq2()
-
 	for e := range encoder.Iterate {
 
 		if slices.Contains(e.Components(), component) {

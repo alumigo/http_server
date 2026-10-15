@@ -27,8 +27,6 @@ func NewStandard[Data any](
 	result.WrapRequest = WrapRequest[Data]{
 		ComposeFromTyped: result,
 	}
-	//result.SetBodyFactory(body)
-	//result.SetDecoders(decoders)
 	result.SetPath(path)
 	result.SetMethod(method)
 	return result

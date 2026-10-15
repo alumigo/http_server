@@ -54,25 +54,6 @@ func (this Decoders) Decode(req *http.Request, target any) (any, error) {
 
 }
 
-//
-//func (this Decoders) Filter(fn func(Decoder) (bool, error)) (Decoder, bool, error) {
-//
-//	results := make(Decoders, 0, len(this))
-//
-//	for _, value := range this {
-//
-//		result, ok, err := value.Filter(fn)
-//		if err != nil {
-//			return nil, false, err
-//		}
-//		if ok {
-//			results = append(results, result)
-//		}
-//	}
-//
-//	return results, len(results) > 0, nil
-//}
-
 func (this Decoders) Iterate(yield func(Decoder) bool) {
 
 	for _, value := range this {

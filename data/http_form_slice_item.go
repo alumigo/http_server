@@ -7,13 +7,6 @@ import (
 	errors2 "github.com/alumigo/errors"
 )
 
-//var _ = func() GetT[[]any] {
-//	return &HttpFormSliceItem{}
-//}()
-//var _ = func() MapGetT[string, any] {
-//	return &HttpFormSliceItem{}
-//}()
-
 type HttpFormSliceItem struct {
 	*container.Slice[[]any, any]
 }

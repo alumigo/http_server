@@ -32,8 +32,5 @@ func (this *ComposeFromTyped[Req]) Handle(req *http.Request) (*EncodersAcceptabl
 		MediaType:  result.MediaType,
 		Parameters: result.Parameters,
 		Encoder:    result.Encoder,
-		//Encoder: lo.Map(result.Encoder, func(item encoder.EncoderT[Req], index int) encoder.Encoder {
-		//	return item
-		//}),
 	}, data, nil
 }

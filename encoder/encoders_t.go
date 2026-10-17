@@ -31,6 +31,7 @@ func (this EncodersT[Type]) ContentTypes() (result []contenttype.MediaType) {
 func (this EncodersT[Target]) EncodeT(parameter Parameter[Target]) error {
 
 	for _, value := range this {
+
 		err := value.EncodeT(parameter)
 		if err != nil {
 			return err
@@ -42,6 +43,7 @@ func (this EncodersT[Target]) EncodeT(parameter Parameter[Target]) error {
 func (this EncodersT[Target]) Encode(parameter Parameter[any]) error {
 
 	for _, value := range this {
+
 		err := value.Encode(parameter)
 		if err != nil {
 			return err

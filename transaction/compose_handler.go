@@ -34,35 +34,6 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) ResponseT() Res {
 	return receiver.Response
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
-	reqHttp *http.Request,
-	rs http.ResponseWriter,
-	p *ComposeHandlerPreResult[ReqBody, ResBody],
-) error {
-
-	parameter := encoder2.Parameter[ResBody]{
-		Request:     reqHttp,
-		StatusCode:  receiver.Response.Status(),
-		Data:        p.Param.Response,
-		Context:     p.Param.Context,
-		Writer:      rs,
-		ContentType: p.Encoder.MediaType,
-	}
-
-	status := receiver.Response.Status()
-	if status > 0 {
-		rs.WriteHeader(status)
-	}
-
-	//for _, value := range p.Encoder.Encoder {
-	err := p.Encoder.Encoder.EncodeT(parameter)
-	if err != nil {
-		return err
-	}
-	//}
-	return nil
-}
-
 func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PreHandle(
 	reqHttp *http.Request,
 ) (*ComposeHandlerPreResult[ReqBody, ResBody], error) {
@@ -87,4 +58,32 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PreHandle(
 		},
 		Encoder: encoder,
 	}, nil
+}
+
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
+	reqHttp *http.Request,
+	rs http.ResponseWriter,
+	p *ComposeHandlerPreResult[ReqBody, ResBody],
+) error {
+
+	parameter := encoder2.Parameter[ResBody]{
+		Request:     reqHttp,
+		StatusCode:  receiver.Response.Status(),
+		Data:        p.Param.Response,
+		Context:     p.Param.Context,
+		Writer:      rs,
+		ContentType: p.Encoder.MediaType,
+	}
+
+	status := receiver.Response.Status()
+	if status > 0 {
+		rs.WriteHeader(status)
+	}
+
+	err := p.Encoder.Encoder.EncodeT(parameter)
+	if err != nil {
+		return err
+	}
+
+	return nil
 }

@@ -11,9 +11,9 @@ import (
 	"github.com/samber/lo"
 )
 
-type MultipartOpt func(*Multipart)
+type MultipartOption func(*Multipart)
 
-func MultipartOptAffixes(affixes [][2]rune) MultipartOpt {
+func MultipartOptionAffixes(affixes [][2]rune) MultipartOption {
 
 	return func(m *Multipart) {
 
@@ -21,7 +21,7 @@ func MultipartOptAffixes(affixes [][2]rune) MultipartOpt {
 	}
 }
 
-func MultipartOptMaxMemory(maxMemory int64) MultipartOpt {
+func MultipartOptionMaxMemory(maxMemory int64) MultipartOption {
 
 	return func(m *Multipart) {
 
@@ -39,12 +39,12 @@ type Multipart struct {
 }
 
 func NewMultipart(
-	option ...MultipartOpt,
+	option ...MultipartOption,
 ) *Multipart {
 
-	option = append([]MultipartOpt{
-		MultipartOptAffixes([][2]rune{{'[', ']'}}),
-		MultipartOptMaxMemory(32 << 20),
+	option = append([]MultipartOption{
+		MultipartOptionAffixes([][2]rune{{'[', ']'}}),
+		MultipartOptionMaxMemory(32 << 20),
 	}, option...)
 
 	result := &Multipart{}

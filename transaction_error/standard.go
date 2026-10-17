@@ -10,7 +10,7 @@ import (
 	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
-type StandardOpt[Req any, Res any, Err error] struct {
+type StandardConfig[Req any, Res any, Err error] struct {
 	Response response.ResponseT[Res]
 	Request  request.HandlerT[Req]
 }

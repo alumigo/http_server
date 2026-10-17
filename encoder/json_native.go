@@ -14,7 +14,7 @@ type JsonNative[Body any] struct {
 }
 
 func NewJsonNative[Body any](
-	options ...JsonOpt[Body],
+	options ...JsonOption[Body],
 ) *JsonNative[Body] {
 
 	instance := &JsonNative[Body]{}

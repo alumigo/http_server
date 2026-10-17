@@ -8,43 +8,43 @@ import (
 	"github.com/alumigo/http_server/response/errors"
 )
 
-type StandardParam[Data any] struct {
+type StandardConfig[Data any] struct {
 	StatusCode int
 	Body       function.Factory[Data]
 	Encoders   encoder.EncoderT[Data]
 }
 
 type Standard[Data any] struct {
-	option     StandardParam[Data]
+	config     StandardConfig[Data]
 	acceptable *encoder.Acceptable[Data]
 
 	ComposeFromTyped[Data]
 }
 
-func NewStandard[Data any](
-	option StandardParam[Data],
+func NewStandardConfig[Data any](
+	config StandardConfig[Data],
 ) ResponseT[Data] {
 
 	result := &Standard[Data]{
-		option: option,
+		config: config,
 	}
 
 	result.ComposeFromTyped = ComposeFromTyped[Data]{
 		ComposeResponseT: result,
 	}
 
-	result.SetEncoders(option.Encoders)
+	result.SetEncoders(config.Encoders)
 
 	return result
 }
 
-func NewDefaultParam[Data any](
+func NewStandard[Data any](
 	status int,
 	body function.Factory[Data],
 	encoders encoder.EncoderT[Data],
 ) ResponseT[Data] {
 
-	return NewStandard(StandardParam[Data]{
+	return NewStandardConfig(StandardConfig[Data]{
 		StatusCode: status,
 		Body:       body,
 		Encoders:   encoders,
@@ -53,23 +53,23 @@ func NewDefaultParam[Data any](
 
 func (this *Standard[Data]) SetEncoders(encoders encoder.EncoderT[Data]) {
 
-	this.option.Encoders = encoders
+	this.config.Encoders = encoders
 	this.acceptable = encoder.NewAcceptable[Data](encoders)
 }
 
 func (this *Standard[Data]) EncodersT() encoder.EncoderT[Data] {
 
-	return this.option.Encoders
+	return this.config.Encoders
 }
 
 func (this *Standard[Data]) BodyT() Data {
 
-	return this.option.Body()
+	return this.config.Body()
 }
 
 func (this *Standard[Body]) Status() int {
 
-	return this.option.StatusCode
+	return this.config.StatusCode
 }
 
 func (this *Standard[Res]) HandleT(

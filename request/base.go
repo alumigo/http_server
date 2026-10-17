@@ -37,10 +37,6 @@ func (receiver *Base[Data]) SetDecoders(Decoders decoder.DecoderT[Data]) {
 
 	receiver.hasBodyDecoder = slices.Contains(Decoders.Components(), component.Body)
 
-	//receiver.hasBodyDecoder = lo.FindOrElse[decoder.DecoderT[Data]](Decoders, nil, func(item decoder.DecoderT[Data]) bool {
-	//	return slices.Contains(item.Source(), component.Body)
-	//}) != nil
-
 }
 
 func (receiver *Base[Data]) DecoderT() decoder.DecoderT[Data] {

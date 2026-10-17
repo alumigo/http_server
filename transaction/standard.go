@@ -8,7 +8,7 @@ import (
 	"github.com/alumigo/http_server/transaction/handler"
 )
 
-type StandardOpt[Req any, Res any] struct {
+type StandardConfig[Req any, Res any] struct {
 	Response response.ResponseT[Res]
 	Request  request.RequestT[Req]
 	Handler  handler.Handler[Req, Res]
@@ -20,22 +20,21 @@ type Standard[Req any, Res any] struct {
 	ComposeFromTyped[Req, Res]
 }
 
-func NewStandardOpt[Req any, Res any](
-	option StandardOpt[Req, Res],
+func NewStandardConfig[Req any, Res any](
+	config StandardConfig[Req, Res],
 ) *Standard[Req, Res] {
 
-	return NewStandard(option.Request, option.Response, option.Handler)
+	return NewStandard(config.Request, config.Response, config.Handler)
 }
 
 func NewStandard[Req any, Res any](
 	req request.RequestT[Req],
 	res response.ResponseT[Res],
-	h handler.Handler[Req, Res],
-
+	handler handler.Handler[Req, Res],
 ) *Standard[Req, Res] {
 
 	result := &Standard[Req, Res]{
-		Handler: h,
+		Handler: handler,
 		ComposeHandler: ComposeHandler[request.RequestT[Req], response.ResponseT[Res], Req, Res]{
 			Request:  req,
 			Response: res,

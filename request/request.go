@@ -8,12 +8,10 @@ import (
 
 type RequestT[Req any] interface {
 	Request
-	//Base
 	HandlerT[Req]
 	EndPoint
 }
 type Request interface {
-	//Base
 	Handler
 	EndPoint
 }
@@ -39,15 +37,3 @@ type EndPoint interface {
 	Method() string
 	Path() string
 }
-
-//type RequestErrorT[Req error] interface {
-//	Decoders() []decoder.DecoderT[Req]
-//	Handle(Req, *http.Request) (Req, error)
-//}
-
-//type Path interface {
-//	Path() string
-//}
-//type Method interface {
-//	Method() string
-//}

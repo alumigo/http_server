@@ -6,16 +6,16 @@ import (
 	"github.com/goccy/go-json"
 )
 
-type JsonOpt[Body any] func(o *ComposeJson[Body])
+type JsonOption[Body any] func(o *ComposeJson[Body])
 
-func JsonOptContentType(parameter contenttype.Parameters) JsonOpt[any] {
+func JsonOptionContentType(parameter contenttype.Parameters) JsonOption[any] {
 
 	return func(j *ComposeJson[any]) {
 		j.SetContentTypeParameter(parameter)
 	}
 }
 
-func JsonOptEncoding(encoding []json.EncodeOptionFunc) JsonOpt[any] {
+func JsonOptionEncoding(encoding []json.EncodeOptionFunc) JsonOption[any] {
 
 	return func(j *ComposeJson[any]) {
 		j.EncodeOption = encoding
@@ -30,7 +30,7 @@ type ComposeJson[Body any] struct {
 }
 
 func NewComposeJson[Body any](
-	options ...JsonOpt[Body],
+	options ...JsonOption[Body],
 ) *ComposeJson[Body] {
 
 	instance := &ComposeJson[Body]{
@@ -53,7 +53,7 @@ func (receiver *ComposeJson[Body]) SetContentTypeParameter(
 	receiver.ComposeContentTypes = []contenttype.MediaType{
 		{
 			Type:       "application",
-			Subtype:    "json",
+			Subtype:    "jsn",
 			Parameters: parameter,
 		},
 	}

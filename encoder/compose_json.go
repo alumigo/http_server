@@ -53,7 +53,7 @@ func (receiver *ComposeJson[Body]) SetContentTypeParameter(
 	receiver.ComposeContentTypes = []contenttype.MediaType{
 		{
 			Type:       "application",
-			Subtype:    "jsn",
+			Subtype:    "json",
 			Parameters: parameter,
 		},
 	}

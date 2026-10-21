@@ -11,12 +11,12 @@ type ComposeFromTyped[Req any, Res any, Err error] struct {
 	ComposeErrorT[Req, Res, Err]
 }
 
-func (this *ComposeFromTyped[Req, Res, Err]) Request() request.Handler {
+func (this *ComposeFromTyped[Req, Res, Err]) Request() request.HandlerAny {
 
 	return this.RequestT()
 }
 
-func (this *ComposeFromTyped[Req, Res, Err]) Response() response.Response {
+func (this *ComposeFromTyped[Req, Res, Err]) Response() response.ResponseAny {
 
 	return this.ResponseT()
 

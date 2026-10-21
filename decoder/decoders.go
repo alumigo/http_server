@@ -12,16 +12,16 @@ import (
 )
 
 type decoders = Decoders
-type Decoders []Decoder
+type Decoders []DecoderAny
 
-func NewDecodersFromT[Type any](decodersT []DecoderT[Type]) Decoders {
+func NewDecodersFromT[Type any](decodersT []Decoder[Type]) Decoders {
 
 	return ToDecoders(decodersT)
 }
 
 func (this Decoders) ContentTypes() []contenttype.MediaType {
 
-	return lo.FlatMap(this, func(item Decoder, _ int) []contenttype.MediaType {
+	return lo.FlatMap(this, func(item DecoderAny, _ int) []contenttype.MediaType {
 		return item.ContentTypes()
 	})
 }
@@ -37,14 +37,14 @@ func (this Decoders) Components() []component.Component {
 	return results
 }
 
-func (this Decoders) Decode(req *http.Request, target any) (any, error) {
+func (this Decoders) DecodeAny(req *http.Request, target any) (any, error) {
 
 	errs := map[any]error{}
 
 	for _, parser := range this {
 
 		var err error
-		target, err = parser.Decode(req, target)
+		target, err = parser.DecodeAny(req, target)
 		if err != nil {
 			errs[parser.Components()] = err
 		}
@@ -54,11 +54,11 @@ func (this Decoders) Decode(req *http.Request, target any) (any, error) {
 
 }
 
-func (this Decoders) Iterate(yield func(Decoder) bool) {
+func (this Decoders) IterateAny(yield func(DecoderAny) bool) {
 
 	for _, value := range this {
 
-		for value2 := range value.Iterate {
+		for value2 := range value.IterateAny {
 
 			if !yield(value2) {
 				return

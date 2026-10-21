@@ -6,23 +6,23 @@ import (
 )
 
 type HeaderBody[Type any] struct {
-	Header EncoderT[Type]
-	Body   EncoderT[Type]
+	Header Encoder[Type]
+	Body   Encoder[Type]
 
 	ComposeFromTyped[Type]
 	ComposeIterateFromTyped[Type]
 }
 
 func NewHeaderBody[Type any](
-	header EncoderT[Type],
-	body EncoderT[Type],
+	header Encoder[Type],
+	body Encoder[Type],
 ) *HeaderBody[Type] {
 
 	instance := &HeaderBody[Type]{
 		Header: header,
 		Body:   body,
 	}
-	instance.ComposeFromTyped.EncoderT = instance
+	instance.ComposeFromTyped.Encoder = instance
 	instance.ComposeIterateFromTyped.EncoderT = instance
 
 	return instance
@@ -56,23 +56,23 @@ func (receiver *HeaderBody[Data]) ContentTypes() []contenttype.MediaType {
 	return result
 }
 
-func (this *HeaderBody[Target]) IterateT(yield func(EncoderT[Target]) bool) {
+func (this *HeaderBody[Target]) Iterate(yield func(Encoder[Target]) bool) {
 
 	if this.Header != nil {
-		this.Header.IterateT(yield)
+		this.Header.Iterate(yield)
 	}
 	if this.Body != nil {
-		this.Body.IterateT(yield)
+		this.Body.Iterate(yield)
 	}
 }
 
-func (receiver *HeaderBody[Data]) EncodeT(
+func (receiver *HeaderBody[Data]) Encode(
 	parameter Parameter[Data],
 ) error {
 
 	if receiver.Header != nil {
 
-		err := receiver.Header.EncodeT(parameter)
+		err := receiver.Header.Encode(parameter)
 		if err != nil {
 			return err
 		}
@@ -80,7 +80,7 @@ func (receiver *HeaderBody[Data]) EncodeT(
 
 	if receiver.Body != nil {
 
-		err := receiver.Body.EncodeT(parameter)
+		err := receiver.Body.Encode(parameter)
 		if err != nil {
 			return err
 		}

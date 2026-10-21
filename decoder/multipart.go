@@ -48,7 +48,7 @@ func NewMultipart(
 	}, option...)
 
 	result := &Multipart{}
-	result.ComposeDecoder.DecoderT = result
+	result.ComposeDecoder.Decoder = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
 
@@ -73,7 +73,7 @@ func (this *Multipart) Components() []component.Component {
 	}
 }
 
-func (this *Multipart) DecodeT(
+func (this *Multipart) Decode(
 	req *http.Request,
 	Data func(container.MapGetValue) error,
 ) (func(container.MapGetValue) error, error) {

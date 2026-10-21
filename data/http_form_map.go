@@ -6,23 +6,23 @@ import (
 )
 
 type HttpFormMap struct {
-	maps map[string]container.Get
+	maps map[string]container.GetAny
 }
 
-func NewHttpFormMap(maps map[string]container.Get) *HttpFormMap {
+func NewHttpFormMap(maps map[string]container.GetAny) *HttpFormMap {
 
 	return &HttpFormMap{
 		maps: maps,
 	}
 }
 
-func (this *HttpFormMap) GetItemT(key string) (container.Get, bool, error) {
+func (this *HttpFormMap) GetItem(key string) (container.GetAny, bool, error) {
 
 	value, ok := this.maps[key]
 	return value, ok, nil
 }
 
-func (this *HttpFormMap) IterateT(yield func(string, container.Get) bool) {
+func (this *HttpFormMap) Iterate(yield func(string, container.GetAny) bool) {
 
 	for key, value := range this.maps {
 		if !yield(key, value) {
@@ -31,19 +31,19 @@ func (this *HttpFormMap) IterateT(yield func(string, container.Get) bool) {
 	}
 }
 
-func (this *HttpFormMap) GetItem(key any) (any, bool, error) {
+func (this *HttpFormMap) GetItemAny(key any) (any, bool, error) {
 
 	str, ok := key.(string)
 	if !ok {
 		return nil, false, errors2.NewTypeFromValue(str, key)
 	}
 
-	return this.GetItemT(str)
+	return this.GetItem(str)
 }
 
-func (this *HttpFormMap) Iterate(yield func(any, any) bool) {
+func (this *HttpFormMap) IterateAny(yield func(any, any) bool) {
 
-	this.IterateT(func(s string, get container.Get) bool {
+	this.Iterate(func(s string, get container.GetAny) bool {
 		return yield(s, get)
 	})
 }
@@ -53,16 +53,16 @@ func (this *HttpFormMap) IsEmpty() bool {
 	return len(this.maps) == 0
 }
 
-func (this *HttpFormMap) Get() any {
+func (this *HttpFormMap) GetAny() any {
 
-	return this.GetT()
+	return this.Get()
 }
 
-func (this *HttpFormMap) GetT() map[string]any {
+func (this *HttpFormMap) Get() map[string]any {
 
 	result := make(map[string]any)
 	for key, value := range this.maps {
-		result[key] = value.Get()
+		result[key] = value.GetAny()
 	}
 	return result
 }

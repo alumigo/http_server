@@ -8,5 +8,5 @@ import (
 
 func TestMultipartCompatibility(t *testing.T) {
 
-	var _ DecoderT[func(container.MapGetValue) error] = NewMultipart()
+	var _ Decoder[func(container.MapGetValue) error] = NewMultipart()
 }

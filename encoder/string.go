@@ -20,7 +20,7 @@ func NewString[Data string | *string | []byte](
 
 	instance := &String[Data]{}
 
-	instance.ComposeFromTyped.EncoderT = instance
+	instance.ComposeFromTyped.Encoder = instance
 	instance.ComposeIterateSelf.EncoderT = instance
 	instance.ComposeIterateFromTyped.EncoderT = instance
 
@@ -35,7 +35,7 @@ func (receiver *String[Data]) Components() []component.Component {
 
 }
 
-func (receiver *String[Data]) EncodeT(
+func (receiver *String[Data]) Encode(
 	parameter Parameter[Data],
 ) error {
 

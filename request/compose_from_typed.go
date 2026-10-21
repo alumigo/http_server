@@ -14,17 +14,17 @@ type WrapRequest[Req any] struct {
 	ComposeFromTyped[Req]
 }
 
-func (this *WrapRequest[Req]) Body() any {
+func (this *WrapRequest[Req]) BodyAny() any {
 
-	return this.BodyT()
+	return this.Body()
 }
 
-func (this *WrapRequest[Req]) Decoder() decoder.Decoder {
+func (this *WrapRequest[Req]) DecoderAny() decoder.DecoderAny {
 
-	return this.DecoderT()
+	return this.Decoder()
 }
 
-func (this *WrapRequest[Req]) Handle(req *http.Request) (any, error) {
+func (this *WrapRequest[Req]) HandleAny(req *http.Request) (any, error) {
 
-	return this.HandleT(req)
+	return this.Handle(req)
 }

@@ -19,7 +19,7 @@ type Base[Data any] struct {
 
 func NewBase[Data any](
 	body function.Factory[Data],
-	decoders decoder.DecoderT[Data],
+	decoders decoder.Decoder[Data],
 ) *Base[Data] {
 
 	result := &Base[Data]{}
@@ -31,7 +31,7 @@ func NewBase[Data any](
 	return result
 }
 
-func (receiver *Base[Data]) SetDecoders(Decoders decoder.DecoderT[Data]) {
+func (receiver *Base[Data]) SetDecoders(Decoders decoder.Decoder[Data]) {
 
 	receiver.decoders = decoder.NewCached(Decoders)
 
@@ -39,7 +39,7 @@ func (receiver *Base[Data]) SetDecoders(Decoders decoder.DecoderT[Data]) {
 
 }
 
-func (receiver *Base[Data]) DecoderT() decoder.DecoderT[Data] {
+func (receiver *Base[Data]) Decoder() decoder.Decoder[Data] {
 
 	return receiver.decoders.DecoderT()
 }
@@ -49,16 +49,16 @@ func (receiver *Base[Data]) SetBodyFactory(body function.Factory[Data]) {
 	receiver.body = body
 }
 
-func (receiver *Base[Data]) BodyT() Data {
+func (receiver *Base[Data]) Body() Data {
 
 	return receiver.body()
 }
 
-func (receiver *Base[Req]) HandleT(req *http.Request) (result Req, err error) {
+func (receiver *Base[Req]) Handle(req *http.Request) (result Req, err error) {
 
-	result = receiver.BodyT()
+	result = receiver.Body()
 
-	result, err = receiver.decoders.DecodeT(req, result)
+	result, err = receiver.decoders.Decode(req, result)
 	if err != nil {
 		return
 	}

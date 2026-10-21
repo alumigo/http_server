@@ -14,25 +14,25 @@ type ContentTypesContainer interface {
 	ContentTypes() []contenttype.MediaType
 }
 
-type EncoderT[Type any] interface {
-	Encoder
-	ComposeEncoderT[Type]
-	container.IterateValueT[EncoderT[Type]]
+type Encoder[Type any] interface {
+	EncoderAny
+	ComposeEncoder[Type]
+	container.IterateValue[Encoder[Type]]
 }
 
-type Encoder interface {
+type EncoderAny interface {
 	ContentTypesContainer
 	component.ContainerGet
-	ComposeEncoder
-	Iterate(func(Encoder) bool)
+	ComposeEncoderAny
+	IterateAny(func(EncoderAny) bool)
 }
 
-type ComposeEncoderT[Type any] interface {
-	EncodeT(Parameter[Type]) error
+type ComposeEncoder[Type any] interface {
+	Encode(Parameter[Type]) error
 }
 
-type ComposeEncoder interface {
-	Encode(Parameter[any]) error
+type ComposeEncoderAny interface {
+	EncodeAny(Parameter[any]) error
 }
 
 type Base[Type any] interface {

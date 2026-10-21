@@ -1,8 +1,8 @@
 package decoder
 
-func ToDecoders[Target any](decoders []DecoderT[Target]) []Decoder {
+func ToDecoders[Target any](decoders []Decoder[Target]) []DecoderAny {
 
-	result := make([]Decoder, len(decoders))
+	result := make([]DecoderAny, len(decoders))
 
 	for i := range decoders {
 

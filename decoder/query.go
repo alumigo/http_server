@@ -30,7 +30,7 @@ func NewQuery(
 		affixes: data.NewHttpAffixes(affixes),
 	}
 
-	result.ComposeDecoder.DecoderT = result
+	result.ComposeDecoder.Decoder = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
 
@@ -49,7 +49,7 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Query) DecodeT(
+func (receiver *Query) Decode(
 	req *http.Request,
 	Data func(container.MapGetValue) error,
 ) (

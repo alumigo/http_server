@@ -6,16 +6,16 @@ import (
 )
 
 type ComposeFromTyped[Req any, Res any] struct {
-	ComposeTransactionT[Req, Res]
+	ComposeTransaction[Req, Res]
 }
 
-func (this *ComposeFromTyped[Req, Res]) Request() request.Request {
+func (this *ComposeFromTyped[Req, Res]) RequestAny() request.RequestAny {
 
-	return this.RequestT()
+	return this.Request()
 }
 
-func (this *ComposeFromTyped[Req, Res]) Response() response.Response {
+func (this *ComposeFromTyped[Req, Res]) ResponseAny() response.ResponseAny {
 
-	return this.ResponseT()
+	return this.Response()
 
 }

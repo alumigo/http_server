@@ -12,11 +12,11 @@ import (
 )
 
 type decodersT[Target any] = DecodersT[Target]
-type DecodersT[Target any] []DecoderT[Target]
+type DecodersT[Target any] []Decoder[Target]
 
 func (this DecodersT[Target]) ContentTypes() []contenttype.MediaType {
 
-	return lo.FlatMap(this, func(item DecoderT[Target], _ int) []contenttype.MediaType {
+	return lo.FlatMap(this, func(item Decoder[Target], _ int) []contenttype.MediaType {
 		return item.ContentTypes()
 	})
 }
@@ -32,19 +32,19 @@ func (this DecodersT[Target]) Components() []component.Component {
 	return results
 }
 
-func (this DecodersT[Target]) Decode(r *http.Request, a any) (any, error) {
+func (this DecodersT[Target]) DecodeAny(r *http.Request, a any) (any, error) {
 
 	return DecodeFromTyped[Target](this, r, a)
 
 }
 
-func (this DecodersT[Target]) DecodeT(req *http.Request, target Target) (Target, error) {
+func (this DecodersT[Target]) Decode(req *http.Request, target Target) (Target, error) {
 
 	errs := map[any]error{}
 	for _, parser := range this {
 
 		var err error
-		target, err = parser.DecodeT( /*rr,*/ req, target)
+		target, err = parser.Decode( /*rr,*/ req, target)
 		if err != nil {
 			for _, source := range parser.Components() {
 				errs[source] = err
@@ -55,18 +55,18 @@ func (this DecodersT[Target]) DecodeT(req *http.Request, target Target) (Target,
 	return target, errors2.NewInput(errors.NewMap(errs))
 }
 
-func (this DecodersT[Target]) Iterate(yield func(Decoder) bool) {
+func (this DecodersT[Target]) IterateAny(yield func(DecoderAny) bool) {
 
-	this.IterateT(func(e DecoderT[Target]) bool {
+	this.Iterate(func(e Decoder[Target]) bool {
 		return yield(e)
 	})
 }
 
-func (this DecodersT[Target]) IterateT(yield func(DecoderT[Target]) bool) {
+func (this DecodersT[Target]) Iterate(yield func(Decoder[Target]) bool) {
 
 	for _, value := range this {
 
-		for value2 := range value.IterateT {
+		for value2 := range value.Iterate {
 
 			if !yield(value2) {
 				return

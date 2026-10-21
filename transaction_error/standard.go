@@ -11,25 +11,25 @@ import (
 )
 
 type StandardConfig[Req any, Res any, Err error] struct {
-	Response response.ResponseT[Res]
-	Request  request.HandlerT[Req]
+	Response response.Response[Res]
+	Request  request.Handler[Req]
 }
 
 type Standard[Req any, Res any, Err error] struct {
-	handler transaction.ComposeHandler[request.HandlerT[Req], response.ResponseT[Res], Req, Res]
+	handler transaction.ComposeHandler[request.Handler[Req], response.Response[Res], Req, Res]
 	Handler handler.Handler[Req, Res, Err]
 	ComposeFromTyped[Req, Res, Err]
 }
 
 func NewStandard[Req any, Res any, Err error](
-	req request.HandlerT[Req],
-	res response.ResponseT[Res],
+	req request.Handler[Req],
+	res response.Response[Res],
 	handler handler.Handler[Req, Res, Err],
 ) *Standard[Req, Res, Err] {
 
 	result := &Standard[Req, Res, Err]{
 
-		handler: transaction.ComposeHandler[request.HandlerT[Req], response.ResponseT[Res], Req, Res /*, *handler.ParamError[T, TransformerSchema, Err]*/]{
+		handler: transaction.ComposeHandler[request.Handler[Req], response.Response[Res], Req, Res /*, *handler.ParamError[T, TransformerSchema, Err]*/]{
 			Request:  req,
 			Response: res,
 		},
@@ -43,12 +43,12 @@ func NewStandard[Req any, Res any, Err error](
 	return result
 }
 
-func (this *Standard[Req, Res, Err]) RequestT() request.HandlerT[Req] {
+func (this *Standard[Req, Res, Err]) RequestT() request.Handler[Req] {
 
 	return this.handler.Request
 }
 
-func (this *Standard[Req, Res, Err]) ResponseT() response.ResponseT[Res] {
+func (this *Standard[Req, Res, Err]) ResponseT() response.Response[Res] {
 
 	return this.handler.Response
 }

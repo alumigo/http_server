@@ -5,7 +5,7 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-type EncodersT[Type any] []EncoderT[Type]
+type EncodersT[Type any] []Encoder[Type]
 
 func (this EncodersT[Type]) Components() []component.Component {
 
@@ -28,19 +28,7 @@ func (this EncodersT[Type]) ContentTypes() (result []contenttype.MediaType) {
 	return result
 }
 
-func (this EncodersT[Target]) EncodeT(parameter Parameter[Target]) error {
-
-	for _, value := range this {
-
-		err := value.EncodeT(parameter)
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-
-}
-func (this EncodersT[Target]) Encode(parameter Parameter[any]) error {
+func (this EncodersT[Target]) Encode(parameter Parameter[Target]) error {
 
 	for _, value := range this {
 
@@ -52,19 +40,31 @@ func (this EncodersT[Target]) Encode(parameter Parameter[any]) error {
 	return nil
 
 }
+func (this EncodersT[Target]) EncodeAny(parameter Parameter[any]) error {
 
-func (this EncodersT[Target]) Iterate(yield func(Encoder) bool) {
+	for _, value := range this {
 
-	this.IterateT(func(e EncoderT[Target]) bool {
+		err := value.EncodeAny(parameter)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+
+}
+
+func (this EncodersT[Target]) IterateAny(yield func(EncoderAny) bool) {
+
+	this.Iterate(func(e Encoder[Target]) bool {
 		return yield(e)
 	})
 }
 
-func (this EncodersT[Target]) IterateT(yield func(EncoderT[Target]) bool) {
+func (this EncodersT[Target]) Iterate(yield func(Encoder[Target]) bool) {
 
 	for _, value := range this {
 
-		for value2 := range value.IterateT {
+		for value2 := range value.Iterate {
 
 			if !yield(value2) {
 				return

@@ -8,8 +8,8 @@ import (
 )
 
 type TransactionError interface {
-	Request() request.Handler
-	Response() response.Response
+	Request() request.HandlerAny
+	Response() response.ResponseAny
 	Handle(*http.Request, http.ResponseWriter, error) error
 }
 
@@ -19,7 +19,7 @@ type TransactionErrorT[Req any, Res any, Err error] interface {
 }
 
 type ComposeErrorT[Req any, Res any, Err error] interface {
-	RequestT() request.HandlerT[Req]
-	ResponseT() response.ResponseT[Res]
+	RequestT() request.Handler[Req]
+	ResponseT() response.Response[Res]
 	HandleT(*http.Request, http.ResponseWriter, Err) error
 }

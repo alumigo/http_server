@@ -12,17 +12,17 @@ type ContentTypesContainer interface {
 	ContentTypes() []contenttype.MediaType
 }
 
-type decoderT[Target any] = DecoderT[Target]
-type DecoderT[Target any] interface {
-	Decoder
-	DecodeT(*http.Request, Target) (Target, error)
-	container.IterateValueT[DecoderT[Target]]
+type decoder[Target any] = Decoder[Target]
+type Decoder[Target any] interface {
+	DecoderAny
+	Decode(*http.Request, Target) (Target, error)
+	container.IterateValue[Decoder[Target]]
 }
 
-type Decoder interface {
+type DecoderAny interface {
 	Base
-	Decode(*http.Request, any) (any, error)
-	Iterate(func(Decoder) bool)
+	DecodeAny(*http.Request, any) (any, error)
+	IterateAny(func(DecoderAny) bool)
 }
 
 type Base interface {

@@ -6,31 +6,31 @@ import (
 	"github.com/alumigo/http_server/decoder"
 )
 
-type RequestT[Req any] interface {
-	Request
-	HandlerT[Req]
+type Request[Req any] interface {
+	RequestAny
+	Handler[Req]
 	EndPoint
 }
-type Request interface {
-	Handler
+type RequestAny interface {
+	HandlerAny
 	EndPoint
 }
 
-type HandlerT[Req any] interface {
-	Handler
+type Handler[Req any] interface {
+	HandlerAny
 	ComposeHandlerT[Req]
 }
 
 type ComposeHandlerT[Req any] interface {
-	BodyT() Req
-	DecoderT() decoder.DecoderT[Req]
-	HandleT(*http.Request) (Req, error)
+	Body() Req
+	Decoder() decoder.Decoder[Req]
+	Handle(*http.Request) (Req, error)
 }
 
-type Handler interface {
-	Body() any
-	Decoder() decoder.Decoder
-	Handle(*http.Request) (any, error)
+type HandlerAny interface {
+	BodyAny() any
+	DecoderAny() decoder.DecoderAny
+	HandleAny(*http.Request) (any, error)
 }
 
 type EndPoint interface {

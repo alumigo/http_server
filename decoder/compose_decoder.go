@@ -9,11 +9,11 @@ type ComposeDecoderParam[Target any] interface {
 }
 
 type ComposeDecoder[Target any] struct {
-	DecoderT[Target]
+	Decoder[Target]
 }
 
-func (this ComposeDecoder[Target]) Decode(r *http.Request, a any) (any, error) {
+func (this ComposeDecoder[Target]) DecodeAny(r *http.Request, a any) (any, error) {
 
-	return DecodeFromTyped[Target](this.DecoderT, r, a)
+	return DecodeFromTyped[Target](this.Decoder, r, a)
 
 }

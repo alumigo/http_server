@@ -7,21 +7,21 @@ import (
 )
 
 type Error[Target error] struct {
-	DecoderT[Target]
+	Decoder[Target]
 }
 
 func NewError[Target error](
-	decoder DecoderT[Target],
+	decoder Decoder[Target],
 ) *Error[Target] {
 
 	return &Error[Target]{
-		DecoderT: decoder,
+		Decoder: decoder,
 	}
 }
 
 func (this *Error[Target]) Unwrap() any {
 
-	return this.DecoderT
+	return this.Decoder
 }
 
 func (this *Error[Target]) Decode(r *http.Request, e error) (error, error) {
@@ -31,6 +31,6 @@ func (this *Error[Target]) Decode(r *http.Request, e error) (error, error) {
 		return asserted, errors.NewTypeFromValue(*new(Target), e)
 	}
 
-	return this.DecoderT.DecodeT(r, asserted)
+	return this.Decoder.Decode(r, asserted)
 
 }

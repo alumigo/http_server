@@ -7,24 +7,24 @@ import (
 	"github.com/alumigo/http_server/transaction"
 )
 
-func Log(callback func(...any), transactions []transaction.Transaction) {
+func Log(callback func(...any), transactions []transaction.TransactionAny) {
 
 	for _, t := range transactions {
 		LogTransaction(callback, t)
 	}
 }
 
-func LogTransaction(callback func(...any), transaction transaction.Transaction) {
+func LogTransaction(callback func(...any), transaction transaction.TransactionAny) {
 
-	req := transaction.Request()
-	res := transaction.Response()
+	req := transaction.RequestAny()
+	res := transaction.ResponseAny()
 
 	var results []string
 
 	results = append(results, fmt.Sprintf("Route Registered: %s %s", req.Method(), req.Path()))
-	results = append(results, fmt.Sprintf("\treq: %T", req.Body()))
+	results = append(results, fmt.Sprintf("\treq: %T", req.BodyAny()))
 
-	messageResponse := fmt.Sprintf("%d %T", res.Status(), res.Body())
+	messageResponse := fmt.Sprintf("%d %T", res.Status(), res.BodyAny())
 
 	results = append(results, messageResponse)
 

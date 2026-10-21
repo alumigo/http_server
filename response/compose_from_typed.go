@@ -7,23 +7,23 @@ import (
 )
 
 type ComposeFromTyped[Req any] struct {
-	ComposeResponseT[Req]
+	ComposeResponse[Req]
 }
 
-func (this *ComposeFromTyped[Req]) Body() any {
+func (this *ComposeFromTyped[Req]) BodyAny() any {
 
-	return this.BodyT()
+	return this.Body()
 }
 
-func (this *ComposeFromTyped[Req]) Encoders() encoder.Encoder {
+func (this *ComposeFromTyped[Req]) EncoderAny() encoder.EncoderAny {
 
 	//return encoder.ToEncoders(this.EncodersT())
-	return this.EncodersT()
+	return this.Encoders()
 }
 
-func (this *ComposeFromTyped[Req]) Handle(req *http.Request) (*EncodersAcceptableMediaTypeResult, any, error) {
+func (this *ComposeFromTyped[Req]) HandleAny(req *http.Request) (*EncodersAcceptableMediaTypeResult, any, error) {
 
-	result, data, err := this.HandleT(req)
+	result, data, err := this.Handle(req)
 	if err != nil {
 		return nil, result, err
 	}

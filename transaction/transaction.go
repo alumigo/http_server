@@ -7,26 +7,26 @@ import (
 	"github.com/alumigo/http_server/response"
 )
 
-type TransactionT[Req any, Res any] interface {
-	Transaction
+type Transaction[Req any, Res any] interface {
+	TransactionAny
 
-	ComposeTransactionT[Req, Res]
+	ComposeTransaction[Req, Res]
 	ComposeHandle
 }
 
-type Transaction interface {
-	ComposeTransaction
+type TransactionAny interface {
+	ComposeTransactionAny
 	ComposeHandle
 }
 
-type ComposeTransactionT[Req any, Res any] interface {
-	RequestT() request.RequestT[Req]
-	ResponseT() response.ResponseT[Res]
+type ComposeTransaction[Req any, Res any] interface {
+	Request() request.Request[Req]
+	Response() response.Response[Res]
 }
 
-type ComposeTransaction interface {
-	Request() request.Request
-	Response() response.Response
+type ComposeTransactionAny interface {
+	RequestAny() request.RequestAny
+	ResponseAny() response.ResponseAny
 }
 
 type ComposeHandle interface {
@@ -34,5 +34,5 @@ type ComposeHandle interface {
 }
 
 type MutatorRequest[Req any] interface {
-	SetRequest(request2 request.RequestT[Req])
+	SetRequest(request.Request[Req])
 }

@@ -1,10 +1,10 @@
 package decoder
 
 type ComposeIterateSelf[Target any] struct {
-	DecoderT DecoderT[Target]
+	DecoderT Decoder[Target]
 }
 
-func (this ComposeIterateSelf[Target]) IterateT(yield func(DecoderT[Target]) bool) {
+func (this ComposeIterateSelf[Target]) Iterate(yield func(Decoder[Target]) bool) {
 
 	yield(this.DecoderT)
 }

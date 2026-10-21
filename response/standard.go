@@ -11,7 +11,7 @@ import (
 type StandardConfig[Data any] struct {
 	StatusCode int
 	Body       function.Factory[Data]
-	Encoders   encoder.EncoderT[Data]
+	Encoders   encoder.Encoder[Data]
 }
 
 type Standard[Data any] struct {
@@ -23,14 +23,14 @@ type Standard[Data any] struct {
 
 func NewStandardConfig[Data any](
 	config StandardConfig[Data],
-) ResponseT[Data] {
+) Response[Data] {
 
 	result := &Standard[Data]{
 		config: config,
 	}
 
 	result.ComposeFromTyped = ComposeFromTyped[Data]{
-		ComposeResponseT: result,
+		ComposeResponse: result,
 	}
 
 	result.SetEncoders(config.Encoders)
@@ -41,8 +41,8 @@ func NewStandardConfig[Data any](
 func NewStandard[Data any](
 	status int,
 	body function.Factory[Data],
-	encoders encoder.EncoderT[Data],
-) ResponseT[Data] {
+	encoders encoder.Encoder[Data],
+) Response[Data] {
 
 	return NewStandardConfig(StandardConfig[Data]{
 		StatusCode: status,
@@ -51,18 +51,18 @@ func NewStandard[Data any](
 	})
 }
 
-func (this *Standard[Data]) SetEncoders(encoders encoder.EncoderT[Data]) {
+func (this *Standard[Data]) SetEncoders(encoders encoder.Encoder[Data]) {
 
 	this.config.Encoders = encoders
 	this.acceptable = encoder.NewAcceptable[Data](encoders)
 }
 
-func (this *Standard[Data]) EncodersT() encoder.EncoderT[Data] {
+func (this *Standard[Data]) Encoders() encoder.Encoder[Data] {
 
 	return this.config.Encoders
 }
 
-func (this *Standard[Data]) BodyT() Data {
+func (this *Standard[Data]) Body() Data {
 
 	return this.config.Body()
 }
@@ -72,11 +72,11 @@ func (this *Standard[Body]) Status() int {
 	return this.config.StatusCode
 }
 
-func (this *Standard[Res]) HandleT(
+func (this *Standard[Res]) Handle(
 	r *http.Request,
 ) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error) {
 
-	b := this.BodyT()
+	b := this.Body()
 
 	encoderResult, err := this.acceptable.Get(r)
 	if err != nil {
@@ -84,7 +84,7 @@ func (this *Standard[Res]) HandleT(
 	}
 
 	if encoderResult == nil {
-		return nil, b, errors.NewMediaTypeNotFoundFromRequestDecoders(r, this.Encoders())
+		return nil, b, errors.NewMediaTypeNotFoundFromRequestDecoders(r, this.EncoderAny())
 	}
 
 	return encoderResult, b, nil

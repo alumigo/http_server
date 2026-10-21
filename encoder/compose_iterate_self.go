@@ -1,10 +1,10 @@
 package encoder
 
 type ComposeIterateSelf[Target any] struct {
-	EncoderT EncoderT[Target]
+	EncoderT Encoder[Target]
 }
 
-func (this ComposeIterateSelf[Target]) IterateT(yield func(EncoderT[Target]) bool) {
+func (this ComposeIterateSelf[Target]) Iterate(yield func(Encoder[Target]) bool) {
 
 	yield(this.EncoderT)
 }

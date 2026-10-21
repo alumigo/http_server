@@ -18,12 +18,12 @@ func NewHttpPath(req map[string]string) *HttpPath {
 	}
 }
 
-func (h *HttpPath) GetItem(key any) (any, bool, error) {
+func (h *HttpPath) GetItemAny(key any) (any, bool, error) {
 
 	return h.GetItemT(key)
 }
 
-func (h *HttpPath) GetItemT(key any) (container.Get, bool, error) {
+func (h *HttpPath) GetItemT(key any) (container.GetAny, bool, error) {
 
 	k, ok := key.(string)
 	if !ok {
@@ -39,7 +39,7 @@ func (h *HttpPath) GetItemT(key any) (container.Get, bool, error) {
 
 }
 
-func (h *HttpPath) Iterate(yield func(any, any) bool) {
+func (h *HttpPath) IterateAny(yield func(any, any) bool) {
 
 	for k, v := range h.path {
 		yield(k, v)
@@ -53,7 +53,7 @@ func (h *HttpPath) IsEmpty() bool {
 	return len(h.path) == 0
 }
 
-func (h *HttpPath) Get() any {
+func (h *HttpPath) GetAny() any {
 
 	//return nil
 	return h.path

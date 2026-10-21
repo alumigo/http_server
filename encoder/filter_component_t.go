@@ -6,11 +6,11 @@ import (
 	"github.com/alumigo/http_server/component"
 )
 
-func FilterComponentT[Target any](encoder EncoderT[Target], component component.Component) (EncoderT[Target], bool) {
+func FilterComponentT[Target any](encoder Encoder[Target], component component.Component) (Encoder[Target], bool) {
 
 	result := EncodersT[Target]{}
 
-	for e := range encoder.IterateT {
+	for e := range encoder.Iterate {
 
 		if slices.Contains(e.Components(), component) {
 

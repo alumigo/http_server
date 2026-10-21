@@ -15,8 +15,8 @@ type ComposeHandlerPreResult[Req any, Res any] struct {
 }
 
 type ComposeHandler[
-	Req request.HandlerT[ReqBody],
-	Res response.ResponseT[ResBody],
+	Req request.Handler[ReqBody],
+	Res response.Response[ResBody],
 	ReqBody any,
 	ResBody any,
 ] struct {
@@ -38,12 +38,12 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PreHandle(
 	reqHttp *http.Request,
 ) (*ComposeHandlerPreResult[ReqBody, ResBody], error) {
 
-	data, err := receiver.Request.HandleT(reqHttp)
+	data, err := receiver.Request.Handle(reqHttp)
 	if err != nil {
 		return nil, err
 	}
 
-	encoder, resBody, err := receiver.Response.HandleT(reqHttp)
+	encoder, resBody, err := receiver.Response.Handle(reqHttp)
 	if err != nil {
 		return nil, err
 	}
@@ -80,7 +80,7 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
 		rs.WriteHeader(status)
 	}
 
-	err := p.Encoder.Encoder.EncodeT(parameter)
+	err := p.Encoder.Encoder.Encode(parameter)
 	if err != nil {
 		return err
 	}

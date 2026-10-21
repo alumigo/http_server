@@ -29,7 +29,7 @@ func NewUrlEncoded(
 		affixes: data.NewHttpAffixes(affixes),
 	}
 
-	result.ComposeDecoder.DecoderT = result
+	result.ComposeDecoder.Decoder = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
 
@@ -48,7 +48,7 @@ func (receiver *UrlEncoded) Components() []component.Component {
 	return []component.Component{component.Body}
 }
 
-func (receiver *UrlEncoded) DecodeT(
+func (receiver *UrlEncoded) Decode(
 	//rr Request,
 	req *http.Request,
 	Data func(container.MapGetValue) error,

@@ -20,7 +20,7 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 
 	result := &JsonNative[Data]{}
 
-	result.ComposeDecoder.DecoderT = result
+	result.ComposeDecoder.Decoder = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
 
@@ -41,7 +41,7 @@ func (receiver *JsonNative[Data]) Components() []component.Component {
 	}
 }
 
-func (receiver *JsonNative[Data]) DecodeT(
+func (receiver *JsonNative[Data]) Decode(
 	req *http.Request,
 	data Data,
 ) (Data, error) {

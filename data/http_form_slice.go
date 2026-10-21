@@ -8,17 +8,17 @@ import (
 )
 
 type HttpFormSlice struct {
-	slice []container.Get
+	slice []container.GetAny
 }
 
-func NewHttpFormSlice(maps []container.Get) *HttpFormSlice {
+func NewHttpFormSlice(maps []container.GetAny) *HttpFormSlice {
 
 	return &HttpFormSlice{
 		slice: maps,
 	}
 }
 
-func (this *HttpFormSlice) GetItemT(key string) (container.Get, bool, error) {
+func (this *HttpFormSlice) GetItem(key string) (container.GetAny, bool, error) {
 
 	k, err := strconv.Atoi(key)
 	if err != nil {
@@ -32,7 +32,7 @@ func (this *HttpFormSlice) GetItemT(key string) (container.Get, bool, error) {
 	return nil, false, nil
 }
 
-func (this *HttpFormSlice) IterateT(yield func(string, container.Get) bool) {
+func (this *HttpFormSlice) Iterate(yield func(string, container.GetAny) bool) {
 
 	for key, value := range this.slice {
 		if !yield(strconv.Itoa(key), value) {
@@ -41,19 +41,19 @@ func (this *HttpFormSlice) IterateT(yield func(string, container.Get) bool) {
 	}
 }
 
-func (this *HttpFormSlice) GetItem(key any) (any, bool, error) {
+func (this *HttpFormSlice) GetItemAny(key any) (any, bool, error) {
 
 	asserted, ok := key.(string)
 	if !ok {
 		return nil, false, errors2.NewTypeFromValue(asserted, key)
 	}
 
-	return this.GetItemT(asserted)
+	return this.GetItem(asserted)
 }
 
-func (this *HttpFormSlice) Iterate(yield func(any, any) bool) {
+func (this *HttpFormSlice) IterateAny(yield func(any, any) bool) {
 
-	this.IterateT(func(s string, get container.Get) bool {
+	this.Iterate(func(s string, get container.GetAny) bool {
 		return yield(s, get)
 	})
 }
@@ -63,18 +63,18 @@ func (this *HttpFormSlice) IsEmpty() bool {
 	return len(this.slice) == 0
 }
 
-func (this *HttpFormSlice) Get() any {
+func (this *HttpFormSlice) GetAny() any {
 
-	return this.GetT()
+	return this.Get()
 }
 
-func (this *HttpFormSlice) GetT() []any {
+func (this *HttpFormSlice) Get() []any {
 
 	results := make([]any, len(this.slice))
 
 	for i, value := range this.slice {
 
-		results[i] = value.Get()
+		results[i] = value.GetAny()
 	}
 
 	return results

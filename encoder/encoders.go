@@ -5,7 +5,7 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-type Encoders []Encoder
+type Encoders []EncoderAny
 
 func (this Encoders) Components() []component.Component {
 
@@ -28,10 +28,10 @@ func (this Encoders) ContentTypes() (result []contenttype.MediaType) {
 	return result
 }
 
-func (this Encoders) Encode(parameter Parameter[any]) error {
+func (this Encoders) EncodeAny(parameter Parameter[any]) error {
 
 	for _, value := range this {
-		err := value.Encode(parameter)
+		err := value.EncodeAny(parameter)
 		if err != nil {
 			return err
 		}
@@ -40,11 +40,11 @@ func (this Encoders) Encode(parameter Parameter[any]) error {
 
 }
 
-func (this Encoders) Iterate(yield func(Encoder) bool) {
+func (this Encoders) IterateAny(yield func(EncoderAny) bool) {
 
 	for _, value := range this {
 
-		for value2 := range value.Iterate {
+		for value2 := range value.IterateAny {
 
 			if !yield(value2) {
 				return

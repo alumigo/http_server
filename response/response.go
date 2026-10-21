@@ -7,27 +7,27 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-type ResponseT[Res any] interface {
+type Response[Res any] interface {
 	Status
-	ComposeResponseT[Res]
-	ComposeResponse
+	ComposeResponse[Res]
+	ComposeResponseAny
 }
 
-type Response interface {
+type ResponseAny interface {
 	Status
-	ComposeResponse
+	ComposeResponseAny
 }
 
-type ComposeResponseT[Res any] interface {
-	BodyT() Res
-	EncodersT() encoder.EncoderT[Res]
-	HandleT(*http.Request) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error)
+type ComposeResponse[Res any] interface {
+	Body() Res
+	Encoders() encoder.Encoder[Res]
+	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error)
 }
 
-type ComposeResponse interface {
-	Body() any
-	Encoders() encoder.Encoder
-	Handle(*http.Request) (*EncodersAcceptableMediaTypeResult, any, error)
+type ComposeResponseAny interface {
+	BodyAny() any
+	EncoderAny() encoder.EncoderAny
+	HandleAny(*http.Request) (*EncodersAcceptableMediaTypeResult, any, error)
 }
 
 type Status interface {
@@ -37,5 +37,5 @@ type Status interface {
 type EncodersAcceptableMediaTypeResult struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    encoder.Encoder
+	Encoder    encoder.EncoderAny
 }

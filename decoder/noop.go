@@ -18,7 +18,7 @@ func NewNoop[Type any]() (result *Noop[Type]) {
 	result = &Noop[Type]{}
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
-	result.ComposeDecoder.DecoderT = result
+	result.ComposeDecoder.Decoder = result
 	return result
 }
 
@@ -32,7 +32,7 @@ func (receiver *Noop[Type]) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Noop[Type]) DecodeT(
+func (receiver *Noop[Type]) Decode(
 	req *http.Request,
 	data Type,
 ) (

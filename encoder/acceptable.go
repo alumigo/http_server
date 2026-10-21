@@ -10,18 +10,18 @@ import (
 type EncodersAcceptableMediaTypeResultT[Type any] struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    EncoderT[Type]
+	Encoder    Encoder[Type]
 }
 
 type Acceptable[Type any] struct {
 	types []contenttype.MediaType
 
-	header EncoderT[Type]
+	header Encoder[Type]
 	body   map[string]*HeaderBody[Type]
 }
 
 func NewAcceptable[Type any](
-	encoders EncoderT[Type],
+	encoders Encoder[Type],
 ) *Acceptable[Type] {
 
 	result := &Acceptable[Type]{
@@ -29,13 +29,13 @@ func NewAcceptable[Type any](
 	}
 
 	{
-		header, ok := component.FilterIterator(encoders.IterateT, component.Header)
+		header, ok := component.FilterIterator(encoders.Iterate, component.Header)
 		if ok {
 			result.header = EncodersT[Type](header)
 		}
 	}
 
-	body, ok := component.FilterIterator(encoders.IterateT, component.Body)
+	body, ok := component.FilterIterator(encoders.Iterate, component.Body)
 	if ok {
 
 		bodies := map[string]EncodersT[Type]{}
@@ -50,7 +50,7 @@ func NewAcceptable[Type any](
 		}
 
 		for mime, enc := range bodies {
-			result.body[mime] = NewHeaderBody(result.header, EncoderT[Type](enc))
+			result.body[mime] = NewHeaderBody(result.header, Encoder[Type](enc))
 		}
 
 	}

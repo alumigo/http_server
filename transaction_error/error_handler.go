@@ -7,24 +7,24 @@ import (
 )
 
 type WrapTransaction[Req any, Res any] struct {
-	transaction.Transaction
+	transaction.TransactionAny
 	errorHandler []TransactionError
 }
 
 func NewWrapTransaction[Req any, Res any](
-	exchange transaction.Transaction,
+	exchange transaction.TransactionAny,
 	errorHandler []TransactionError,
 ) *WrapTransaction[Req, Res] {
 
 	return &WrapTransaction[Req, Res]{
-		Transaction:  exchange,
-		errorHandler: errorHandler,
+		TransactionAny: exchange,
+		errorHandler:   errorHandler,
 	}
 }
 
 func (this *WrapTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 
-	err := this.Transaction.Handle(reqHttp, rs)
+	err := this.TransactionAny.Handle(reqHttp, rs)
 	if err == nil {
 		return nil
 	}

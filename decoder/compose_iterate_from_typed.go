@@ -1,12 +1,12 @@
 package decoder
 
 type ComposeIterateFromTyped[Target any] struct {
-	DecoderT DecoderT[Target]
+	DecoderT Decoder[Target]
 }
 
-func (this ComposeIterateFromTyped[Target]) Iterate(yield func(Decoder) bool) {
+func (this ComposeIterateFromTyped[Target]) IterateAny(yield func(DecoderAny) bool) {
 
-	this.DecoderT.IterateT(func(e DecoderT[Target]) bool {
+	this.DecoderT.Iterate(func(e Decoder[Target]) bool {
 		return yield(e)
 	})
 }

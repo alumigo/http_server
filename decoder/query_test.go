@@ -12,7 +12,7 @@ import (
 
 func TestQueryCompatibility(t *testing.T) {
 
-	var _ DecoderT[func(container.MapGetValue) error] = NewQueryDefault()
+	var _ Decoder[func(container.MapGetValue) error] = NewQueryDefault()
 }
 
 func TestQuery(t *testing.T) {
@@ -65,8 +65,8 @@ func TestQuery(t *testing.T) {
 			query := NewQueryDefault()
 
 			var data any
-			_, err = query.DecodeT(req, func(value container.MapGetValue) error {
-				data = value.Get()
+			_, err = query.Decode(req, func(value container.MapGetValue) error {
+				data = value.GetAny()
 				return nil
 			})
 			assert.NoError(t, err)

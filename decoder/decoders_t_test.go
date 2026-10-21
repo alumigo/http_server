@@ -6,5 +6,5 @@ import (
 
 func TestDecodersTCompatibility(t *testing.T) {
 
-	var _ DecoderT[string] = DecodersT[string]{}
+	var _ Decoder[string] = DecodersT[string]{}
 }

@@ -17,7 +17,7 @@ type Header struct {
 func NewHeader() *Header {
 
 	result := &Header{}
-	result.ComposeFromTyped.EncoderT = result
+	result.ComposeFromTyped.Encoder = result
 	result.ComposeContentTypes = []contenttype.MediaType{
 		content_type.All,
 	}
@@ -25,7 +25,7 @@ func NewHeader() *Header {
 	return result
 }
 
-func (receiver *Header) EncodeT(
+func (receiver *Header) Encode(
 	parameter Parameter[http.Header],
 ) error {
 

@@ -16,7 +16,7 @@ func NewHeader(header http.Header) *Header {
 	return result
 }
 
-func (this *Header) Set(header any) error {
+func (this *Header) SetAny(header any) error {
 
 	switch value := header.(type) {
 
@@ -38,29 +38,29 @@ func (this *Header) Set(header any) error {
 	return errors.NewTypeFromValue(header, http.Header{})
 }
 
-func (this *Header) Get() any {
+func (this *Header) GetAny() any {
 
 	return this.header
 }
 
-func (this *Header) SetT(header http.Header) error {
+func (this *Header) Set(header http.Header) error {
 
 	this.header = header
 	return nil
 }
 
-func (this *Header) GetT() http.Header {
+func (this *Header) Get() http.Header {
 
 	return this.header
 }
 
-func (this *Header) SetItemT(key string, value []string) error {
+func (this *Header) SetItem(key string, value []string) error {
 
 	this.header[key] = value
 	return nil
 }
 
-func (this *Header) SetItem(key any, value any) error {
+func (this *Header) SetItemAny(key any, value any) error {
 
 	assertedKey, ok := key.(string)
 	if !ok {
@@ -70,10 +70,10 @@ func (this *Header) SetItem(key any, value any) error {
 	switch asserted := value.(type) {
 
 	case []string:
-		return this.SetItemT(assertedKey, asserted)
+		return this.SetItem(assertedKey, asserted)
 
 	case string:
-		return this.SetItemT(assertedKey, []string{asserted})
+		return this.SetItem(assertedKey, []string{asserted})
 
 	default:
 		return errors.NewTypeFromValue([]string{}, asserted)
@@ -81,17 +81,17 @@ func (this *Header) SetItem(key any, value any) error {
 
 }
 
-func (this *Header) GetItem(key any) (any, bool, error) {
+func (this *Header) GetItemAny(key any) (any, bool, error) {
 
 	assertedKey, ok := key.(string)
 	if !ok {
 		return nil, false, errors.NewTypeFromValue(assertedKey, key)
 	}
 
-	return this.GetItemT(assertedKey)
+	return this.GetItem(assertedKey)
 }
 
-func (this *Header) GetItemT(key string) ([]string, bool, error) {
+func (this *Header) GetItem(key string) ([]string, bool, error) {
 
 	values, ok := this.header[key]
 	return values, ok, nil
@@ -102,7 +102,7 @@ func (this *Header) IsEmpty() bool {
 	return len(this.header) == 0
 }
 
-func (this *Header) IterateT(yield func(string, []string) bool) {
+func (this *Header) Iterate(yield func(string, []string) bool) {
 
 	for k, h := range this.header {
 
@@ -112,9 +112,9 @@ func (this *Header) IterateT(yield func(string, []string) bool) {
 	}
 }
 
-func (this *Header) Iterate(yield func(any, any) bool) {
+func (this *Header) IterateAny(yield func(any, any) bool) {
 
-	this.IterateT(func(a string, get []string) bool {
+	this.Iterate(func(a string, get []string) bool {
 		return yield(a, get)
 	})
 

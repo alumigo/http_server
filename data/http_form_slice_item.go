@@ -18,42 +18,42 @@ func NewFormSliceItem(slices []any) *HttpFormSliceItem {
 	}
 }
 
-func (this *HttpFormSliceItem) IterateT(yield func(string, any) bool) {
+func (this *HttpFormSliceItem) Iterate(yield func(string, any) bool) {
 
-	this.Slice.IterateT(func(i int, a any) bool {
+	this.Slice.Iterate(func(i int, a any) bool {
 
 		return yield(strconv.Itoa(i), a)
 	})
 
 }
-func (this *HttpFormSliceItem) Iterate(yield func(any, any) bool) {
+func (this *HttpFormSliceItem) IterateAny(yield func(any, any) bool) {
 
-	this.Slice.Iterate(func(i any, a any) bool {
+	this.Slice.IterateAny(func(i any, a any) bool {
 		return yield(i, a)
 	})
 }
 
-func (this *HttpFormSliceItem) GetItemT(key string) (any, bool, error) {
+func (this *HttpFormSliceItem) GetItem(key string) (any, bool, error) {
 
 	kInt, err := strconv.Atoi(key)
 	if err != nil {
 		return nil, false, nil
 	}
 
-	return this.Slice.GetItemT(kInt)
+	return this.Slice.GetItem(kInt)
 }
 
-func (this *HttpFormSliceItem) GetItem(key any) (any, bool, error) {
+func (this *HttpFormSliceItem) GetItemAny(key any) (any, bool, error) {
 
 	switch asserted := key.(type) {
 
 	case string:
 
-		return this.GetItemT(asserted)
+		return this.GetItem(asserted)
 
 	case int:
 
-		return this.Slice.GetItemT(asserted)
+		return this.Slice.GetItem(asserted)
 
 	default:
 		return nil, false, errors2.NewTypeFromValue("", key)

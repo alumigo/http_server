@@ -6,5 +6,5 @@ import (
 
 func TestJsonNativeCompatibility(t *testing.T) {
 
-	var _ DecoderT[string] = NewJsonNative[string]()
+	var _ Decoder[string] = NewJsonNative[string]()
 }

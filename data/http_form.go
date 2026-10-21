@@ -8,7 +8,7 @@ import (
 )
 
 type HttpForm struct {
-	children map[string]container.Get
+	children map[string]container.GetAny
 	value    map[string][]any
 	affix    *HttpAffixes
 }
@@ -21,23 +21,23 @@ func NewHttpFrom2Map(
 	result := &HttpForm{
 		value:    value,
 		affix:    affixes,
-		children: make(map[string]container.Get, len(value)),
+		children: make(map[string]container.GetAny, len(value)),
 	}
 
 	return result
 }
 
-func (this *HttpForm) Get() any {
+func (this *HttpForm) GetAny() any {
 
 	values := make(map[string]any)
-	for key, value := range this.IterateT {
-		values[key] = value.Get()
+	for key, value := range this.Iterate {
+		values[key] = value.GetAny()
 	}
 
 	return values
 }
 
-func (this *HttpForm) GetItemT(key string) (container.Get, bool, error) {
+func (this *HttpForm) GetItemT(key string) (container.GetAny, bool, error) {
 
 	value, ok := this.children[key]
 	if ok {
@@ -56,7 +56,7 @@ func (this *HttpForm) GetItemT(key string) (container.Get, bool, error) {
 
 		clone := *this
 		clone.value = sub.Map
-		clone.children = make(map[string]container.Get, len(sub.Map))
+		clone.children = make(map[string]container.GetAny, len(sub.Map))
 		this.children[key] = &clone
 
 		return this.children[key], true, nil
@@ -67,7 +67,7 @@ func (this *HttpForm) GetItemT(key string) (container.Get, bool, error) {
 
 }
 
-func (this *HttpForm) GetItem(key any) (any, bool, error) {
+func (this *HttpForm) GetItemAny(key any) (any, bool, error) {
 
 	str, ok := key.(string)
 	if !ok {
@@ -77,15 +77,15 @@ func (this *HttpForm) GetItem(key any) (any, bool, error) {
 	return this.GetItemT(str)
 }
 
-func (this *HttpForm) Iterate(yield func(any, any) bool) {
+func (this *HttpForm) IterateAny(yield func(any, any) bool) {
 
-	this.IterateT(func(k string, v container.Get) bool {
+	this.Iterate(func(k string, v container.GetAny) bool {
 		return yield(k, v)
 	})
 
 }
 
-func (this *HttpForm) IterateT(yield func(string, container.Get) bool) {
+func (this *HttpForm) Iterate(yield func(string, container.GetAny) bool) {
 
 	for _, k := range this.affix.Prefixes(this.value) {
 

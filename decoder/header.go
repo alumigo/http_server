@@ -19,7 +19,7 @@ type Header struct {
 func NewHeader() (result *Header) {
 
 	result = &Header{}
-	result.ComposeDecoder.DecoderT = result
+	result.ComposeDecoder.Decoder = result
 	result.ComposeIterateSelf.DecoderT = result
 	result.ComposeIterateFromTyped.DecoderT = result
 	return result
@@ -37,7 +37,7 @@ func (receiver *Header) ContentTypes() []contenttype.MediaType {
 	return nil
 }
 
-func (receiver *Header) DecodeT(
+func (receiver *Header) Decode(
 	req *http.Request,
 	data func(container.MapGetValue) error,
 ) (

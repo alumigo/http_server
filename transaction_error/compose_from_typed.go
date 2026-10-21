@@ -8,21 +8,21 @@ import (
 )
 
 type ComposeFromTyped[Req any, Res any, Err error] struct {
-	ComposeErrorT[Req, Res, Err]
+	ComposeError[Req, Res, Err]
 }
 
-func (this *ComposeFromTyped[Req, Res, Err]) Request() request.HandlerAny {
+func (this *ComposeFromTyped[Req, Res, Err]) RequestAny() request.HandlerAny {
 
-	return this.RequestT()
+	return this.Request()
 }
 
-func (this *ComposeFromTyped[Req, Res, Err]) Response() response.ResponseAny {
+func (this *ComposeFromTyped[Req, Res, Err]) ResponseAny() response.ResponseAny {
 
-	return this.ResponseT()
+	return this.Response()
 
 }
 
-func (this *ComposeFromTyped[Req, Res, Err]) Handle(
+func (this *ComposeFromTyped[Req, Res, Err]) HandleAny(
 	req *http.Request,
 	res http.ResponseWriter,
 	e error,
@@ -30,7 +30,7 @@ func (this *ComposeFromTyped[Req, Res, Err]) Handle(
 
 	assertedReq, ok := e.(Err)
 	if ok {
-		return this.ComposeErrorT.HandleT(req, res, assertedReq)
+		return this.ComposeError.Handle(req, res, assertedReq)
 	}
 
 	return e

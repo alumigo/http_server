@@ -30,30 +30,30 @@ func NewStandard[Req any, Res any, Err error](
 	result := &Standard[Req, Res, Err]{
 
 		handler: transaction.ComposeHandler[request.Handler[Req], response.Response[Res], Req, Res /*, *handler.ParamError[T, TransformerSchema, Err]*/]{
-			Request:  req,
-			Response: res,
+			Requests:  req,
+			Responses: res,
 		},
 		Handler: handler,
 	}
 
 	result.ComposeFromTyped = ComposeFromTyped[Req, Res, Err]{
-		ComposeErrorT: result,
+		ComposeError: result,
 	}
 
 	return result
 }
 
-func (this *Standard[Req, Res, Err]) RequestT() request.Handler[Req] {
+func (this *Standard[Req, Res, Err]) Request() request.Handler[Req] {
 
-	return this.handler.Request
+	return this.handler.Requests
 }
 
-func (this *Standard[Req, Res, Err]) ResponseT() response.Response[Res] {
+func (this *Standard[Req, Res, Err]) Response() response.Response[Res] {
 
-	return this.handler.Response
+	return this.handler.Responses
 }
 
-func (this *Standard[Req, Res, Err]) HandleT(
+func (this *Standard[Req, Res, Err]) Handle(
 	req *http.Request,
 	res http.ResponseWriter,
 	value Err,

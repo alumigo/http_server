@@ -37,7 +37,7 @@ func (this *HttpForm) GetAny() any {
 	return values
 }
 
-func (this *HttpForm) GetItemT(key string) (container.GetAny, bool, error) {
+func (this *HttpForm) GetItem(key string) (container.GetAny, bool, error) {
 
 	value, ok := this.children[key]
 	if ok {
@@ -74,7 +74,7 @@ func (this *HttpForm) GetItemAny(key any) (any, bool, error) {
 		return nil, false, errors2.NewTypeFromValue(str, key)
 	}
 
-	return this.GetItemT(str)
+	return this.GetItem(str)
 }
 
 func (this *HttpForm) IterateAny(yield func(any, any) bool) {
@@ -89,7 +89,7 @@ func (this *HttpForm) Iterate(yield func(string, container.GetAny) bool) {
 
 	for _, k := range this.affix.Prefixes(this.value) {
 
-		value, ok, err := this.GetItemT(k)
+		value, ok, err := this.GetItem(k)
 		if !ok {
 			continue
 		}

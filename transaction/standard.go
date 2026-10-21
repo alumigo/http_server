@@ -36,8 +36,8 @@ func NewStandard[Req any, Res any](
 	result := &Standard[Req, Res]{
 		Handler: handler,
 		ComposeHandler: ComposeHandler[request.Request[Req], response.Response[Res], Req, Res]{
-			Request:  req,
-			Response: res,
+			Requests:  req,
+			Responses: res,
 		},
 	}
 	result.ComposeFromTyped = ComposeFromTyped[Req, Res]{
@@ -50,12 +50,12 @@ func NewStandard[Req any, Res any](
 
 func (this *Standard[Req, Res]) Request() request.Request[Req] {
 
-	return this.ComposeHandler.Request
+	return this.ComposeHandler.Requests
 }
 
 func (this *Standard[Req, Res]) Response() response.Response[Res] {
 
-	return this.ComposeHandler.Response
+	return this.ComposeHandler.Responses
 }
 
 func (this *Standard[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {

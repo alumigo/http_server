@@ -41,7 +41,7 @@ func (receiver *Base[Data]) SetDecoders(Decoders decoder.Decoder[Data]) {
 
 func (receiver *Base[Data]) Decoder() decoder.Decoder[Data] {
 
-	return receiver.decoders.DecoderT()
+	return receiver.decoders.Decoder()
 }
 
 func (receiver *Base[Data]) SetBodyFactory(body function.Factory[Data]) {

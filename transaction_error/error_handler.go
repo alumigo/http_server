@@ -8,12 +8,12 @@ import (
 
 type WrapTransaction[Req any, Res any] struct {
 	transaction.TransactionAny
-	errorHandler []TransactionError
+	errorHandler []TransactionErrorAny
 }
 
 func NewWrapTransaction[Req any, Res any](
 	exchange transaction.TransactionAny,
-	errorHandler []TransactionError,
+	errorHandler []TransactionErrorAny,
 ) *WrapTransaction[Req, Res] {
 
 	return &WrapTransaction[Req, Res]{
@@ -31,7 +31,7 @@ func (this *WrapTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 
 	for _, handler := range this.errorHandler {
 
-		err = handler.Handle(reqHttp, rs, err)
+		err = handler.HandleAny(reqHttp, rs, err)
 		if err == nil {
 			return nil
 		}

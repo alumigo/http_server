@@ -19,7 +19,7 @@ func NewCached[Req any](decoders Decoder[Req]) *Cached[Req] {
 
 }
 
-func (receiver *Cached[Req]) DecoderT() Decoder[Req] {
+func (receiver *Cached[Req]) Decoder() Decoder[Req] {
 
 	return receiver.decoder
 }

@@ -20,10 +20,10 @@ func NewHttpPath(req map[string]string) *HttpPath {
 
 func (h *HttpPath) GetItemAny(key any) (any, bool, error) {
 
-	return h.GetItemT(key)
+	return h.GetItem(key)
 }
 
-func (h *HttpPath) GetItemT(key any) (container.GetAny, bool, error) {
+func (h *HttpPath) GetItem(key any) (container.GetAny, bool, error) {
 
 	k, ok := key.(string)
 	if !ok {

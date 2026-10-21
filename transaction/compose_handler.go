@@ -20,30 +20,30 @@ type ComposeHandler[
 	ReqBody any,
 	ResBody any,
 ] struct {
-	Request  Req
-	Response Res
+	Requests  Req
+	Responses Res
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) RequestT() Req {
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) Request() Req {
 
-	return receiver.Request
+	return receiver.Requests
 }
 
-func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) ResponseT() Res {
+func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) Response() Res {
 
-	return receiver.Response
+	return receiver.Responses
 }
 
 func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PreHandle(
 	reqHttp *http.Request,
 ) (*ComposeHandlerPreResult[ReqBody, ResBody], error) {
 
-	data, err := receiver.Request.Handle(reqHttp)
+	data, err := receiver.Requests.Handle(reqHttp)
 	if err != nil {
 		return nil, err
 	}
 
-	encoder, resBody, err := receiver.Response.Handle(reqHttp)
+	encoder, resBody, err := receiver.Responses.Handle(reqHttp)
 	if err != nil {
 		return nil, err
 	}
@@ -68,14 +68,14 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
 
 	parameter := encoder2.Parameter[ResBody]{
 		Request:     reqHttp,
-		StatusCode:  receiver.Response.Status(),
+		StatusCode:  receiver.Responses.Status(),
 		Data:        p.Param.Response,
 		Context:     p.Param.Context,
 		Writer:      rs,
 		ContentType: p.Encoder.MediaType,
 	}
 
-	status := receiver.Response.Status()
+	status := receiver.Responses.Status()
 	if status > 0 {
 		rs.WriteHeader(status)
 	}

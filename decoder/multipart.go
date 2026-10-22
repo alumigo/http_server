@@ -49,8 +49,8 @@ func NewMultipart(
 
 	result := &Multipart{}
 	result.ComposeDecoder.Decoder = result
-	result.ComposeIterateSelf.DecoderT = result
-	result.ComposeIterateFromTyped.DecoderT = result
+	result.ComposeIterateSelf.Decoder = result
+	result.ComposeIterateFromTyped.Decoder = result
 
 	for _, opt := range option {
 		opt(result)

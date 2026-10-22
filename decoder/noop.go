@@ -16,8 +16,8 @@ type Noop[Type any] struct {
 func NewNoop[Type any]() (result *Noop[Type]) {
 
 	result = &Noop[Type]{}
-	result.ComposeIterateSelf.DecoderT = result
-	result.ComposeIterateFromTyped.DecoderT = result
+	result.ComposeIterateSelf.Decoder = result
+	result.ComposeIterateFromTyped.Decoder = result
 	result.ComposeDecoder.Decoder = result
 	return result
 }

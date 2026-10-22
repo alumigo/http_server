@@ -57,7 +57,7 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res Decoder[Req],
 
 }
 
-func (receiver *Cached[Req]) Decode( /*rr decoder.Request,*/ req *http.Request, target Req) (res Req, err error) {
+func (receiver *Cached[Req]) Decode(req *http.Request, target Req) (res Req, err error) {
 
 	var decs Decoder[Req]
 	decs, err = receiver.FilterRequest(req)
@@ -65,5 +65,5 @@ func (receiver *Cached[Req]) Decode( /*rr decoder.Request,*/ req *http.Request, 
 		return
 	}
 
-	return decs.Decode( /*rr, */ req, target)
+	return decs.Decode(req, target)
 }

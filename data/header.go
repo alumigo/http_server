@@ -25,12 +25,14 @@ func (this *Header) SetAny(header any) error {
 		return nil
 
 	case map[string][]string:
-		this.header = value
+		for key, values := range value {
+			_ = this.SetItem(key, values)
+		}
 		return nil
 
 	case map[string]string:
 		for key, values := range value {
-			this.header[key] = []string{values}
+			_ = this.SetItem(key, []string{values})
 		}
 		return nil
 	}
@@ -54,13 +56,48 @@ func (this *Header) Get() http.Header {
 	return this.header
 }
 
-func (this *Header) SetItem(key string, value []string) error {
+func (this *Header) SetItem(key string, values []string) error {
 
-	this.header[key] = value
+	_ = this.DeleteItem(key)
+	_ = this.AddItem(key, values)
 	return nil
 }
 
-func (this *Header) SetItemAny(key any, value any) error {
+func (this *Header) AddItem(key string, values []string) error {
+
+	for _, value := range values {
+		this.header.Add(key, value)
+	}
+	return nil
+}
+
+func (this *Header) assertKey(key any) (string, error) {
+
+	asserted, ok := key.(string)
+	if !ok {
+		return "", errors.NewTypeFromValue(asserted, key)
+	}
+
+	return asserted, nil
+}
+
+func (this *Header) DeleteItemAny(key any) error {
+
+	asserted, err := this.assertKey(key)
+	if err != nil {
+		return err
+	}
+
+	return this.DeleteItem(asserted)
+}
+
+func (this *Header) DeleteItem(key string) error {
+
+	this.header.Del(key)
+	return nil
+}
+
+func (this *Header) AddItemAny(key any, value any) error {
 
 	assertedKey, ok := key.(string)
 	if !ok {
@@ -70,14 +107,24 @@ func (this *Header) SetItemAny(key any, value any) error {
 	switch asserted := value.(type) {
 
 	case []string:
-		return this.SetItem(assertedKey, asserted)
+		return this.AddItem(assertedKey, asserted)
 
 	case string:
-		return this.SetItem(assertedKey, []string{asserted})
+		return this.AddItem(assertedKey, []string{asserted})
 
 	default:
 		return errors.NewTypeFromValue([]string{}, asserted)
 	}
+}
+
+func (this *Header) SetItemAny(key any, value any) error {
+
+	err := this.DeleteItemAny(key)
+	if err != nil {
+		return err
+	}
+
+	return this.AddItemAny(key, value)
 
 }
 
@@ -93,8 +140,8 @@ func (this *Header) GetItemAny(key any) (any, bool, error) {
 
 func (this *Header) GetItem(key string) ([]string, bool, error) {
 
-	values, ok := this.header[key]
-	return values, ok, nil
+	values := this.header.Values(key)
+	return values, len(values) > 0, nil
 }
 
 func (this *Header) IsEmpty() bool {

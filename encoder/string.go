@@ -21,8 +21,8 @@ func NewString[Data string | *string | []byte](
 	instance := &String[Data]{}
 
 	instance.ComposeFromTyped.Encoder = instance
-	instance.ComposeIterateSelf.EncoderT = instance
-	instance.ComposeIterateFromTyped.EncoderT = instance
+	instance.ComposeIterateSelf.Encoder = instance
+	instance.ComposeIterateFromTyped.Encoder = instance
 
 	instance.ComposeContentTypes = contentTypes
 

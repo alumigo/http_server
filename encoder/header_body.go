@@ -23,7 +23,7 @@ func NewHeaderBody[Type any](
 		Body:   body,
 	}
 	instance.ComposeFromTyped.Encoder = instance
-	instance.ComposeIterateFromTyped.EncoderT = instance
+	instance.ComposeIterateFromTyped.Encoder = instance
 
 	return instance
 }

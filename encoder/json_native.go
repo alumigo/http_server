@@ -20,8 +20,8 @@ func NewJsonNative[Body any](
 	instance := &JsonNative[Body]{}
 
 	instance.ComposeFromTyped.Encoder = instance
-	instance.ComposeIterateSelf.EncoderT = instance
-	instance.ComposeIterateFromTyped.EncoderT = instance
+	instance.ComposeIterateSelf.Encoder = instance
+	instance.ComposeIterateFromTyped.Encoder = instance
 
 	instance.ComposeJson = NewComposeJson[Body](options...)
 	return instance

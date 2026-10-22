@@ -15,7 +15,7 @@ type StandardConfig[Req any, Res any] struct {
 }
 
 type Standard[Req any, Res any] struct {
-	ComposeHandler ComposeHandler[request.Request[Req], response.Response[Res], Req, Res /*, *handler.Param[T, TransformerSchema]*/]
+	ComposeHandler ComposeHandler[request.Request[Req], response.Response[Res], Req, Res]
 	Handler        handler.Handler[Req, Res]
 	ComposeFromTyped[Req, Res]
 }

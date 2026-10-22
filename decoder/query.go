@@ -31,8 +31,8 @@ func NewQuery(
 	}
 
 	result.ComposeDecoder.Decoder = result
-	result.ComposeIterateSelf.DecoderT = result
-	result.ComposeIterateFromTyped.DecoderT = result
+	result.ComposeIterateSelf.Decoder = result
+	result.ComposeIterateFromTyped.Decoder = result
 
 	return result
 }

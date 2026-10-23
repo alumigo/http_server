@@ -7,7 +7,7 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-func FilterRequestT[Target any](decoder Decoder[Target], req *http.Request) (Decoder[Target], bool, error) {
+func FilterRequestAny[Target any](decoder DecoderAny, req *http.Request) (DecoderAny, bool, error) {
 
 	mediaType, mediaTypeError := contenttype.GetMediaType(req)
 
@@ -16,8 +16,8 @@ func FilterRequestT[Target any](decoder Decoder[Target], req *http.Request) (Dec
 		return nil, false, mediaTypeError
 	}
 
-	result := DecodersT[Target]{}
-	for value := range decoder.Iterate {
+	result := DecodersAny{}
+	for value := range decoder.IterateAny {
 
 		if content_type.MediaTypes(value.ContentTypes()).MatchContentType(mediaType) {
 			result = append(result, value)

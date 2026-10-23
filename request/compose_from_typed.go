@@ -7,7 +7,7 @@ import (
 )
 
 type ComposeFromTyped[Req any] interface {
-	ComposeHandlerT[Req]
+	ComposeHandler[Req]
 }
 
 type WrapRequest[Req any] struct {

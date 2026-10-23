@@ -11,7 +11,7 @@ import (
 
 type ComposeHandlerPreResult[Req any, Res any] struct {
 	Param   handler.Param[Req, Res]
-	Encoder *encoder2.EncodersAcceptableMediaTypeResultT[Res]
+	Encoder *encoder2.EncodersAcceptableMediaTypeResult[Res]
 }
 
 type ComposeHandler[

@@ -4,10 +4,6 @@ import (
 	"net/http"
 )
 
-//type ComposeDecoderParam[Target any] interface {
-//	DecodeT(*http.Request, Target) (Target, error)
-//}
-
 type ComposeDecoder[Target any] struct {
 	Decoder[Target]
 }

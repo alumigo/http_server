@@ -18,10 +18,10 @@ type RequestAny interface {
 
 type Handler[Req any] interface {
 	HandlerAny
-	ComposeHandlerT[Req]
+	ComposeHandler[Req]
 }
 
-type ComposeHandlerT[Req any] interface {
+type ComposeHandler[Req any] interface {
 	Body() Req
 	Decoder() decoder.Decoder[Req]
 	Handle(*http.Request) (Req, error)

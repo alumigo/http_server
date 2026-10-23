@@ -74,7 +74,7 @@ func (this *Standard[Body]) Status() int {
 
 func (this *Standard[Res]) Handle(
 	r *http.Request,
-) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error) {
+) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error) {
 
 	b := this.Body()
 

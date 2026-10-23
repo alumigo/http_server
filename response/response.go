@@ -21,7 +21,7 @@ type ResponseAny interface {
 type ComposeResponse[Res any] interface {
 	Body() Res
 	Encoders() encoder.Encoder[Res]
-	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResultT[Res], Res, error)
+	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error)
 }
 
 type ComposeResponseAny interface {

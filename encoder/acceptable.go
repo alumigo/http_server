@@ -7,7 +7,7 @@ import (
 	"github.com/elnormous/contenttype"
 )
 
-type EncodersAcceptableMediaTypeResultT[Type any] struct {
+type EncodersAcceptableMediaTypeResult[Type any] struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
 	Encoder    Encoder[Type]
@@ -31,14 +31,14 @@ func NewAcceptable[Type any](
 	{
 		header, ok := component.FilterIterator(encoders.Iterate, component.Header)
 		if ok {
-			result.header = EncodersT[Type](header)
+			result.header = Encoders[Type](header)
 		}
 	}
 
 	body, ok := component.FilterIterator(encoders.Iterate, component.Body)
 	if ok {
 
-		bodies := map[string]EncodersT[Type]{}
+		bodies := map[string]Encoders[Type]{}
 		for _, encoder := range body {
 
 			for _, mediaType := range encoder.ContentTypes() {
@@ -58,9 +58,9 @@ func NewAcceptable[Type any](
 	return result
 }
 
-func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptableMediaTypeResultT[Type], error) {
+func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptableMediaTypeResult[Type], error) {
 
-	result := EncodersAcceptableMediaTypeResultT[Type]{}
+	result := EncodersAcceptableMediaTypeResult[Type]{}
 
 	var err error
 	result.MediaType, result.Parameters, err = contenttype.GetAcceptableMediaType(request, receiver.types)

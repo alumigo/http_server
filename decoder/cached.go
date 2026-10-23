@@ -47,7 +47,7 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res Decoder[Req],
 		return cached.(Decoder[Req]), nil
 	}
 
-	res, _, err = FilterRequestT(receiver.decoder, req)
+	res, _, err = FilterRequest(receiver.decoder, req)
 	if err != nil {
 		return nil, err
 	}

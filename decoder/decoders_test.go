@@ -4,7 +4,7 @@ import (
 	"testing"
 )
 
-func TestDecodersCompatibility(t *testing.T) {
+func TestDecodersTCompatibility(t *testing.T) {
 
-	var _ DecoderAny = Decoders{}
+	var _ Decoder[string] = Decoders[string]{}
 }

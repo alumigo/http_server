@@ -2,8 +2,9 @@ package errors
 
 import (
 	"encoding/json"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestJsonError(t *testing.T) {
@@ -44,7 +45,7 @@ func TestJsonError(t *testing.T) {
 			err: func(err error) error {
 				return &Decoder{
 					Fields:   []string{},
-					Code:     CodeJsonTargetType,
+					Code:     CodeJsonInvalidSyntax,
 					Previous: err.(*Decoder).Previous,
 				}
 			},
@@ -59,7 +60,7 @@ func TestJsonError(t *testing.T) {
 			err: func(err error) error {
 				return &Decoder{
 					Fields:   []string{},
-					Code:     CodeJsonInvalidSyntax,
+					Code:     CodeJsonTargetType,
 					Previous: err.(*Decoder).Previous,
 				}
 			},

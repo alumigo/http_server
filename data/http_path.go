@@ -1,60 +1,92 @@
 package data
 
 import (
-	"github.com/alumigo/container"
-	"github.com/alumigo/errors"
+	"net/http"
+	"strings"
 
-	"reflect"
+	"github.com/alumigo/container"
 )
 
 type HttpPath struct {
-	path map[string]string
+	req *http.Request
+	container.ComposeGetItemFromTyped[string, string]
+	container.ComposeGetFromTyped[container.MapContainer[string, string]]
+	container.ComposeIterateKeyValueFromTyped[string, string]
 }
 
-func NewHttpPath(req map[string]string) *HttpPath {
+func NewHttpPath(req *http.Request) *HttpPath {
 
-	return &HttpPath{
-		path: req,
+	result := &HttpPath{
+		req: req,
 	}
+	result.ComposeGetItemFromTyped.MapGet = result
+	result.ComposeGetFromTyped.Get = result
+	result.ComposeIterateKeyValueFromTyped.IterateKeyValue = result
+
+	return result
 }
 
-func (h *HttpPath) GetItemAny(key any) (any, bool, error) {
+func (h *HttpPath) GetItem(key string) (string, bool, error) {
 
-	return h.GetItem(key)
+	value := h.req.PathValue(key)
+	if value == "" {
+		return "", false, nil
+	}
+
+	return value, true, nil
+
 }
 
-func (h *HttpPath) GetItem(key any) (container.GetAny, bool, error) {
+func (h *HttpPath) split(path string) []string {
 
-	k, ok := key.(string)
+	paths := strings.Split(path, "/")
+	if paths[0] == "" {
+		paths = paths[1:]
+	}
+	return paths
+}
+
+func (h *HttpPath) unpack(key string) (string, bool) {
+
+	result, ok := strings.CutPrefix(key, "{")
 	if !ok {
-		return nil, false, errors.NewType(reflect.TypeOf(""), reflect.TypeOf(k))
+		return "", false
 	}
 
-	result := h.path[k]
-	if len(result) == 0 {
-		return nil, false, nil
-	}
-
-	return container.NewValue(result), true, nil
-
+	return strings.CutSuffix(result, "}")
 }
 
-func (h *HttpPath) IterateAny(yield func(any, any) bool) {
+func (h *HttpPath) Iterate(yield func(string, string) bool) {
 
-	for k, v := range h.path {
-		yield(k, v)
+	value := h.Get()
+
+	for k, v := range value.Iterate {
+
+		if !yield(k, v) {
+		}
 	}
 }
 
-func (h *HttpPath) IsEmpty() bool {
+func (h *HttpPath) Get() container.MapContainer[string, string] {
 
-	//return false
+	patterns := h.split(h.req.Pattern)
+	paths := h.split(h.req.RequestURI)
 
-	return len(h.path) == 0
-}
+	containers := container.NewMap[string, string](nil)
 
-func (h *HttpPath) GetAny() any {
+	for i, pattern := range patterns {
+		if len(paths) < i {
+			break
+		}
+		if pattern == paths[i] {
+			continue
+		}
 
-	//return nil
-	return h.path
+		unpacked, ok := h.unpack(pattern)
+		if ok {
+			_ = containers.SetItem(unpacked, paths[i])
+		}
+	}
+
+	return containers
 }

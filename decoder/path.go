@@ -44,5 +44,5 @@ func (receiver *Path) Decode(
 	error,
 ) {
 
-	return Data, Data(data.NewHttpPath3(req))
+	return Data, Data(data.NewHttpPath(req))
 }

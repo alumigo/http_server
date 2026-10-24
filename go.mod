@@ -3,6 +3,7 @@ module github.com/alumigo/http_server
 go 1.27
 
 replace (
+	github.com/alumigo/binder => ../binder
 	github.com/alumigo/container => ../container
 	github.com/alumigo/content_type => ../content_type
 	github.com/alumigo/conversion => ../conversion

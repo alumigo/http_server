@@ -75,10 +75,10 @@ func (receiver *ComposeHandler[Req, Res, ReqBody, ResBody]) PostHandle(
 		ContentType: p.Encoder.MediaType,
 	}
 
-	status := receiver.Responses.Status()
-	if status > 0 {
-		rs.WriteHeader(status)
-	}
+	//status := receiver.Responses.Status()
+	//if parameter.StatusCode <= 0 {
+	//	parameter.StatusCode = http.StatusOK
+	//}
 
 	err := p.Encoder.Encoder.Encode(parameter)
 	if err != nil {

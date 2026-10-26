@@ -44,8 +44,6 @@ func (receiver *String[Data]) Encode(
 		switch value := any(parameter.Data).(type) {
 		case string:
 			bytes = []byte(value)
-		case *string:
-			bytes = []byte(*value)
 		case []byte:
 			bytes = value
 		default:
@@ -53,7 +51,7 @@ func (receiver *String[Data]) Encode(
 		}
 	}
 
-	parameter.Writer.Header().Set("Content-Type", parameter.ContentType.String())
+	parameter.Writer.Header().Set("content-type", parameter.ContentType.String())
 
 	_, err := parameter.Writer.Write(bytes)
 	return err

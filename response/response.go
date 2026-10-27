@@ -21,13 +21,13 @@ type ResponseAny interface {
 type ComposeResponse[Res any] interface {
 	Body() Res
 	Encoders() encoder.Encoder[Res]
-	Handle(*http.Request) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error)
+	Handle(*http.Request, http.ResponseWriter, Res) error
 }
 
 type ComposeResponseAny interface {
 	BodyAny() any
 	EncoderAny() encoder.EncoderAny
-	HandleAny(*http.Request) (*EncodersAcceptableMediaTypeResult, any, error)
+	HandleAny(*http.Request, http.ResponseWriter, any) error
 }
 
 type Status interface {

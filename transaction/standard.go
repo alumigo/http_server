@@ -15,8 +15,7 @@ type StandardConfig[Req any, Res any] struct {
 }
 
 type Standard[Req any, Res any] struct {
-	ComposeHandler ComposeHandler[request.Request[Req], response.Response[Res], Req, Res]
-	Handler        handler.Handler[Req, Res]
+	config StandardConfig[Req, Res]
 	ComposeFromTyped[Req, Res]
 }
 
@@ -24,7 +23,14 @@ func NewStandardConfig[Req any, Res any](
 	config StandardConfig[Req, Res],
 ) *Standard[Req, Res] {
 
-	return NewStandard(config.Request, config.Response, config.Handler)
+	result := &Standard[Req, Res]{
+		config: config,
+	}
+	result.ComposeFromTyped = ComposeFromTyped[Req, Res]{
+		ComposeTransaction: result,
+	}
+
+	return result
 }
 
 func NewStandard[Req any, Res any](
@@ -33,45 +39,44 @@ func NewStandard[Req any, Res any](
 	handler handler.Handler[Req, Res],
 ) *Standard[Req, Res] {
 
-	result := &Standard[Req, Res]{
-		Handler: handler,
-		ComposeHandler: ComposeHandler[request.Request[Req], response.Response[Res], Req, Res]{
-			Requests:  req,
-			Responses: res,
-		},
-	}
-	result.ComposeFromTyped = ComposeFromTyped[Req, Res]{
-		ComposeTransaction: result,
-	}
-
-	return result
+	return NewStandardConfig[Req, Res](StandardConfig[Req, Res]{
+		Request:  req,
+		Response: res,
+		Handler:  handler,
+	})
 
 }
 
 func (this *Standard[Req, Res]) Request() request.Request[Req] {
 
-	return this.ComposeHandler.Requests
+	return this.config.Request
 }
 
 func (this *Standard[Req, Res]) Response() response.Response[Res] {
 
-	return this.ComposeHandler.Responses
+	return this.config.Response
 }
 
 func (this *Standard[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 
-	result, err := this.ComposeHandler.PreHandle(reqHttp)
+	reqBody, err := this.Request().Handle(reqHttp)
 	if err != nil {
 		return err
 	}
 
-	param := &result.Param
+	res := this.Response()
 
-	err = this.Handler(param)
+	param := &handler.Param[Req, Res]{
+		Request:  reqBody,
+		Response: res.Body(),
+		Context:  reqHttp.Context(),
+	}
+
+	err = this.config.Handler(param)
 	if err != nil {
 		return err
 	}
 
-	return this.ComposeHandler.PostHandle(reqHttp, rs, result)
+	return res.Handle(reqHttp, rs, param.Response)
 
 }

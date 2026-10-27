@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-func FilterIterator[Type ContainerGet](encoder iter.Seq[Type], component Component) ([]Type, bool) {
+func FilterIterator[Type ContainerGet](encoder iter.Seq[Type], component Component) []Type {
 
 	var result []Type
 
@@ -17,6 +17,6 @@ func FilterIterator[Type ContainerGet](encoder iter.Seq[Type], component Compone
 		}
 	}
 
-	return result, len(result) > 0
+	return result
 
 }

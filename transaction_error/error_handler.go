@@ -3,6 +3,7 @@ package transaction_error
 import (
 	"net/http"
 
+	"github.com/alumigo/http_server/errors"
 	"github.com/alumigo/http_server/transaction"
 )
 
@@ -31,12 +32,15 @@ func (this *WrapTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 
 	for _, handler := range this.errorHandler {
 
-		err = handler.HandleAny(reqHttp, rs, err)
-		if err == nil {
+		ok, handlerErr := handler.HandleAny(reqHttp, rs, err)
+		if err != nil {
+			return errors.NewHandler(handlerErr, err)
+		}
+		if ok {
 			return nil
 		}
 	}
 
-	return err
+	return errors.NewUnhandled(err)
 
 }

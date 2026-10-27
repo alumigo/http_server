@@ -2,8 +2,10 @@ package response
 
 import (
 	"net/http"
+	"slices"
 
 	"github.com/alumigo/function"
+	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/response/errors"
 )
@@ -11,7 +13,7 @@ import (
 type StandardConfig[Data any] struct {
 	StatusCode int
 	Body       function.Factory[Data]
-	Encoders   encoder.Encoder[Data]
+	Encoder    encoder.Encoder[Data]
 }
 
 type Standard[Data any] struct {
@@ -19,6 +21,7 @@ type Standard[Data any] struct {
 	acceptable *encoder.Acceptable[Data]
 
 	ComposeFromTyped[Data]
+	hasBodyEncoder bool
 }
 
 func NewStandardConfig[Data any](
@@ -33,7 +36,7 @@ func NewStandardConfig[Data any](
 		ComposeResponse: result,
 	}
 
-	result.SetEncoders(config.Encoders)
+	result.SetEncoders(config.Encoder)
 
 	return result
 }
@@ -47,19 +50,24 @@ func NewStandard[Data any](
 	return NewStandardConfig(StandardConfig[Data]{
 		StatusCode: status,
 		Body:       body,
-		Encoders:   encoders,
+		Encoder:    encoders,
 	})
 }
 
-func (this *Standard[Data]) SetEncoders(encoders encoder.Encoder[Data]) {
+func (this *Standard[Data]) SetEncoders(Encoder encoder.Encoder[Data]) {
 
-	this.config.Encoders = encoders
-	this.acceptable = encoder.NewAcceptable[Data](encoders)
+	if Encoder == nil {
+		Encoder = encoder.Encoders[Data]{}
+	}
+
+	this.config.Encoder = Encoder
+	this.acceptable = encoder.NewAcceptable[Data](Encoder)
+	this.hasBodyEncoder = slices.Contains(Encoder.Components(), component.Body)
 }
 
 func (this *Standard[Data]) Encoders() encoder.Encoder[Data] {
 
-	return this.config.Encoders
+	return this.config.Encoder
 }
 
 func (this *Standard[Data]) Body() Data {
@@ -73,19 +81,54 @@ func (this *Standard[Body]) Status() int {
 }
 
 func (this *Standard[Res]) Handle(
-	r *http.Request,
-) (*encoder.EncodersAcceptableMediaTypeResult[Res], Res, error) {
+	httpRequest *http.Request,
+	responseWriter http.ResponseWriter,
+	responseBody Res,
+) error {
 
-	b := this.Body()
-
-	encoderResult, err := this.acceptable.Get(r)
+	encoderResult, err := this.acceptable.Get(httpRequest)
 	if err != nil {
-		return nil, b, err
+		return err
 	}
 
-	if encoderResult == nil {
-		return nil, b, errors.NewMediaTypeNotFoundFromRequestDecoders(r, this.EncoderAny())
+	parameter := encoder.Parameter[Res]{
+		Request:     httpRequest,
+		Data:        responseBody,
+		StatusCode:  this.Status(),
+		Writer:      responseWriter,
+		Context:     httpRequest.Context(),
+		ContentType: encoderResult.MediaType,
 	}
 
-	return encoderResult, b, nil
+	// ctx check
+	if err = parameter.Context.Err(); err != nil {
+		return err
+	}
+
+	parameter.Writer.Header().Set("Content-Type", parameter.ContentType.String())
+
+	if encoderResult.Header != nil {
+		err = encoderResult.Header.Encode(parameter)
+		if err != nil {
+			return err
+		}
+	}
+
+	// ctx check
+	if err = parameter.Context.Err(); err != nil {
+		return err
+	}
+	parameter.Writer.WriteHeader(parameter.StatusCode)
+
+	if encoderResult.Body != nil {
+
+		return encoderResult.Body.Encode(parameter)
+
+	} else if this.hasBodyEncoder {
+
+		return errors.NewMediaTypeNotFoundFromRequestDecoders(httpRequest, this.EncoderAny())
+	}
+
+	return nil
+
 }

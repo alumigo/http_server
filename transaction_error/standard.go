@@ -3,21 +3,19 @@ package transaction_error
 import (
 	"net/http"
 
-	"github.com/alumigo/errors"
 	"github.com/alumigo/http_server/request"
 	"github.com/alumigo/http_server/response"
-	"github.com/alumigo/http_server/transaction"
 	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
 type StandardConfig[Req any, Res any, Err error] struct {
 	Response response.Response[Res]
 	Request  request.Handler[Req]
+	Handler  handler.Handler[Req, Res, Err]
 }
 
 type Standard[Req any, Res any, Err error] struct {
-	handler transaction.ComposeHandler[request.Handler[Req], response.Response[Res], Req, Res]
-	Handler handler.Handler[Req, Res, Err]
+	config StandardConfig[Req, Res, Err]
 	ComposeFromTyped[Req, Res, Err]
 }
 
@@ -28,12 +26,11 @@ func NewStandard[Req any, Res any, Err error](
 ) *Standard[Req, Res, Err] {
 
 	result := &Standard[Req, Res, Err]{
-
-		handler: transaction.ComposeHandler[request.Handler[Req], response.Response[Res], Req, Res /*, *handler.ParamError[T, TransformerSchema, Err]*/]{
-			Requests:  req,
-			Responses: res,
+		config: StandardConfig[Req, Res, Err]{
+			Response: res,
+			Request:  req,
+			Handler:  handler,
 		},
-		Handler: handler,
 	}
 
 	result.ComposeFromTyped = ComposeFromTyped[Req, Res, Err]{
@@ -45,38 +42,41 @@ func NewStandard[Req any, Res any, Err error](
 
 func (this *Standard[Req, Res, Err]) Request() request.Handler[Req] {
 
-	return this.handler.Requests
+	return this.config.Request
 }
 
 func (this *Standard[Req, Res, Err]) Response() response.Response[Res] {
 
-	return this.handler.Responses
+	return this.config.Response
 }
 
 func (this *Standard[Req, Res, Err]) Handle(
-	req *http.Request,
-	res http.ResponseWriter,
+	httpRequest *http.Request,
+	responseWriter http.ResponseWriter,
 	value Err,
-) error {
+) (bool, error) {
 
-	result, err := this.handler.PreHandle(req)
+	reqBody, err := this.Request().Handle(httpRequest)
 	if err != nil {
-		return err
+		return false, err
 	}
+
+	res := this.Response()
 
 	param := &handler.Param[Req, Res, Err]{
-		Param: result.Param,
-		Error: value,
+		Request:  reqBody,
+		Response: res.Body(),
+		Context:  httpRequest.Context(),
+		Error:    value,
 	}
 
-	ok, err2 := this.Handler(param)
-	if err2 != nil {
-		return errors.Errors{err2, value}
-	}
-	if !ok {
-		return value
+	var ok bool
+	ok, err = this.config.Handler(param)
+	if ok || err != nil {
+		return ok, err
 	}
 
-	return this.handler.PostHandle(req, res, result)
+	err = res.Handle(httpRequest, responseWriter, param.Response)
+	return err == nil, err
 
 }

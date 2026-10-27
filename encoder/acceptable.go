@@ -10,74 +10,83 @@ import (
 type EncodersAcceptableMediaTypeResult[Type any] struct {
 	MediaType  contenttype.MediaType
 	Parameters contenttype.Parameters
-	Encoder    Encoder[Type]
+	Header     Encoder[Type]
+	Body       Encoder[Type]
 }
 
 type Acceptable[Type any] struct {
 	types []contenttype.MediaType
 
-	header Encoder[Type]
-	body   map[string]*HeaderBody[Type]
+	headerMap map[string]Encoders[Type]
+	bodyMap   map[string]Encoders[Type]
+	encoder   Encoder[Type]
 }
 
 func NewAcceptable[Type any](
-	encoders Encoder[Type],
+	encoder Encoder[Type],
 ) *Acceptable[Type] {
 
 	result := &Acceptable[Type]{
-		body: make(map[string]*HeaderBody[Type]),
+		headerMap: make(map[string]Encoders[Type]),
+		bodyMap:   make(map[string]Encoders[Type]),
+		encoder:   encoder,
 	}
 
-	{
-		header, ok := component.FilterIterator(encoders.Iterate, component.Header)
-		if ok {
-			result.header = Encoders[Type](header)
-		}
+	sources := map[component.Component]map[string]Encoders[Type]{
+		component.Header: result.headerMap,
+		component.Body:   result.bodyMap,
 	}
+	for enc := range encoder.Iterate {
 
-	body, ok := component.FilterIterator(encoders.Iterate, component.Body)
-	if ok {
+		for comp, maps := range sources {
+			componentEncoders := component.FilterIterator(enc.Iterate, comp)
 
-		bodies := map[string]Encoders[Type]{}
-		for _, encoder := range body {
+			for _, componentEncoder := range componentEncoders {
 
-			for _, mediaType := range encoder.ContentTypes() {
+				for _, mediaType := range componentEncoder.ContentTypes() {
 
-				mime := mediaType.MIME()
-				bodies[mime] = append(bodies[mime], encoder)
-				result.types = append(result.types, mediaType)
+					mime := mediaType.MIME()
+					maps[mime] = append(maps[mime], componentEncoder)
+					result.types = append(result.types, mediaType)
+				}
 			}
-		}
 
-		for mime, enc := range bodies {
-			result.body[mime] = NewHeaderBody(result.header, Encoder[Type](enc))
 		}
-
 	}
 
 	return result
 }
 
-func (receiver Acceptable[Type]) Get(request *http.Request) (*EncodersAcceptableMediaTypeResult[Type], error) {
+func (this *Acceptable[Type]) Encoder() Encoder[Type] {
+
+	return this.encoder
+}
+
+func (this *Acceptable[Type]) EncoderAny() EncoderAny {
+
+	return this.encoder
+}
+
+func (this *Acceptable[Type]) Get(request *http.Request) (EncodersAcceptableMediaTypeResult[Type], error) {
 
 	result := EncodersAcceptableMediaTypeResult[Type]{}
-
 	var err error
-	result.MediaType, result.Parameters, err = contenttype.GetAcceptableMediaType(request, receiver.types)
+
+	result.MediaType, result.Parameters, err = contenttype.GetAcceptableMediaType(request, this.types)
 	if err != nil {
-		if err == contenttype.ErrNoAcceptableTypeFound {
-			return nil, nil
+		if err != contenttype.ErrNoAcceptableTypeFound {
+			return result, err
 		}
-		return nil, err
+		return result, nil
 	}
 
-	var ok bool
+	result.Header, _ = this.headerMap[result.MediaType.MIME()]
 
-	result.Encoder, ok = receiver.body[result.MediaType.MIME()]
-	if !ok {
-		result.Encoder = receiver.header
+	body, _ := this.bodyMap[result.MediaType.MIME()]
+	if len(body) > 0 {
+		result.Body = body[0]
 	}
 
-	return &result, nil
+	return result, nil
 
 }

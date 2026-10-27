@@ -5,12 +5,20 @@ import (
 	"github.com/alumigo/http_server/decoder"
 )
 
-type Standard[Data any] struct {
-	*Base[Data]
+type StandardConfig[Data any] struct {
+	*StandardHandler[Data]
 	method string
 	path   string
 
-	WrapRequest[Data]
+	//WrapRequest[Data]
+}
+
+type Standard[Data any] struct {
+	*StandardHandler[Data]
+	method string
+	path   string
+
+	ComposeRequestFromTyped[Data]
 }
 
 func NewStandard[Data any](
@@ -21,11 +29,11 @@ func NewStandard[Data any](
 ) *Standard[Data] {
 
 	result := &Standard[Data]{
-		Base: NewBase(body, decoders),
+		StandardHandler: NewStandardHandler(body, decoders),
 	}
 
-	result.WrapRequest = WrapRequest[Data]{
-		ComposeFromTyped: result,
+	result.ComposeRequestFromTyped = ComposeRequestFromTyped[Data]{
+		Handler: result,
 	}
 	result.SetPath(path)
 	result.SetMethod(method)

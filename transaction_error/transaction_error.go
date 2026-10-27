@@ -10,7 +10,7 @@ import (
 type TransactionErrorAny interface {
 	RequestAny() request.HandlerAny
 	ResponseAny() response.ResponseAny
-	HandleAny(*http.Request, http.ResponseWriter, error) error
+	HandleAny(*http.Request, http.ResponseWriter, error) (bool, error)
 }
 
 type TransactionError[Req any, Res any, Err error] interface {
@@ -21,5 +21,5 @@ type TransactionError[Req any, Res any, Err error] interface {
 type ComposeError[Req any, Res any, Err error] interface {
 	Request() request.Handler[Req]
 	Response() response.Response[Res]
-	Handle(*http.Request, http.ResponseWriter, Err) error
+	Handle(*http.Request, http.ResponseWriter, Err) (bool, error)
 }

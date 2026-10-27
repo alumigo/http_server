@@ -26,13 +26,13 @@ func (this *ComposeFromTyped[Req, Res, Err]) HandleAny(
 	req *http.Request,
 	res http.ResponseWriter,
 	e error,
-) error {
+) (bool, error) {
 
 	assertedReq, ok := e.(Err)
 	if ok {
 		return this.ComposeError.Handle(req, res, assertedReq)
 	}
 
-	return e
+	return false, e
 
 }

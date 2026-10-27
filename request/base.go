@@ -9,60 +9,54 @@ import (
 	"github.com/alumigo/http_server/decoder"
 )
 
-type Base[Data any] struct {
+type StandardHandler[Data any] struct {
 	body           function.Factory[Data]
 	decoders       *decoder.Cached[Data]
 	hasBodyDecoder bool
 
-	WrapRequest[Data]
+	ComposeRequestFromTyped[Data]
 }
 
-func NewBase[Data any](
+func NewStandardHandler[Data any](
 	body function.Factory[Data],
 	decoders decoder.Decoder[Data],
-) *Base[Data] {
+) *StandardHandler[Data] {
 
-	result := &Base[Data]{}
-	result.WrapRequest = WrapRequest[Data]{
-		ComposeFromTyped: result,
+	result := &StandardHandler[Data]{}
+	result.ComposeRequestFromTyped = ComposeRequestFromTyped[Data]{
+		Handler: result,
 	}
 	result.SetBodyFactory(body)
 	result.SetDecoders(decoders)
 	return result
 }
 
-func (receiver *Base[Data]) SetDecoders(Decoders decoder.Decoder[Data]) {
+func (receiver *StandardHandler[Data]) SetDecoders(Decoders decoder.Decoder[Data]) {
 
 	receiver.decoders = decoder.NewCached(Decoders)
-
 	receiver.hasBodyDecoder = slices.Contains(Decoders.Components(), component.Body)
 
 }
 
-func (receiver *Base[Data]) Decoder() decoder.Decoder[Data] {
+func (receiver *StandardHandler[Data]) Decoder() decoder.Decoder[Data] {
 
 	return receiver.decoders.Decoder()
 }
 
-func (receiver *Base[Data]) SetBodyFactory(body function.Factory[Data]) {
+func (receiver *StandardHandler[Data]) SetBodyFactory(body function.Factory[Data]) {
 
 	receiver.body = body
 }
 
-func (receiver *Base[Data]) Body() Data {
+func (receiver *StandardHandler[Data]) Body() Data {
 
 	return receiver.body()
 }
 
-func (receiver *Base[Req]) Handle(req *http.Request) (result Req, err error) {
+func (receiver *StandardHandler[Req]) Handle(req *http.Request) (result Req, err error) {
 
 	result = receiver.Body()
-
 	result, err = receiver.decoders.Decode(req, result)
-	if err != nil {
-		return
-	}
-
 	return
 
 }

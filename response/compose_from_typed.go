@@ -3,6 +3,7 @@ package response
 import (
 	"net/http"
 
+	"github.com/alumigo/errors"
 	"github.com/alumigo/http_server/encoder"
 )
 
@@ -17,20 +18,16 @@ func (this *ComposeFromTyped[Req]) BodyAny() any {
 
 func (this *ComposeFromTyped[Req]) EncoderAny() encoder.EncoderAny {
 
-	//return encoder.ToEncoders(this.EncodersT())
 	return this.Encoders()
 }
 
-func (this *ComposeFromTyped[Req]) HandleAny(req *http.Request) (*EncodersAcceptableMediaTypeResult, any, error) {
+func (this *ComposeFromTyped[Req]) HandleAny(req *http.Request, rw http.ResponseWriter, res any) error {
 
-	result, data, err := this.Handle(req)
-	if err != nil {
-		return nil, result, err
+	asserted, ok := res.(Req)
+	if !ok {
+		return errors.NewTypeFromValue(res, asserted)
 	}
 
-	return &EncodersAcceptableMediaTypeResult{
-		MediaType:  result.MediaType,
-		Parameters: result.Parameters,
-		Encoder:    result.Encoder,
-	}, data, nil
+	return this.Handle(req, rw, asserted)
+
 }

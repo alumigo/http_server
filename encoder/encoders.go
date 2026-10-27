@@ -18,7 +18,9 @@ func (this Encoders[Type]) Components() []component.Component {
 	return results
 }
 
-func (this Encoders[Type]) ContentTypes() (result []contenttype.MediaType) {
+func (this Encoders[Type]) ContentTypes() []contenttype.MediaType {
+
+	result := make([]contenttype.MediaType, 0, len(this))
 
 	for _, encoder := range this {
 

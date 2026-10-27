@@ -51,7 +51,7 @@ func (receiver *String[Data]) Encode(
 		}
 	}
 
-	parameter.Writer.Header().Set("content-type", parameter.ContentType.String())
+	//parameter.Writer.Header().Set("content-type", parameter.ContentType.String())
 
 	_, err := parameter.Writer.Write(bytes)
 	return err

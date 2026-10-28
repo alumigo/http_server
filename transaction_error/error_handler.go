@@ -33,7 +33,7 @@ func (this *WrapTransaction[Req, Res]) Handle(reqHttp *http.Request, rs http.Res
 	for _, handler := range this.errorHandler {
 
 		ok, handlerErr := handler.HandleAny(reqHttp, rs, err)
-		if err != nil {
+		if handlerErr != nil {
 			return errors.NewHandler(handlerErr, err)
 		}
 		if ok {

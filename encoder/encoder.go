@@ -3,7 +3,6 @@ package encoder
 import (
 	"context"
 
-	"github.com/alumigo/container"
 	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 
@@ -17,7 +16,8 @@ type ContentTypesContainer interface {
 type Encoder[Type any] interface {
 	EncoderAny
 	ComposeEncoder[Type]
-	container.IterateValue[Encoder[Type]]
+	//container.IterateValue[Encoder[Type]]
+	Iterate(func(Encoder[Type]) bool)
 }
 
 type EncoderAny interface {

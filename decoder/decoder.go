@@ -3,7 +3,6 @@ package decoder
 import (
 	"net/http"
 
-	"github.com/alumigo/container"
 	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 )
@@ -16,7 +15,8 @@ type decoder[Target any] = Decoder[Target]
 type Decoder[Target any] interface {
 	DecoderAny
 	Decode(*http.Request, Target) (Target, error)
-	container.IterateValue[Decoder[Target]]
+	//container.IterateValue[Decoder[Target]]
+	Iterate(func(Decoder[Target]) bool)
 }
 
 type DecoderAny interface {

@@ -1,7 +1,9 @@
 package encoder
 
 type ComposeIterateFromTyped[Target any] struct {
-	Encoder Encoder[Target]
+	Encoder interface {
+		Iterate(func(Encoder[Target]) bool)
+	}
 }
 
 func (this ComposeIterateFromTyped[Target]) IterateAny(yield func(EncoderAny) bool) {

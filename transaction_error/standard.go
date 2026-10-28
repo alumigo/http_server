@@ -72,7 +72,7 @@ func (this *Standard[Req, Res, Err]) Handle(
 
 	var ok bool
 	ok, err = this.config.Handler(param)
-	if ok || err != nil {
+	if !ok || err != nil {
 		return ok, err
 	}
 

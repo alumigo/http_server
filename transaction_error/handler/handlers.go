@@ -1,8 +1,8 @@
 package handler
 
-func Handlers[Req any, Res any, Err error](handlers ...Handler[Req, Res, Err]) Handler[Req, Res, Err] {
+func Handlers[Req, Res any, Err error, Data any](handlers ...Handler[Req, Res, Err, Data]) Handler[Req, Res, Err, Data] {
 
-	return func(req *Param[Req, Res, Err]) (bool, error) {
+	return func(req *Parameter[Req, Res, Err, Data]) (bool, error) {
 
 		for _, v := range handlers {
 

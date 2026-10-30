@@ -1,10 +1,10 @@
 package handler
 
-func Handlers[Req any, Res any](
-	handlers ...Handler[Req, Res],
-) Handler[Req, Res] {
+func Handlers[Req any, Res any, Data any](
+	handlers ...Handler[Req, Res, Data],
+) Handler[Req, Res, Data] {
 
-	return func(req *Param[Req, Res]) error {
+	return func(req *Parameter[Req, Res, Data]) error {
 
 		var err error
 

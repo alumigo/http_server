@@ -1,6 +1,6 @@
 package handler
 
-func Noop[Req any, Res any](*Param[Req, Res]) error {
+func Noop[Req, Res, Data any](*Parameter[Req, Res, Data]) error {
 
 	return nil
 }

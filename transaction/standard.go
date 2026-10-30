@@ -8,22 +8,22 @@ import (
 	"github.com/alumigo/http_server/transaction/handler"
 )
 
-type StandardConfig[Req any, Res any] struct {
+type StandardConfig[Req, Res, HandlerData any] struct {
 	Response response.Response[Res]
 	Request  request.Request[Req]
-	Handler  handler.Handler[Req, Res]
+	Handler  handler.Handler[Req, Res, HandlerData]
 }
 
-type Standard[Req any, Res any] struct {
-	config StandardConfig[Req, Res]
+type Standard[Req, Res, HandlerData any] struct {
+	config StandardConfig[Req, Res, HandlerData]
 	ComposeFromTyped[Req, Res]
 }
 
-func NewStandardConfig[Req any, Res any](
-	config StandardConfig[Req, Res],
-) *Standard[Req, Res] {
+func NewStandardConfig[Req, Res, HandlerData any](
+	config StandardConfig[Req, Res, HandlerData],
+) *Standard[Req, Res, HandlerData] {
 
-	result := &Standard[Req, Res]{
+	result := &Standard[Req, Res, HandlerData]{
 		config: config,
 	}
 	result.ComposeFromTyped = ComposeFromTyped[Req, Res]{
@@ -33,13 +33,13 @@ func NewStandardConfig[Req any, Res any](
 	return result
 }
 
-func NewStandard[Req any, Res any](
+func NewStandard[Req, Res, HandlerData any](
 	req request.Request[Req],
 	res response.Response[Res],
-	handler handler.Handler[Req, Res],
-) *Standard[Req, Res] {
+	handler handler.Handler[Req, Res, HandlerData],
+) *Standard[Req, Res, HandlerData] {
 
-	return NewStandardConfig[Req, Res](StandardConfig[Req, Res]{
+	return NewStandardConfig[Req, Res](StandardConfig[Req, Res, HandlerData]{
 		Request:  req,
 		Response: res,
 		Handler:  handler,
@@ -47,17 +47,17 @@ func NewStandard[Req any, Res any](
 
 }
 
-func (this *Standard[Req, Res]) Request() request.Request[Req] {
+func (this *Standard[Req, Res, HandlerData]) Request() request.Request[Req] {
 
 	return this.config.Request
 }
 
-func (this *Standard[Req, Res]) Response() response.Response[Res] {
+func (this *Standard[Req, Res, HandlerData]) Response() response.Response[Res] {
 
 	return this.config.Response
 }
 
-func (this *Standard[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
+func (this *Standard[Req, Res, HandlerData]) Handle(reqHttp *http.Request, rs http.ResponseWriter) error {
 
 	reqBody, err := this.Request().Handle(reqHttp)
 	if err != nil {
@@ -66,10 +66,11 @@ func (this *Standard[Req, Res]) Handle(reqHttp *http.Request, rs http.ResponseWr
 
 	res := this.Response()
 
-	param := &handler.Param[Req, Res]{
+	param := &handler.Parameter[Req, Res, HandlerData]{
 		Request:  reqBody,
 		Response: res.Body(),
-		Context:  reqHttp.Context(),
+		//Context:     reqHttp.Context(),
+		HttpRequest: reqHttp,
 	}
 
 	err = this.config.Handler(param)

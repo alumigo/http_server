@@ -8,25 +8,25 @@ import (
 	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
-type StandardConfig[Req any, Res any, Err error] struct {
+type StandardConfig[Req any, Res any, Err error, Data any] struct {
 	Response response.Response[Res]
 	Request  request.Handler[Req]
-	Handler  handler.Handler[Req, Res, Err]
+	Handler  handler.Handler[Req, Res, Err, Data]
 }
 
-type Standard[Req any, Res any, Err error] struct {
-	config StandardConfig[Req, Res, Err]
+type Standard[Req, Res any, Err error, Data any] struct {
+	config StandardConfig[Req, Res, Err, Data]
 	ComposeFromTyped[Req, Res, Err]
 }
 
-func NewStandard[Req any, Res any, Err error](
+func NewStandard[Req, Res any, Err error, Data any](
 	req request.Handler[Req],
 	res response.Response[Res],
-	handler handler.Handler[Req, Res, Err],
-) *Standard[Req, Res, Err] {
+	handler handler.Handler[Req, Res, Err, Data],
+) *Standard[Req, Res, Err, Data] {
 
-	result := &Standard[Req, Res, Err]{
-		config: StandardConfig[Req, Res, Err]{
+	result := &Standard[Req, Res, Err, Data]{
+		config: StandardConfig[Req, Res, Err, Data]{
 			Response: res,
 			Request:  req,
 			Handler:  handler,
@@ -40,17 +40,17 @@ func NewStandard[Req any, Res any, Err error](
 	return result
 }
 
-func (this *Standard[Req, Res, Err]) Request() request.Handler[Req] {
+func (this *Standard[Req, Res, Err, Data]) Request() request.Handler[Req] {
 
 	return this.config.Request
 }
 
-func (this *Standard[Req, Res, Err]) Response() response.Response[Res] {
+func (this *Standard[Req, Res, Err, Data]) Response() response.Response[Res] {
 
 	return this.config.Response
 }
 
-func (this *Standard[Req, Res, Err]) Handle(
+func (this *Standard[Req, Res, Err, Data]) Handle(
 	httpRequest *http.Request,
 	responseWriter http.ResponseWriter,
 	value Err,
@@ -63,11 +63,12 @@ func (this *Standard[Req, Res, Err]) Handle(
 
 	res := this.Response()
 
-	param := &handler.Param[Req, Res, Err]{
+	param := &handler.Parameter[Req, Res, Err, Data]{
 		Request:  reqBody,
 		Response: res.Body(),
-		Context:  httpRequest.Context(),
-		Error:    value,
+		//Context:     httpRequest.Context(),
+		Error:       value,
+		HttpRequest: httpRequest,
 	}
 
 	var ok bool

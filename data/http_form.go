@@ -13,7 +13,7 @@ type HttpForm struct {
 	affix    *HttpAffixes
 }
 
-func NewHttpFrom2Map(
+func NewHttpForm(
 	affixes *HttpAffixes,
 	value map[string][]any,
 ) *HttpForm {

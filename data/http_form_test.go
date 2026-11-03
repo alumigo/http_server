@@ -503,7 +503,7 @@ func TestNestedMap(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 
 			{
-				value := NewHttpFrom2Map(NewHttpAffixes(tt.affixes), UrlValue(tt.param))
+				value := NewHttpForm(NewHttpAffixes(tt.affixes), UrlValue(tt.param))
 				result := value.GetAny()
 				expect := tt.result
 				assert.Equal(t, expect, result)

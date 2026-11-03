@@ -59,7 +59,7 @@ func (receiver *Query) Decode(
 
 	maps := data.UrlValue(req.URL.Query())
 
-	accessors := data.NewHttpFrom2Map(receiver.affixes, maps)
+	accessors := data.NewHttpForm(receiver.affixes, maps)
 
 	return Data, Data(accessors)
 }

@@ -44,7 +44,7 @@ func NewMultipart(
 
 	option = append([]MultipartOption{
 		MultipartOptionAffixes([][2]rune{{'[', ']'}}),
-		MultipartOptionMaxMemory(32 << 20),
+		MultipartOptionMaxMemory(1 << 20 /* default to 1MB*/),
 	}, option...)
 
 	result := &Multipart{}
@@ -93,7 +93,7 @@ func (this *Multipart) Decode(
 		maps[key] = append(maps[key], lo.ToAnySlice(values)...)
 	}
 
-	accessors := data.NewHttpFrom2Map(this.Affixes, maps)
+	accessors := data.NewHttpForm(this.Affixes, maps)
 
 	return Data, Data(accessors)
 

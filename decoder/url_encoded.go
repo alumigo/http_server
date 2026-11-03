@@ -61,7 +61,7 @@ func (receiver *UrlEncoded) Decode(
 
 	maps := data.UrlValue(req.PostForm)
 
-	accessors := data.NewHttpFrom2Map(receiver.affixes, maps)
+	accessors := data.NewHttpForm(receiver.affixes, maps)
 
 	return Data, Data(accessors)
 

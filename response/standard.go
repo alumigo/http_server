@@ -65,7 +65,7 @@ func (this *Standard[Data]) SetEncoders(Encoder encoder.Encoder[Data]) {
 	this.hasBodyEncoder = slices.Contains(Encoder.Components(), component.Body)
 }
 
-func (this *Standard[Data]) Encoders() encoder.Encoder[Data] {
+func (this *Standard[Data]) Encoder() encoder.Encoder[Data] {
 
 	return this.config.Encoder
 }

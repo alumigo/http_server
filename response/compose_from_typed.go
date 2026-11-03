@@ -18,7 +18,7 @@ func (this *ComposeFromTyped[Req]) BodyAny() any {
 
 func (this *ComposeFromTyped[Req]) EncoderAny() encoder.EncoderAny {
 
-	return this.Encoders()
+	return this.Encoder()
 }
 
 func (this *ComposeFromTyped[Req]) HandleAny(req *http.Request, rw http.ResponseWriter, res any) error {

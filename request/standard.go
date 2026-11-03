@@ -29,7 +29,7 @@ func NewStandard[Data any](
 ) *Standard[Data] {
 
 	result := &Standard[Data]{
-		StandardHandler: NewStandardHandler(body, decoders),
+		StandardHandler: NewBase(body, decoders),
 	}
 
 	result.ComposeRequestFromTyped = ComposeRequestFromTyped[Data]{

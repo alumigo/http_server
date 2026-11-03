@@ -20,7 +20,7 @@ type ResponseAny interface {
 
 type ComposeResponse[Res any] interface {
 	Body() Res
-	Encoders() encoder.Encoder[Res]
+	Encoder() encoder.Encoder[Res]
 	Handle(*http.Request, http.ResponseWriter, Res) error
 }
 

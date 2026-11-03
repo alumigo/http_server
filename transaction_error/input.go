@@ -21,7 +21,7 @@ func NewInputError(handlers translator2.TranslatorAny) TransactionError[request2
 
 	return NewStandard[request2.HeaderLanguage, map[string]any, error](
 
-		request.NewStandardHandler[request2.HeaderLanguage](
+		request.NewBase[request2.HeaderLanguage](
 			request2.NewHeaderLanguage,
 			decoder2.Header[request2.HeaderLanguage](),
 		),
@@ -47,7 +47,7 @@ func NewInputErrorEnglish(handlers translator2.TranslatorAny) TransactionError[s
 
 	return NewStandard[struct{}, map[string]any, error](
 
-		request.NewStandardHandler[struct{}](
+		request.NewBase[struct{}](
 			function.Constant(struct{}{}),
 			decoder.NewNoop[struct{}](),
 		),

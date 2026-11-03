@@ -17,7 +17,7 @@ type StandardHandler[Data any] struct {
 	ComposeRequestFromTyped[Data]
 }
 
-func NewStandardHandler[Data any](
+func NewBase[Data any](
 	body function.Factory[Data],
 	decoders decoder.Decoder[Data],
 ) *StandardHandler[Data] {
@@ -57,6 +57,7 @@ func (receiver *StandardHandler[Req]) Handle(req *http.Request) (result Req, err
 
 	result = receiver.Body()
 	result, err = receiver.decoders.Decode(req, result)
+
 	return
 
 }

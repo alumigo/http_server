@@ -3,23 +3,27 @@ package transaction_error
 import (
 	"net/http"
 
-	"github.com/alumigo/http_server/request"
-	"github.com/alumigo/http_server/response"
+	"github.com/alumigo/http_server/transaction"
 )
 
-type TransactionErrorAny interface {
-	RequestAny() request.HandlerAny
-	ResponseAny() response.ResponseAny
-	HandleAny(*http.Request, http.ResponseWriter, error) (bool, error)
-}
-
 type TransactionError[Req any, Res any, Err error] interface {
-	ComposeError[Req, Res, Err]
+	transaction.Request[Req]
+	transaction.Response[Res]
+	//ComposeError[Req, Res, Err]
 	TransactionErrorAny
-}
-
-type ComposeError[Req any, Res any, Err error] interface {
-	Request() request.Handler[Req]
-	Response() response.Response[Res]
 	Handle(*http.Request, http.ResponseWriter, Err) (bool, error)
 }
+
+type TransactionErrorAny interface {
+	transaction.Status
+	transaction.RequestAny
+	transaction.ResponseAny
+	//RequestAny() request.HandlerAny
+	//ResponseAny() response.ResponseAny
+	HandleError(*http.Request, http.ResponseWriter, error) (bool, error)
+}
+
+//type ComposeError[Req any, Res any, Err error] interface {
+//	//Request() request.Handler[Req]
+//	//Response() response.Response[Res]
+//}

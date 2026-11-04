@@ -1,8 +1,6 @@
 package encoder
 
 import (
-	"context"
-
 	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 
@@ -39,21 +37,21 @@ type Base[Type any] interface {
 }
 
 type Parameter[Type any] struct {
-	Request     *http.Request
-	Data        Type
-	StatusCode  int
-	Writer      http.ResponseWriter
-	Context     context.Context
+	Request    *http.Request
+	Data       Type
+	StatusCode uint16
+	Writer     http.ResponseWriter
+	//Context     context.Context
 	ContentType contenttype.MediaType
 }
 
 func ParameterWithData[Type any, ToType any](from Parameter[Type], to ToType) Parameter[ToType] {
 
 	return Parameter[ToType]{
-		Data:        to,
-		StatusCode:  from.StatusCode,
-		Writer:      from.Writer,
-		Context:     from.Context,
+		Data:       to,
+		StatusCode: from.StatusCode,
+		Writer:     from.Writer,
+		//Context:     from.Context,
 		ContentType: from.ContentType,
 	}
 }

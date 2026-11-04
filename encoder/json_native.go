@@ -34,6 +34,6 @@ func (receiver *JsonNative[Body]) Encode(
 	//parameter.Writer.Header().Set("content-type", parameter.ContentType.String())
 
 	encoder := json.NewEncoder(parameter.Writer)
-	return encoder.EncodeContext(parameter.Context, parameter.Data, receiver.EncodeOption...)
+	return encoder.EncodeContext(parameter.Request.Context(), parameter.Data, receiver.EncodeOption...)
 
 }

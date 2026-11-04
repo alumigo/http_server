@@ -7,8 +7,6 @@ import (
 	request2 "github.com/alumigo/http_binder/request"
 	"github.com/alumigo/http_server/decoder"
 	encoder2 "github.com/alumigo/http_server/encoder"
-	"github.com/alumigo/http_server/request"
-	"github.com/alumigo/http_server/response"
 	"github.com/alumigo/http_server/transaction_error/handler"
 	translator3 "github.com/alumigo/http_server/translator"
 	translator2 "github.com/alumigo/translator"
@@ -20,17 +18,17 @@ func NewInputError(handlers translator2.TranslatorAny) TransactionError[request2
 	input := translator3.NewInputError(handlers)
 
 	return NewStandard[request2.HeaderLanguage, map[string]any, error](
+		400,
+		//request.NewBase[request2.HeaderLanguage](
+		request2.NewHeaderLanguage,
+		decoder2.Header[request2.HeaderLanguage](),
+		//),
 
-		request.NewBase[request2.HeaderLanguage](
-			request2.NewHeaderLanguage,
-			decoder2.Header[request2.HeaderLanguage](),
-		),
-
-		response.NewStandard[map[string]any](
-			400,
-			function2.MakeMap[string, any],
-			encoder2.NewJsonNative[map[string]any](),
-		),
+		//response.NewStandard[map[string]any](
+		//400,
+		function2.MakeMap[string, any],
+		encoder2.NewJsonNative[map[string]any](),
+		//),
 
 		func(p *handler.ParameterS[request2.HeaderLanguage, map[string]any, error]) (ok bool, err error) {
 
@@ -45,18 +43,18 @@ func NewInputErrorEnglish(handlers translator2.TranslatorAny) TransactionError[s
 
 	input := translator3.NewInputError(handlers)
 
-	return NewStandard[struct{}, map[string]any, error](
+	return NewStandard[struct{}, map[string]any, error, any](
+		400,
+		//request.NewBase[struct{}](
+		function.Constant(struct{}{}),
+		decoder.NewNoop[struct{}](),
+		//),
 
-		request.NewBase[struct{}](
-			function.Constant(struct{}{}),
-			decoder.NewNoop[struct{}](),
-		),
-
-		response.NewStandard[map[string]any](
-			400,
-			function2.MakeMap[string, any],
-			encoder2.NewJsonNative[map[string]any](),
-		),
+		//response.NewStandard[map[string]any](
+		//	400,
+		function2.MakeMap[string, any],
+		encoder2.NewJsonNative[map[string]any](),
+		//),
 
 		func(p *handler.ParameterS[struct{}, map[string]any, error]) (ok bool, err error) {
 

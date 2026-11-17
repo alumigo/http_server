@@ -7,6 +7,7 @@ import (
 	"github.com/alumigo/content_type"
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/http_server/data"
+	"github.com/alumigo/http_server/errors"
 	"github.com/elnormous/contenttype"
 	"github.com/samber/lo"
 )
@@ -79,9 +80,8 @@ func (this *Multipart) Decode(
 ) (func(container.MapGetValue) error, error) {
 
 	err := req.ParseMultipartForm(this.MaxMemory)
-
 	if err != nil {
-		return Data, err
+		return Data, errors.NewMultipartError(err)
 	}
 
 	maps := make(map[string][]any, len(req.MultipartForm.File)+len(req.MultipartForm.Value))

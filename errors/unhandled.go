@@ -23,5 +23,5 @@ func NewUnhandled(previous error) error {
 
 func (e *Unhandled) Error() string {
 
-	return fmt.Sprintf("Unhandled error: %s", e.Previous.Error())
+	return fmt.Sprintf("Unhandled error: %s", e.PreviousError.Error())
 }

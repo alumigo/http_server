@@ -23,5 +23,5 @@ func NewInput(previous error) error {
 
 func (e *Input) Error() string {
 
-	return fmt.Sprintf("Input error: %s", e.Previous.Error())
+	return fmt.Sprintf("Input error: %s", e.PreviousError.Error())
 }

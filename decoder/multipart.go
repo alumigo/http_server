@@ -44,7 +44,7 @@ func NewMultipart(
 
 	option = append([]MultipartOption{
 		MultipartOptionAffixes([][2]rune{{'[', ']'}}),
-		MultipartOptionMaxMemory(1 << 20 /* default to 1MB*/),
+		MultipartOptionMaxMemory(2 << 20 /* default to 2MB*/),
 	}, option...)
 
 	result := &Multipart{}

@@ -1,6 +1,8 @@
 package transaction_error
 
 import (
+	"net/http"
+
 	"github.com/IBM/fp-go/function"
 	function2 "github.com/alumigo/function"
 	"github.com/alumigo/http_server/decoder"
@@ -8,7 +10,7 @@ import (
 	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
-func InternalServer(logger func(error)) TransactionError[struct{}, map[string]any, error] {
+func InternalServer(logger func(*http.Request, error)) TransactionError[struct{}, map[string]any, error] {
 
 	return NewStandard[struct{}, map[string]any, error](
 		500,
@@ -21,7 +23,7 @@ func InternalServer(logger func(error)) TransactionError[struct{}, map[string]an
 
 		func(h *handler.ParameterS[struct{}, map[string]any, error]) (bool, error) {
 
-			logger(h.Error)
+			logger(h.HttpRequest, h.Error)
 			h.Response["error"] = "Internal Server Error"
 
 			return true, nil

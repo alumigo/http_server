@@ -65,7 +65,7 @@ func TestAcceptable(t *testing.T) {
 		{
 			name: "simple",
 			argumentEncoders: []Encoder[any]{
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Json}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Json}),
 			},
 			argumentRequest: func() *http.Request {
 				request := &http.Request{}
@@ -77,17 +77,16 @@ func TestAcceptable(t *testing.T) {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.Json,
 					Parameters: contenttype.Parameters{},
-					Header:     Encoders[any](nil),
-					Body:       encoders[0],
+					Encoders:   encoders,
 				}
 			},
 		},
 		{
 			name: "multi */* #1",
 			argumentEncoders: []Encoder[any]{
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Json}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Yaml}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Html}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Json}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Yaml}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Html}),
 			},
 			argumentRequest: func() *http.Request {
 				request := &http.Request{}
@@ -99,17 +98,16 @@ func TestAcceptable(t *testing.T) {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.Json,
 					Parameters: contenttype.Parameters{},
-					Header:     Encoders[any](nil),
-					Body:       encoders[0],
+					Encoders:   encoders[0:1],
 				}
 			},
 		},
 		{
 			name: "multi */* #2",
 			argumentEncoders: []Encoder[any]{
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Html}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Json}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Yaml}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Html}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Json}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.Yaml}),
 			},
 			argumentRequest: func() *http.Request {
 				request := &http.Request{}
@@ -121,17 +119,16 @@ func TestAcceptable(t *testing.T) {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.Html,
 					Parameters: contenttype.Parameters{},
-					Header:     Encoders[any](nil),
-					Body:       encoders[0],
+					Encoders:   encoders[0:1],
 				}
 			},
 		},
 		{
 			name: "multi */* with param",
-			argumentEncoders: Encoders[any]{
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.HtmlUtf8}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.JsonUtf8}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.YamlUtf8}),
+			argumentEncoders: []Encoder[any]{
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.HtmlUtf8}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.JsonUtf8}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.YamlUtf8}),
 			},
 			argumentRequest: func() *http.Request {
 				request := &http.Request{}
@@ -139,21 +136,20 @@ func TestAcceptable(t *testing.T) {
 				request.Header.Set("Accept", "*/*")
 				return request
 			}(),
-			expect: func(encoders Encoders[any]) EncodersAcceptableMediaTypeResult[any] {
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.HtmlUtf8,
 					Parameters: contenttype.Parameters{},
-					Header:     Encoders[any](nil),
-					Body:       encoders[0],
+					Encoders:   encoders[0:1],
 				}
 			},
 		},
 		{
 			name: "multi many with param",
-			argumentEncoders: Encoders[any]{
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.JsonUtf8}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.YamlUtf8}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.HtmlUtf8}),
+			argumentEncoders: []Encoder[any]{
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.JsonUtf8}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.YamlUtf8}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.HtmlUtf8}),
 			},
 			argumentRequest: func() *http.Request {
 				request := &http.Request{}
@@ -161,21 +157,41 @@ func TestAcceptable(t *testing.T) {
 				request.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
 				return request
 			}(),
-			expect: func(encoders Encoders[any]) EncodersAcceptableMediaTypeResult[any] {
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.HtmlUtf8,
 					Parameters: contenttype.Parameters{},
-					Header:     Encoders[any](nil),
-					Body:       encoders[2],
+					Encoders:   encoders[2:3],
+				}
+			},
+		},
+		{
+			name: "multi match, for header",
+			argumentEncoders: []Encoder[any]{
+				NewTestAcceptableEncoder[any]("json header", component.Header, []contenttype.MediaType{content_type.HtmlUtf8}),
+				NewTestAcceptableEncoder[any]("json header", component.Header, []contenttype.MediaType{content_type.JsonUtf8}),
+				NewTestAcceptableEncoder[any]("json header", component.Header, []contenttype.MediaType{content_type.HtmlUtf8}),
+			},
+			argumentRequest: func() *http.Request {
+				request := &http.Request{}
+				request.Header = make(http.Header)
+				request.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+				return request
+			}(),
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
+				return EncodersAcceptableMediaTypeResult[any]{
+					MediaType:  content_type.HtmlUtf8,
+					Parameters: contenttype.Parameters{},
+					Encoders:   []Encoder[any]{encoders[0], encoders[2]},
 				}
 			},
 		},
 		{
 			name: "not found",
-			argumentEncoders: Encoders[any]{
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.JsonUtf8}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.YamlUtf8}),
-				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.HtmlUtf8}),
+			argumentEncoders: []Encoder[any]{
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.JsonUtf8}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.YamlUtf8}),
+				NewTestAcceptableEncoder[any]("json body", component.Body, []contenttype.MediaType{content_type.HtmlUtf8}),
 			},
 			argumentRequest: func() *http.Request {
 				request := &http.Request{}
@@ -183,12 +199,11 @@ func TestAcceptable(t *testing.T) {
 				request.Header.Set("Accept", "application/xml")
 				return request
 			}(),
-			expect: func(encoders Encoders[any]) EncodersAcceptableMediaTypeResult[any] {
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  contenttype.MediaType{},
 					Parameters: contenttype.Parameters{},
-					Header:     Encoder[any](nil),
-					Body:       Encoder[any](nil),
+					Encoders:   []Encoder[any](nil),
 				}
 			},
 		},
@@ -198,7 +213,7 @@ func TestAcceptable(t *testing.T) {
 
 		t.Run(Test.name, func(t *testing.T) {
 
-			acceptable := NewAcceptable[any](Test.argumentEncoders)
+			acceptable := NewAcceptable[any](Test.argumentEncoders...)
 			result, err := acceptable.Get(Test.argumentRequest)
 
 			assert.NoError(t, err)

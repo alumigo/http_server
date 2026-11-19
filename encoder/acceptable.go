@@ -2,6 +2,7 @@ package encoder
 
 import (
 	"net/http"
+	"slices"
 
 	"github.com/elnormous/contenttype"
 )
@@ -20,7 +21,7 @@ type Acceptable[Type any] struct {
 }
 
 func NewAcceptable[Type any](
-	encoders []Encoder[Type],
+	encoders ...Encoder[Type],
 ) *Acceptable[Type] {
 
 	result := &Acceptable[Type]{
@@ -39,6 +40,11 @@ func NewAcceptable[Type any](
 
 	}
 
+	result.types = slices.Clip(result.types)
+	for key, value := range result.mapped {
+		result.mapped[key] = slices.Clip(value)
+	}
+
 	return result
 }
 
@@ -53,6 +59,7 @@ func (this *Acceptable[Type]) Get(request *http.Request) (EncodersAcceptableMedi
 		if err != contenttype.ErrNoAcceptableTypeFound {
 			return result, err
 		}
+
 		return result, nil
 	}
 

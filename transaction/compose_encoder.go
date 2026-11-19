@@ -37,7 +37,7 @@ func (this *ComposeEncoder[Data]) SetEncoder(encoders ...encoder.Encoder[Data]) 
 			return value.Component() == component.Body
 		})
 		if len(filtered) > 0 {
-			this.bodyEncoder = encoder.NewAcceptable[Data](filtered)
+			this.bodyEncoder = encoder.NewAcceptable[Data](filtered...)
 		}
 
 	}
@@ -46,7 +46,7 @@ func (this *ComposeEncoder[Data]) SetEncoder(encoders ...encoder.Encoder[Data]) 
 			return value.Component() == component.Header
 		})
 		if len(filtered) > 0 {
-			this.headerEncoder = encoder.NewAcceptable[Data](filtered)
+			this.headerEncoder = encoder.NewAcceptable[Data](filtered...)
 		}
 
 	}

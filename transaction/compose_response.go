@@ -12,8 +12,6 @@ type ComposeResponse[Data any] struct {
 
 	bodyEncoder   *encoder.Acceptable[Data]
 	headerEncoder *encoder.Acceptable[Data]
-
-	//hasBodyEncoder bool
 }
 
 func (this *ComposeResponse[Data]) SetResponse(response function.Factory[Data]) {

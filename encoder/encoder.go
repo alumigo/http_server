@@ -14,15 +14,12 @@ type ContentTypesContainer interface {
 type Encoder[Type any] interface {
 	EncoderAny
 	ComposeEncoder[Type]
-	//container.IterateValue[Encoder[Type]]
-	//Iterate(func(Encoder[Type]) bool)
 }
 
 type EncoderAny interface {
 	ContentTypesContainer
 	component.ContainerGet
 	ComposeEncoderAny
-	//IterateAny(func(EncoderAny) bool)
 }
 
 type ComposeEncoder[Type any] interface {

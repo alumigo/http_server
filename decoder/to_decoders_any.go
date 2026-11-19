@@ -1,6 +1,6 @@
 package decoder
 
-func ToDecoders[Target any](decoders []Decoder[Target]) []DecoderAny {
+func ToDecodersAny[Target any](decoders []Decoder[Target]) []DecoderAny {
 
 	result := make([]DecoderAny, len(decoders))
 

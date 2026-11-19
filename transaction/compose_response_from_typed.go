@@ -15,12 +15,6 @@ func (this *ComposeResponseFromTyped[Res]) ResponseAny() any {
 
 func (this *ComposeResponseFromTyped[Res]) EncoderAny() []encoder.EncoderAny {
 
-	encoders := this.Transaction.Encoder()
+	return encoder.ToEncodersAny(this.Transaction.Encoder())
 
-	result := make([]encoder.EncoderAny, 0, len(encoders))
-	for i := range encoders {
-		result = append(result, encoders[i])
-	}
-
-	return result
 }

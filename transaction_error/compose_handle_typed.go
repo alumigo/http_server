@@ -10,17 +10,6 @@ type ComposeFromTyped[Err error] struct {
 	}
 }
 
-//func (this *ComposeFromTyped[Req, Res, Err]) RequestAny() request.HandlerAny {
-//
-//	return this.Request()
-//}
-//
-//func (this *ComposeFromTyped[Req, Res, Err]) ResponseAny() response.ResponseAny {
-//
-//	return this.Response()
-//
-//}
-
 func (this *ComposeFromTyped[Err]) HandleError(
 	req *http.Request,
 	res http.ResponseWriter,

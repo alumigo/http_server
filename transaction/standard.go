@@ -9,12 +9,6 @@ import (
 	"github.com/alumigo/http_server/transaction/handler"
 )
 
-//type StandardConfig[Req, Res, Custom any] struct {
-//	Response response.Response[Res]
-//	Request  request.Request[Req]
-//	Handler  handler.Handler[Req, Res, Custom]
-//}
-
 type Standard[Req, Res, Custom any] struct {
 	ComposeStatus
 	ComposeMethod
@@ -30,23 +24,7 @@ type Standard[Req, Res, Custom any] struct {
 
 	ComposeRequestFromTyped[Req]
 	ComposeResponseFromTyped[Res]
-	//config StandardConfig[Req, Res, Custom]
-	//ComposeFromTyped[Req, Res]
 }
-
-//func NewStandardConfig[Req, Res, Custom any](
-//// config StandardConfig[Req, Res, Custom],
-//) *Standard[Req, Res, Custom] {
-//
-//	result := &Standard[Req, Res, Custom]{
-//		config: config,
-//	}
-//	result.ComposeFromTyped = ComposeFromTyped[Req, Res]{
-//		ComposeTransaction: result,
-//	}
-//
-//	return result
-//}
 
 func NewGet[Req, Res, Custom any](
 	path string,
@@ -94,27 +72,6 @@ func NewStandard[Req, Res, Custom any](
 
 }
 
-//func (this *Standard[Req, Res, Custom]) SetHandler(handler handler.Handler[Req, Res, Custom]) {
-//
-//	this.handler = handler
-//
-//}
-//
-//func (this *Standard[Req, Res, Custom]) Handler() handler.Handler[Req, Res, Custom] {
-//
-//	return this.handler
-//}
-
-//func (this *Standard[Req, Res, Custom]) Request() request.Request[Req] {
-//
-//	return this.config.Request
-//}
-//
-//func (this *Standard[Req, Res, Custom]) Response() response.Response[Res] {
-//
-//	return this.config.Response
-//}
-
 func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer http.ResponseWriter) (err error) {
 
 	// ctx check
@@ -152,7 +109,7 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 		}
 	}
 
-	return this.ComposeEncoder.Encode(ComposeEncoderHandleParam[Res]{
+	err = this.ComposeEncoder.Encode(ComposeEncoderHandleParam[Res]{
 		Request:     httpRequest,
 		Data:        handlerParam.Response,
 		StatusCode:  this.Status(),
@@ -162,39 +119,7 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 		EncoderHeaders: encoders.EncoderHeaders,
 		EncoderBody:    encoders.EncoderBody,
 	})
-	//
-	//res := this.Response()
-	//
-	//responseParam := ComposeResponseHandleParam[Res]{
-	//	Request:    httpRequest,
-	//	Data:       res,
-	//	StatusCode: this.Status(),
-	//	Writer:     writer,
-	//}
-	//responseParam.EncoderHeaders, responseParam.EncoderBody, responseParam.ContentType, err = this.ComposeResponse.HandleRequest(httpRequest)
-	//if err != nil {
-	//	return err
-	//}
-	//
-	//if this.handler != nil {
-	//
-	//	param := &handler.Parameter[Req, Res, Custom]{
-	//		Request:     reqBody,
-	//		Response:    res,
-	//		RequestHttp: httpRequest,
-	//	}
-	//
-	//	// ctx check
-	//	if err = httpRequest.Context().Err(); err != nil {
-	//		return err
-	//	}
-	//
-	//	err = this.handler(param)
-	//	if err != nil {
-	//		return err
-	//	}
-	//}
-	//
-	//return this.ComposeResponse.Handle(responseParam)
+
+	return err
 
 }

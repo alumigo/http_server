@@ -13,8 +13,6 @@ type Query struct {
 	affixes *data.HttpAffixes
 
 	ComposeDecoder[func(container.MapGetValue) error]
-	//ComposeIterateSelf[func(container.MapGetValue) error]
-	//ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
 
 func NewQueryDefault() (result *Query) {
@@ -31,8 +29,6 @@ func NewQuery(
 	}
 
 	result.ComposeDecoder.Decoder = result
-	//result.ComposeIterateSelf.Decoder = result
-	//result.ComposeIterateFromTyped.Decoder = result
 
 	return result
 }

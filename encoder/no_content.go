@@ -8,8 +8,6 @@ import (
 
 type NoContent struct {
 	ComposeFromTyped[struct{}]
-	//ComposeIterateSelf[struct{}]
-	//ComposeIterateFromTyped[struct{}]
 }
 
 func NewNoContent() *NoContent {
@@ -17,8 +15,6 @@ func NewNoContent() *NoContent {
 	instance := &NoContent{}
 
 	instance.ComposeFromTyped.Encoder = instance
-	//instance.ComposeIterateSelf.Encoder = instance
-	//instance.ComposeIterateFromTyped.Encoder = instance
 
 	return instance
 }

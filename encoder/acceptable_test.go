@@ -13,8 +13,6 @@ import (
 type TestAcceptableEncoder[Data any] struct {
 	ComposeContentTypes
 	ComposeFromTyped[Data]
-	//ComposeIterateSelf[Data]
-	//ComposeIterateFromTyped[Data]
 
 	name         string
 	components   component.Component
@@ -34,8 +32,6 @@ func NewTestAcceptableEncoder[Data any](
 	}
 
 	instance.ComposeFromTyped.Encoder = instance
-	//instance.ComposeIterateSelf.Encoder = instance
-	//instance.ComposeIterateFromTyped.Encoder = instance
 
 	instance.ComposeContentTypes = contentTypes
 

@@ -10,8 +10,6 @@ import (
 type String[Data string | *string | []byte] struct {
 	ComposeContentTypes
 	ComposeFromTyped[Data]
-	//ComposeIterateSelf[Data]
-	//ComposeIterateFromTyped[Data]
 }
 
 func NewString[Data string | *string | []byte](
@@ -21,8 +19,6 @@ func NewString[Data string | *string | []byte](
 	instance := &String[Data]{}
 
 	instance.ComposeFromTyped.Encoder = instance
-	//instance.ComposeIterateSelf.Encoder = instance
-	//instance.ComposeIterateFromTyped.Encoder = instance
 
 	instance.ComposeContentTypes = contentTypes
 
@@ -50,8 +46,6 @@ func (receiver *String[Data]) Encode(
 			return errors.New("target is not convertible to a string")
 		}
 	}
-
-	//parameter.Writer.Header().Set("content-type", parameter.ContentType.String())
 
 	_, err := parameter.Writer.Write(bytes)
 	return err

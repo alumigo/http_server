@@ -11,16 +11,12 @@ import (
 
 type Header struct {
 	ComposeDecoder[func(container.MapGetValue) error]
-	//ComposeIterateSelf[func(container.MapGetValue) error]
-	//ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
 
 func NewHeader() (result *Header) {
 
 	result = &Header{}
 	result.ComposeDecoder.Decoder = result
-	//result.ComposeIterateSelf.Decoder = result
-	//result.ComposeIterateFromTyped.Decoder = result
 	return result
 }
 

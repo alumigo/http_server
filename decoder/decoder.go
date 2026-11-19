@@ -15,13 +15,11 @@ type decoder[Target any] = Decoder[Target]
 type Decoder[Target any] interface {
 	DecoderAny
 	Decode(*http.Request, Target) (Target, error)
-	//Iterate(func(Decoder[Target]) bool)
 }
 
 type DecoderAny interface {
 	Base
 	DecodeAny(*http.Request, any) (any, error)
-	//IterateAny(func(DecoderAny) bool)
 }
 
 type Base interface {

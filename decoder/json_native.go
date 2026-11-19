@@ -12,8 +12,6 @@ import (
 
 type JsonNative[Data any] struct {
 	ComposeDecoder[Data]
-	//ComposeIterateSelf[Data]
-	//ComposeIterateFromTyped[Data]
 }
 
 func NewJsonNative[Data any]() *JsonNative[Data] {
@@ -21,8 +19,6 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 	result := &JsonNative[Data]{}
 
 	result.ComposeDecoder.Decoder = result
-	//result.ComposeIterateSelf.Decoder = result
-	//result.ComposeIterateFromTyped.Decoder = result
 
 	return result
 }

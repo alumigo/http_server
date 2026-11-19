@@ -56,14 +56,3 @@ func (receiver *Cached[Req]) FilterRequest(req *http.Request) (res []Decoder[Req
 	return res, nil
 
 }
-
-//func (receiver *Cached[Req]) Decode(req *http.Request, target Req) (res Req, err error) {
-//
-//	var decs Decoder[Req]
-//	decs, err = receiver.FilterRequest(req)
-//	if err != nil {
-//		return
-//	}
-//
-//	return decs.Decode(req, target)
-//}

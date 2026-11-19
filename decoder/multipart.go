@@ -35,8 +35,6 @@ type Multipart struct {
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
-	//ComposeIterateSelf[func(container.MapGetValue) error]
-	//ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
 
 func NewMultipart(
@@ -50,8 +48,6 @@ func NewMultipart(
 
 	result := &Multipart{}
 	result.ComposeDecoder.Decoder = result
-	//result.ComposeIterateSelf.Decoder = result
-	//result.ComposeIterateFromTyped.Decoder = result
 
 	for _, opt := range option {
 		opt(result)

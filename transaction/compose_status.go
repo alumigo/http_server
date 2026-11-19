@@ -13,8 +13,3 @@ func (this *ComposeStatus) Status() int {
 
 	return this.status
 }
-
-//func (this *ComposeStatus) Write(response http.ResponseWriter) {
-//
-//	response.WriteHeader(this.status)
-//}

@@ -10,12 +10,6 @@ import (
 	"github.com/alumigo/http_server/transaction_error/handler"
 )
 
-//type StandardConfig[Req any, Res any, Err error, Data any] struct {
-//	Response response.Response[Res]
-//	Request  request.Handler[Req]
-//	Handler  handler.Handler[Req, Res, Err, Data]
-//}
-
 type Standard[Req any, Res any, Err error, Data any] struct {
 	transaction.ComposeStatus
 
@@ -30,9 +24,6 @@ type Standard[Req any, Res any, Err error, Data any] struct {
 
 	ComposeHandler[Req, Res, Err, Data]
 	ComposeFromTyped[Err]
-
-	//config StandardConfig[Req, Res, Err, Data]
-	//ComposeFromTyped[Req, Res, Err]
 }
 
 func NewDefault[Req, Res any, Err error, Data any]() *Standard[Req, Res, Err, Data] {
@@ -64,16 +55,6 @@ func NewStandard[Req, Res any, Err error, Data any](
 
 	return this
 }
-
-//func (this *Standard[Req, Res, Err, Data]) Request() request.Handler[Req] {
-//
-//	return this.config.Request
-//}
-//
-//func (this *Standard[Req, Res, Err, Data]) Response() response.Response[Res] {
-//
-//	return this.config.Response
-//}
 
 func (this *Standard[Req, Res, Err, Custom]) Handle(httpRequest *http.Request, writer http.ResponseWriter, value Err) (ok bool, err error) {
 
@@ -125,74 +106,5 @@ func (this *Standard[Req, Res, Err, Custom]) Handle(httpRequest *http.Request, w
 	})
 
 	return err == nil, err
-	//
-	//res := this.Response()
-	//
-	//responseParam := ComposeResponseHandleParam[Res]{
-	//	Request:    httpRequest,
-	//	Data:       res,
-	//	StatusCode: this.Status(),
-	//	Writer:     writer,
-	//}
-	//responseParam.EncoderHeaders, responseParam.EncoderBody, responseParam.ContentType, err = this.ComposeResponse.HandleRequest(httpRequest)
-	//if err != nil {
-	//	return err
-	//}
-	//
-	//if this.handler != nil {
-	//
-	//	param := &handler.Parameter[Req, Res, Custom]{
-	//		Request:     reqBody,
-	//		Response:    res,
-	//		RequestHttp: httpRequest,
-	//	}
-	//
-	//	// ctx check
-	//	if err = httpRequest.Context().Err(); err != nil {
-	//		return err
-	//	}
-	//
-	//	err = this.handler(param)
-	//	if err != nil {
-	//		return err
-	//	}
-	//}
-	//
-	//return this.ComposeResponse.Handle(responseParam)
 
 }
-
-//
-//func (this *Standard[Req, Res, Err, Data]) Handle(
-//	httpRequest *http.Request,
-//	responseWriter http.ResponseWriter,
-//	value Err,
-//) (bool, error) {
-//
-//	request, err := this.ComposeRequest.HandleRequest(httpRequest)
-//	if err != nil {
-//		return false, err
-//	}
-//
-//	param := &handler.Parameter[Req, Res, Err, Data]{
-//		Request:     request,
-//		Response:    this.Response(),
-//		Error:       value,
-//		RequestHttp: httpRequest,
-//	}
-//
-//	if this.handler != nil {
-//
-//		var ok bool
-//		ok, err = this.handler(param)
-//		if !ok || err != nil {
-//			return ok, err
-//		}
-//
-//		err = this.ComposeResponse.Handle(this.Status(), param.Response, httpRequest, responseWriter)
-//		return err == nil, err
-//	}
-//
-//	return false, value
-//
-//}

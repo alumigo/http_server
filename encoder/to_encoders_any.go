@@ -1,6 +1,6 @@
 package encoder
 
-func ToEncoders[Target any](decoders []Encoder[Target]) []EncoderAny {
+func ToEncodersAny[Target any](decoders []Encoder[Target]) []EncoderAny {
 
 	result := make([]EncoderAny, len(decoders))
 	for i := range decoders {

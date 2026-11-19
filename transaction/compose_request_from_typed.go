@@ -15,12 +15,6 @@ func (this *ComposeRequestFromTyped[Req]) RequestAny() any {
 
 func (this *ComposeRequestFromTyped[Req]) DecoderAny() []decoder.DecoderAny {
 
-	decoders := this.Transaction.Decoder()
+	return decoder.ToDecodersAny(this.Transaction.Decoder())
 
-	result := make([]decoder.DecoderAny, 0, len(decoders))
-	for i := range decoders {
-		result = append(result, decoders[i])
-	}
-
-	return result
 }

@@ -5,7 +5,9 @@ import (
 )
 
 type ComposeDecoder[Target any] struct {
-	Decoder[Target]
+	Decoder interface {
+		Decode(*http.Request, Target) (Target, error)
+	}
 }
 
 func (this ComposeDecoder[Target]) DecodeAny(r *http.Request, a any) (any, error) {

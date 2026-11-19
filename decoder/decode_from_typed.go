@@ -6,13 +6,19 @@ import (
 	"github.com/alumigo/errors"
 )
 
-func DecodeFromTyped[Target any](decoder Decoder[Target], r *http.Request, a any) (any, error) {
+func DecodeFromTyped[Target any](
+	decoder interface {
+		Decode(*http.Request, Target) (Target, error)
+	},
+	req *http.Request,
+	data any,
+) (any, error) {
 
-	asserted, ok := a.(Target)
+	asserted, ok := data.(Target)
 	if !ok {
-		return asserted, errors.NewTypeFromValue(*new(Target), a)
+		return asserted, errors.NewTypeFromValue(*new(Target), data)
 	}
 
-	return decoder.Decode(r, asserted)
+	return decoder.Decode(req, asserted)
 
 }

@@ -13,7 +13,14 @@ func (this *ComposeResponseFromTyped[Res]) ResponseAny() any {
 	return this.Transaction.Response()
 }
 
-func (this *ComposeResponseFromTyped[Res]) EncoderAny() encoder.EncoderAny {
+func (this *ComposeResponseFromTyped[Res]) EncoderAny() []encoder.EncoderAny {
 
-	return this.Transaction.Encoder()
+	encoders := this.Transaction.Encoder()
+
+	result := make([]encoder.EncoderAny, 0, len(encoders))
+	for i := range encoders {
+		result = append(result, encoders[i])
+	}
+
+	return result
 }

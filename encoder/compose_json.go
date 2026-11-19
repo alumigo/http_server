@@ -59,8 +59,8 @@ func (receiver *ComposeJson[Body]) SetContentTypeParameter(
 	}
 }
 
-func (receiver *ComposeJson[Body]) Components() []component.Component {
+func (receiver *ComposeJson[Body]) Component() component.Component {
 
-	return []component.Component{component.Body}
+	return component.Body
 
 }

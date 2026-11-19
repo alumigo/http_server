@@ -35,8 +35,8 @@ type Multipart struct {
 	MaxMemory int64
 
 	ComposeDecoder[func(container.MapGetValue) error]
-	ComposeIterateSelf[func(container.MapGetValue) error]
-	ComposeIterateFromTyped[func(container.MapGetValue) error]
+	//ComposeIterateSelf[func(container.MapGetValue) error]
+	//ComposeIterateFromTyped[func(container.MapGetValue) error]
 }
 
 func NewMultipart(
@@ -50,8 +50,8 @@ func NewMultipart(
 
 	result := &Multipart{}
 	result.ComposeDecoder.Decoder = result
-	result.ComposeIterateSelf.Decoder = result
-	result.ComposeIterateFromTyped.Decoder = result
+	//result.ComposeIterateSelf.Decoder = result
+	//result.ComposeIterateFromTyped.Decoder = result
 
 	for _, opt := range option {
 		opt(result)
@@ -67,11 +67,10 @@ func (this *Multipart) ContentTypes() []contenttype.MediaType {
 	}
 }
 
-func (this *Multipart) Components() []component.Component {
+func (this *Multipart) Component() component.Component {
 
-	return []component.Component{
-		component.Body,
-	}
+	return component.Body
+
 }
 
 func (this *Multipart) Decode(

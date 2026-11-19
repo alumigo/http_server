@@ -4,7 +4,7 @@ import (
 	"slices"
 )
 
-func HasComponent[Container ContainerGet](container Container, component Component) bool {
+func HasComponent[Container ContainerGets](container Container, component Component) bool {
 
 	return slices.Contains(container.Components(), component)
 

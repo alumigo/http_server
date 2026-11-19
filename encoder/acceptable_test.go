@@ -13,17 +13,17 @@ import (
 type TestAcceptableEncoder[Data any] struct {
 	ComposeContentTypes
 	ComposeFromTyped[Data]
-	ComposeIterateSelf[Data]
-	ComposeIterateFromTyped[Data]
+	//ComposeIterateSelf[Data]
+	//ComposeIterateFromTyped[Data]
 
 	name         string
-	components   []component.Component
+	components   component.Component
 	contentTypes []contenttype.MediaType
 }
 
 func NewTestAcceptableEncoder[Data any](
 	name string,
-	components []component.Component,
+	components component.Component,
 	contentTypes []contenttype.MediaType,
 ) *TestAcceptableEncoder[Data] {
 
@@ -34,15 +34,15 @@ func NewTestAcceptableEncoder[Data any](
 	}
 
 	instance.ComposeFromTyped.Encoder = instance
-	instance.ComposeIterateSelf.Encoder = instance
-	instance.ComposeIterateFromTyped.Encoder = instance
+	//instance.ComposeIterateSelf.Encoder = instance
+	//instance.ComposeIterateFromTyped.Encoder = instance
 
 	instance.ComposeContentTypes = contentTypes
 
 	return instance
 }
 
-func (receiver *TestAcceptableEncoder[Data]) Components() []component.Component {
+func (receiver *TestAcceptableEncoder[Data]) Component() component.Component {
 
 	return receiver.components
 
@@ -61,14 +61,14 @@ func TestAcceptable(t *testing.T) {
 	tests := []struct {
 		name             string
 		query            string
-		argumentEncoders Encoders[any]
+		argumentEncoders []Encoder[any]
 		argumentRequest  *http.Request
-		expect           func(Encoders[any]) EncodersAcceptableMediaTypeResult[any]
+		expect           func([]Encoder[any]) EncodersAcceptableMediaTypeResult[any]
 		error            error
 	}{
 		{
 			name: "simple",
-			argumentEncoders: Encoders[any]{
+			argumentEncoders: []Encoder[any]{
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Json}),
 			},
 			argumentRequest: func() *http.Request {
@@ -77,7 +77,7 @@ func TestAcceptable(t *testing.T) {
 				request.Header.Set("Accept", "application/json")
 				return request
 			}(),
-			expect: func(encoders Encoders[any]) EncodersAcceptableMediaTypeResult[any] {
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.Json,
 					Parameters: contenttype.Parameters{},
@@ -88,7 +88,7 @@ func TestAcceptable(t *testing.T) {
 		},
 		{
 			name: "multi */* #1",
-			argumentEncoders: Encoders[any]{
+			argumentEncoders: []Encoder[any]{
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Json}),
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Yaml}),
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Html}),
@@ -99,7 +99,7 @@ func TestAcceptable(t *testing.T) {
 				request.Header.Set("Accept", "*/*")
 				return request
 			}(),
-			expect: func(encoders Encoders[any]) EncodersAcceptableMediaTypeResult[any] {
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.Json,
 					Parameters: contenttype.Parameters{},
@@ -110,7 +110,7 @@ func TestAcceptable(t *testing.T) {
 		},
 		{
 			name: "multi */* #2",
-			argumentEncoders: Encoders[any]{
+			argumentEncoders: []Encoder[any]{
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Html}),
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Json}),
 				NewTestAcceptableEncoder[any]("json body", []component.Component{component.Body}, []contenttype.MediaType{content_type.Yaml}),
@@ -121,7 +121,7 @@ func TestAcceptable(t *testing.T) {
 				request.Header.Set("Accept", "*/*")
 				return request
 			}(),
-			expect: func(encoders Encoders[any]) EncodersAcceptableMediaTypeResult[any] {
+			expect: func(encoders []Encoder[any]) EncodersAcceptableMediaTypeResult[any] {
 				return EncodersAcceptableMediaTypeResult[any]{
 					MediaType:  content_type.Html,
 					Parameters: contenttype.Parameters{},

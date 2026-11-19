@@ -12,8 +12,8 @@ import (
 
 type JsonNative[Data any] struct {
 	ComposeDecoder[Data]
-	ComposeIterateSelf[Data]
-	ComposeIterateFromTyped[Data]
+	//ComposeIterateSelf[Data]
+	//ComposeIterateFromTyped[Data]
 }
 
 func NewJsonNative[Data any]() *JsonNative[Data] {
@@ -21,8 +21,8 @@ func NewJsonNative[Data any]() *JsonNative[Data] {
 	result := &JsonNative[Data]{}
 
 	result.ComposeDecoder.Decoder = result
-	result.ComposeIterateSelf.Decoder = result
-	result.ComposeIterateFromTyped.Decoder = result
+	//result.ComposeIterateSelf.Decoder = result
+	//result.ComposeIterateFromTyped.Decoder = result
 
 	return result
 }
@@ -34,11 +34,10 @@ func (this *JsonNative[Data]) ContentTypes() []contenttype.MediaType {
 	}
 }
 
-func (receiver *JsonNative[Data]) Components() []component.Component {
+func (receiver *JsonNative[Data]) Component() component.Component {
 
-	return []component.Component{
-		component.Body,
-	}
+	return component.Body
+
 }
 
 func (receiver *JsonNative[Data]) Decode(

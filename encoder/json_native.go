@@ -9,8 +9,8 @@ type JsonNative[Body any] struct {
 
 	*ComposeJson[Body]
 	ComposeFromTyped[Body]
-	ComposeIterateSelf[Body]
-	ComposeIterateFromTyped[Body]
+	//ComposeIterateSelf[Body]
+	//ComposeIterateFromTyped[Body]
 }
 
 func NewJsonNative[Body any](
@@ -20,8 +20,8 @@ func NewJsonNative[Body any](
 	instance := &JsonNative[Body]{}
 
 	instance.ComposeFromTyped.Encoder = instance
-	instance.ComposeIterateSelf.Encoder = instance
-	instance.ComposeIterateFromTyped.Encoder = instance
+	//instance.ComposeIterateSelf.Encoder = instance
+	//instance.ComposeIterateFromTyped.Encoder = instance
 
 	instance.ComposeJson = NewComposeJson[Body](options...)
 	return instance

@@ -1,5 +1,9 @@
 package component
 
-type ContainerGet interface {
+type ContainerGets interface {
 	Components() []Component
+}
+
+type ContainerGet interface {
+	Component() Component
 }

@@ -30,7 +30,14 @@ type Parameter[Req, Res, Data any] struct {
 	// and must be manually managed
 	Data Data
 
-	HttpRequest *http.Request
+	RequestHttp *http.Request
+	//ResponseWriter http.ResponseWriter
+	//
+	//StatusCode int
+	//
+	//EncoderHeader       []encoder.Encoder[Res]
+	//EncoderBody         encoder.Encoder[Res]
+	//ResponseContentType contenttype.MediaType
 }
 
 func (this *Parameter[Req, Res, Data]) WithData[NewData any](data NewData) *Parameter[Req, Res, NewData] {
@@ -39,6 +46,6 @@ func (this *Parameter[Req, Res, Data]) WithData[NewData any](data NewData) *Para
 		Request:     this.Request,
 		Response:    this.Response,
 		Data:        data,
-		HttpRequest: this.HttpRequest,
+		RequestHttp: this.RequestHttp,
 	}
 }

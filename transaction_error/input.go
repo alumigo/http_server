@@ -21,10 +21,14 @@ func NewInputError(handlers translator2.TranslatorAny) TransactionError[request2
 		400,
 
 		request2.NewHeaderLanguage,
-		decoder2.Header[request2.HeaderLanguage](),
+		[]decoder.Decoder[request2.HeaderLanguage]{
+			decoder2.Header[request2.HeaderLanguage](),
+		},
 
 		function2.MakeMap[string, any],
-		encoder2.NewJsonNative[map[string]any](),
+		[]encoder2.Encoder[map[string]any]{
+			encoder2.NewJsonNative[map[string]any](),
+		},
 
 		func(p *handler.ParameterS[request2.HeaderLanguage, map[string]any, error]) (ok bool, err error) {
 
@@ -42,11 +46,12 @@ func NewInputErrorEnglish(handlers translator2.TranslatorAny) TransactionError[s
 	return NewStandard[struct{}, map[string]any, error, any](
 		400,
 		function.Constant(struct{}{}),
-		decoder.NewNoop[struct{}](),
-
+		//decoder.NewNoop[struct{}](),
+		nil,
 		function2.MakeMap[string, any],
-		encoder2.NewJsonNative[map[string]any](),
-
+		[]encoder2.Encoder[map[string]any]{
+			encoder2.NewJsonNative[map[string]any](),
+		},
 		func(p *handler.ParameterS[struct{}, map[string]any, error]) (ok bool, err error) {
 
 			p.Response["error"], ok, err = input.TranslateAny(p.Error, []language.Tag{language.English})

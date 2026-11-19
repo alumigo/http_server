@@ -14,12 +14,12 @@ type Transaction[Req any, Res any] interface {
 }
 
 type Request[Req any] interface {
-	Decoder() decoder.Decoder[Req]
+	Decoder() []decoder.Decoder[Req]
 	Request() Req
 }
 
 type Response[Res any] interface {
-	Encoder() encoder.Encoder[Res]
+	Encoder() []encoder.Encoder[Res]
 	Response() Res
 }
 
@@ -33,12 +33,12 @@ type TransactionAny interface {
 }
 
 type RequestAny interface {
-	DecoderAny() decoder.DecoderAny
+	DecoderAny() []decoder.DecoderAny
 	RequestAny() any
 }
 
 type ResponseAny interface {
-	EncoderAny() encoder.EncoderAny
+	EncoderAny() []encoder.EncoderAny
 	ResponseAny() any
 }
 
@@ -51,5 +51,5 @@ type Method interface {
 }
 
 type Status interface {
-	Status() uint16
+	Status() int
 }

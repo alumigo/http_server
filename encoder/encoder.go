@@ -15,14 +15,14 @@ type Encoder[Type any] interface {
 	EncoderAny
 	ComposeEncoder[Type]
 	//container.IterateValue[Encoder[Type]]
-	Iterate(func(Encoder[Type]) bool)
+	//Iterate(func(Encoder[Type]) bool)
 }
 
 type EncoderAny interface {
 	ContentTypesContainer
 	component.ContainerGet
 	ComposeEncoderAny
-	IterateAny(func(EncoderAny) bool)
+	//IterateAny(func(EncoderAny) bool)
 }
 
 type ComposeEncoder[Type any] interface {
@@ -39,7 +39,7 @@ type Base[Type any] interface {
 type Parameter[Type any] struct {
 	Request     *http.Request
 	Data        Type
-	StatusCode  uint16
+	StatusCode  int
 	Writer      http.ResponseWriter
 	ContentType contenttype.MediaType
 }

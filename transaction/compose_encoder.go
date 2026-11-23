@@ -120,6 +120,10 @@ func (this *ComposeEncoder[Res]) Encode(
 	//}
 	//param.Writer.WriteHeader(param.StatusCode)
 
-	return param.EncoderBody.Encode(param.Parameter)
+	if param.EncoderBody != nil {
+		return param.EncoderBody.Encode(param.Parameter)
+	}
+
+	return
 
 }

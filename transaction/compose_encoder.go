@@ -95,7 +95,6 @@ func (this *ComposeEncoder[Res]) GetEncoderForRequest(
 
 func (this *ComposeEncoder[Res]) Encode(
 	param ComposeEncoderHandleParam[Res],
-
 ) (err error) {
 
 	context := param.Request.Context()
@@ -105,7 +104,7 @@ func (this *ComposeEncoder[Res]) Encode(
 		return err
 	}
 
-	param.Writer.Header().Set("Content-Type", param.ContentType.String())
+	//param.Writer.Header().Set("Content-Type", param.ContentType.String())
 
 	for _, Encoder := range param.EncoderHeaders {
 
@@ -115,11 +114,11 @@ func (this *ComposeEncoder[Res]) Encode(
 		}
 	}
 
-	// ctx check
-	if err = context.Err(); err != nil {
-		return err
-	}
-	param.Writer.WriteHeader(param.StatusCode)
+	//// ctx check
+	//if err = context.Err(); err != nil {
+	//	return err
+	//}
+	//param.Writer.WriteHeader(param.StatusCode)
 
 	return param.EncoderBody.Encode(param.Parameter)
 

@@ -15,6 +15,6 @@ func (this *ComposeFromTyped[Req]) EncodeAny(p Parameter[any]) error {
 		return errors.NewTypeFromValue(*new(Parameter[Req]), p)
 	}
 
-	return this.Encoder.Encode(ParameterWithData(p, asserted))
+	return this.Encoder.Encode(p.WithData(asserted))
 
 }

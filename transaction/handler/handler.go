@@ -2,6 +2,8 @@ package handler
 
 import (
 	"net/http"
+
+	"github.com/elnormous/contenttype"
 )
 
 type Handler[Req, Res, Data any] func(*Parameter[Req, Res, Data]) error
@@ -31,6 +33,7 @@ type Parameter[Req, Res, Data any] struct {
 	Data Data
 
 	RequestHttp *http.Request
+	ContentType contenttype.MediaType
 }
 
 func (this *Parameter[Req, Res, Data]) WithData[NewData any](data NewData) *Parameter[Req, Res, NewData] {

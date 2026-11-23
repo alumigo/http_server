@@ -23,10 +23,11 @@ func JsonOptionEncoding(encoding []json.EncodeOptionFunc) JsonOption[any] {
 }
 
 type ComposeJson[Body any] struct {
+	ComposeContentTypes
+	ComposeContentTypeHeader[Body]
+
 	EncodeOption []json.EncodeOptionFunc
 	header       *Header
-
-	ComposeContentTypes
 }
 
 func NewComposeJson[Body any](
@@ -36,7 +37,6 @@ func NewComposeJson[Body any](
 	instance := &ComposeJson[Body]{
 		header: NewHeader(),
 	}
-
 	instance.SetContentTypeParameter(nil)
 
 	for _, option := range options {

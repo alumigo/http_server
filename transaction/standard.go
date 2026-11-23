@@ -96,6 +96,8 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 		return err
 	}
 
+	handlerParam.ContentType = encoders.ContentType
+
 	if this.handler != nil {
 
 		// ctx check

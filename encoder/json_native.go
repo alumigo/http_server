@@ -5,10 +5,12 @@ import (
 )
 
 type JsonNative[Body any] struct {
-	EncodeOption []json.EncodeOptionFunc
-
 	*ComposeJson[Body]
 	ComposeFromTyped[Body]
+	ComposeContentTypeHeader[Body]
+	ComposeStatusHeader[Body]
+
+	EncodeOption []json.EncodeOptionFunc
 }
 
 func NewJsonNative[Body any](
@@ -23,11 +25,15 @@ func NewJsonNative[Body any](
 	return instance
 }
 
-func (receiver *JsonNative[Body]) Encode(
+func (this *JsonNative[Body]) Encode(
 	parameter Parameter[Body],
 ) error {
 
 	encoder := json.NewEncoder(parameter.Writer)
-	return encoder.EncodeContext(parameter.Request.Context(), parameter.Data, receiver.EncodeOption...)
+
+	this.ComposeContentTypeHeader.Encode(parameter)
+	this.ComposeStatusHeader.Encode(parameter)
+
+	return encoder.EncodeContext(parameter.Request.Context(), parameter.Data, this.EncodeOption...)
 
 }

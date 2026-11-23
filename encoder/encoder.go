@@ -41,9 +41,10 @@ type Parameter[Type any] struct {
 	ContentType contenttype.MediaType
 }
 
-func ParameterWithData[Type any, ToType any](from Parameter[Type], to ToType) Parameter[ToType] {
+func (from Parameter[Type]) WithData[ToType any](to ToType) Parameter[ToType] {
 
 	return Parameter[ToType]{
+		Request:     from.Request,
 		Data:        to,
 		StatusCode:  from.StatusCode,
 		Writer:      from.Writer,

@@ -1,53 +1,48 @@
 package encoder
 
 import (
-	"errors"
+	"unsafe"
 
 	"github.com/alumigo/http_server/component"
 	"github.com/elnormous/contenttype"
 )
 
-type String[Data string | *string | []byte] struct {
+type String struct {
 	ComposeContentTypes
-	ComposeFromTyped[Data]
+	ComposeFromTyped[string]
+	ComposeContentTypeHeader[string]
+	ComposeStatusHeader[string]
+
+	bytes *Bytes
 }
 
-func NewString[Data string | *string | []byte](
+func NewString(
 	contentTypes []contenttype.MediaType,
-) *String[Data] {
+) *String {
 
-	instance := &String[Data]{}
+	instance := &String{
+		bytes: NewBytes(contentTypes),
+	}
 
 	instance.ComposeFromTyped.Encoder = instance
 
-	instance.ComposeContentTypes = contentTypes
+	instance.ComposeContentTypes = instance.bytes.ComposeContentTypes
 
 	return instance
 }
 
-func (receiver *String[Data]) Component() component.Component {
+func (receiver *String) Component() component.Component {
 
 	return component.Body
 
 }
 
-func (receiver *String[Data]) Encode(
-	parameter Parameter[Data],
+func (receiver *String) Encode(
+	parameter Parameter[string],
 ) error {
 
-	var bytes []byte
-	{
-		switch value := any(parameter.Data).(type) {
-		case string:
-			bytes = []byte(value)
-		case []byte:
-			bytes = value
-		default:
-			return errors.New("target is not convertible to a string")
-		}
-	}
+	bytes := unsafe.Slice(unsafe.StringData(parameter.Data), len(parameter.Data))
 
-	_, err := parameter.Writer.Write(bytes)
-	return err
+	return receiver.bytes.Encode(parameter.WithData(bytes))
 
 }

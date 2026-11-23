@@ -30,9 +30,7 @@ func (receiver *NoContent) Components() component.Component {
 
 }
 
-func (receiver *NoContent) Encode(
-	Parameter[struct{}],
-) error {
+func (receiver *NoContent) Encode(Parameter[struct{}]) error {
 
 	return nil
 

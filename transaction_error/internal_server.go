@@ -15,7 +15,6 @@ func InternalServer(logger func(*http.Request, error)) TransactionError[struct{}
 		500,
 
 		function.Constant(struct{}{}),
-		//decoder.NewNoop[struct{}](),
 		nil,
 		function2.MakeMap[string, any],
 		[]encoder2.Encoder[map[string]any]{

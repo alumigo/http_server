@@ -104,8 +104,6 @@ func (this *ComposeEncoder[Res]) Encode(
 		return err
 	}
 
-	//param.Writer.Header().Set("Content-Type", param.ContentType.String())
-
 	for _, Encoder := range param.EncoderHeaders {
 
 		err = Encoder.Encode(param.Parameter)
@@ -113,12 +111,6 @@ func (this *ComposeEncoder[Res]) Encode(
 			return err
 		}
 	}
-
-	//// ctx check
-	//if err = context.Err(); err != nil {
-	//	return err
-	//}
-	//param.Writer.WriteHeader(param.StatusCode)
 
 	if param.EncoderBody != nil {
 		return param.EncoderBody.Encode(param.Parameter)

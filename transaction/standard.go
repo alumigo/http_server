@@ -80,9 +80,12 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 	}
 
 	handlerParam := &handler.Parameter[Req, Res, Custom]{
-		Request:     this.ComposeRequest.Request(),
-		Response:    this.ComposeResponse.Response(),
-		RequestHttp: httpRequest,
+
+		Request:  this.ComposeRequest.Request(),
+		Response: this.ComposeResponse.Response(),
+
+		HttpRequest: httpRequest,
+		StatusCode:  this.Status(),
 	}
 
 	handlerParam.Request, err = this.ComposeDecoder.Decode(handlerParam.Request, httpRequest)
@@ -90,13 +93,10 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 		return err
 	}
 
-	var encoders ComposeEncoderHandleRequestReturn[Res]
-	encoders, err = this.ComposeEncoder.GetEncoderForRequest(httpRequest)
+	handlerParam.Encoder, err = this.ComposeEncoder.GetEncoderForRequest(httpRequest)
 	if err != nil {
 		return err
 	}
-
-	handlerParam.ContentType = encoders.ContentType
 
 	if this.handler != nil {
 
@@ -112,14 +112,15 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 	}
 
 	err = this.ComposeEncoder.Encode(ComposeEncoderHandleParam[Res]{
-		Request:     httpRequest,
-		Data:        handlerParam.Response,
-		StatusCode:  this.Status(),
-		Writer:      writer,
-		ContentType: encoders.ContentType,
-
-		EncoderHeaders: encoders.EncoderHeaders,
-		EncoderBody:    encoders.EncoderBody,
+		HttpRequest:    httpRequest,
+		Response:       handlerParam.Response,
+		StatusCode:     this.Status(),
+		ResponseWriter: writer,
+		ContentType:    handlerParam.Encoder.ContentType,
+		Encoder: ComposeEncoderHandleParamEncoder[Res]{
+			Headers: handlerParam.Encoder.Headers,
+			Body:    handlerParam.Encoder.Body,
+		},
 	})
 
 	return err

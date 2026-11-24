@@ -23,7 +23,7 @@ func InternalServer(logger func(*http.Request, error)) TransactionError[struct{}
 
 		func(h *handler.ParameterS[struct{}, map[string]any, error]) (bool, error) {
 
-			logger(h.RequestHttp, h.Error)
+			logger(h.HttpRequest, h.Error)
 			h.Response["error"] = "Internal Server Error"
 
 			return true, nil

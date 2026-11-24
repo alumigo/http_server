@@ -30,6 +30,6 @@ func (this *Reader[R]) Encode(param Parameter[R]) (err error) {
 	this.ComposeContentTypeHeader.Encode(param)
 	this.ComposeStatusHeader.Encode(param)
 
-	_, err = io.Copy(param.Writer, param.Data)
+	_, err = io.Copy(param.ResponseWriter, param.Response)
 	return err
 }

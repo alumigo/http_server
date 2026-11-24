@@ -41,7 +41,7 @@ func (receiver *String) Encode(
 	parameter Parameter[string],
 ) error {
 
-	bytes := unsafe.Slice(unsafe.StringData(parameter.Data), len(parameter.Data))
+	bytes := unsafe.Slice(unsafe.StringData(parameter.Response), len(parameter.Response))
 
 	return receiver.bytes.Encode(parameter.WithData(bytes))
 

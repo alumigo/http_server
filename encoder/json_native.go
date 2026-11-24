@@ -29,11 +29,11 @@ func (this *JsonNative[Body]) Encode(
 	parameter Parameter[Body],
 ) error {
 
-	encoder := json.NewEncoder(parameter.Writer)
+	encoder := json.NewEncoder(parameter.ResponseWriter)
 
 	this.ComposeContentTypeHeader.Encode(parameter)
 	this.ComposeStatusHeader.Encode(parameter)
 
-	return encoder.EncodeContext(parameter.Request.Context(), parameter.Data, this.EncodeOption...)
+	return encoder.EncodeContext(parameter.HttpRequest.Context(), parameter.Response, this.EncodeOption...)
 
 }

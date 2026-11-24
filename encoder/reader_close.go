@@ -30,7 +30,7 @@ func NewReaderClose[R io.ReadCloser](
 func (this *ReaderClose[RC]) Encode(param Parameter[RC]) error {
 
 	defer func() {
-		dErr := param.Data.Close()
+		dErr := param.Response.Close()
 		if dErr != nil {
 			this.ErrorLogger(dErr)
 		}

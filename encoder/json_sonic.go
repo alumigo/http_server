@@ -39,11 +39,11 @@ func (this *JsonSonic[Body]) Encode(
 	param Parameter[Body],
 ) error {
 
-	enc := this.sonic.NewEncoder(param.Writer)
+	enc := this.sonic.NewEncoder(param.ResponseWriter)
 
 	this.ComposeContentTypeHeader.Encode(param)
 	this.ComposeStatusHeader.Encode(param)
 
-	return enc.Encode(param.Data)
+	return enc.Encode(param.Response)
 
 }

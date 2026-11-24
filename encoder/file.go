@@ -25,14 +25,14 @@ func NewFile[Data any](
 
 func (this *File[Data]) Encode(param Parameter[FileParameter[Data]]) (err error) {
 
-	header := param.Writer.Header()
+	header := param.ResponseWriter.Header()
 
-	if len(param.Data.Filename) > 0 {
-		header.Set("Content-Disposition", `attachment; filename="`+param.Data.Filename+`"`)
+	if len(param.Response.Filename) > 0 {
+		header.Set("Content-Disposition", `attachment; filename="`+param.Response.Filename+`"`)
 	}
-	if param.Data.Length > 0 {
-		header.Set("Content-Length", strconv.FormatInt(param.Data.Length, 10))
+	if param.Response.Length > 0 {
+		header.Set("Content-Length", strconv.FormatInt(param.Response.Length, 10))
 	}
 
-	return this.Encoder.Encode(param.WithData(param.Data.Data))
+	return this.Encoder.Encode(param.WithData(param.Response.Data))
 }

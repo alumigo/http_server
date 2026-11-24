@@ -29,7 +29,7 @@ func (receiver *Header) Encode(
 	parameter Parameter[http.Header],
 ) error {
 
-	return parameter.Data.Write(parameter.Writer)
+	return parameter.Response.Write(parameter.ResponseWriter)
 }
 
 func (receiver *Header) Component() component.Component {

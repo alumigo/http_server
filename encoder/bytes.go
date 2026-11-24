@@ -38,7 +38,7 @@ func (this *Bytes) Encode(
 
 	this.ComposeStatusHeader.Encode(parameter)
 
-	_, err = parameter.Writer.Write(parameter.Data)
+	_, err = parameter.ResponseWriter.Write(parameter.Response)
 	return err
 
 }

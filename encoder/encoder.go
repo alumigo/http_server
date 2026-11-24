@@ -34,20 +34,20 @@ type Base[Type any] interface {
 }
 
 type Parameter[Type any] struct {
-	Request     *http.Request
-	Data        Type
-	StatusCode  int
-	Writer      http.ResponseWriter
-	ContentType contenttype.MediaType
+	HttpRequest    *http.Request
+	Response       Type
+	StatusCode     int
+	ResponseWriter http.ResponseWriter
+	ContentType    contenttype.MediaType
 }
 
 func (from Parameter[Type]) WithData[ToType any](to ToType) Parameter[ToType] {
 
 	return Parameter[ToType]{
-		Request:     from.Request,
-		Data:        to,
-		StatusCode:  from.StatusCode,
-		Writer:      from.Writer,
-		ContentType: from.ContentType,
+		HttpRequest:    from.HttpRequest,
+		Response:       to,
+		StatusCode:     from.StatusCode,
+		ResponseWriter: from.ResponseWriter,
+		ContentType:    from.ContentType,
 	}
 }

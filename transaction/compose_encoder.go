@@ -6,21 +6,25 @@ import (
 	"github.com/alumigo/http_server/component"
 	"github.com/alumigo/http_server/encoder"
 	"github.com/alumigo/http_server/errors"
-	"github.com/elnormous/contenttype"
+	"github.com/alumigo/http_server/transaction/handler"
 	"github.com/samber/lo"
 )
 
 type ComposeEncoderHandleParam[Res any] struct {
 	encoder.Parameter[Res]
-	EncoderHeaders []encoder.Encoder[Res]
-	EncoderBody    encoder.Encoder[Res]
+	Encoder ComposeEncoderHandleParamEncoder[Res]
 }
 
-type ComposeEncoderHandleRequestReturn[Res any] struct {
-	EncoderHeaders []encoder.Encoder[Res]
-	EncoderBody    encoder.Encoder[Res]
-	ContentType    contenttype.MediaType
+type ComposeEncoderHandleParamEncoder[Res any] struct {
+	Body    encoder.Encoder[Res]
+	Headers []encoder.Encoder[Res]
 }
+
+//	type ComposeEncoderHandleRequestReturn[Res any] struct {
+//		Headers     []encoder.Encoder[Res]
+//		Body        encoder.Encoder[Res]
+//		ContentType contenttype.MediaType
+//	}
 type ComposeEncoder[Data any] struct {
 	encoder []encoder.Encoder[Data]
 
@@ -61,8 +65,7 @@ func (this *ComposeEncoder[Data]) Encoder() []encoder.Encoder[Data] {
 func (this *ComposeEncoder[Res]) GetEncoderForRequest(
 	httpRequest *http.Request,
 ) (
-
-	result ComposeEncoderHandleRequestReturn[Res],
+	result handler.ParameterEncoder[Res],
 	err error,
 ) {
 
@@ -77,7 +80,7 @@ func (this *ComposeEncoder[Res]) GetEncoderForRequest(
 			return
 		}
 
-		result.EncoderBody = bodyEncoderResult.Encoders[0]
+		result.Body = bodyEncoderResult.Encoders[0]
 		result.ContentType = bodyEncoderResult.MediaType
 	}
 
@@ -87,7 +90,7 @@ func (this *ComposeEncoder[Res]) GetEncoderForRequest(
 		if err != nil {
 			return
 		}
-		result.EncoderHeaders = headerEncoderResult.Encoders
+		result.Headers = headerEncoderResult.Encoders
 	}
 
 	return
@@ -97,14 +100,14 @@ func (this *ComposeEncoder[Res]) Encode(
 	param ComposeEncoderHandleParam[Res],
 ) (err error) {
 
-	context := param.Request.Context()
+	context := param.HttpRequest.Context()
 
 	// ctx check
 	if err = context.Err(); err != nil {
 		return err
 	}
 
-	for _, Encoder := range param.EncoderHeaders {
+	for _, Encoder := range param.Encoder.Headers {
 
 		err = Encoder.Encode(param.Parameter)
 		if err != nil {
@@ -112,8 +115,8 @@ func (this *ComposeEncoder[Res]) Encode(
 		}
 	}
 
-	if param.EncoderBody != nil {
-		return param.EncoderBody.Encode(param.Parameter)
+	if param.Encoder.Body != nil {
+		return param.Encoder.Body.Encode(param.Parameter)
 	}
 
 	return

@@ -3,6 +3,7 @@ package handler
 import (
 	"net/http"
 
+	"github.com/alumigo/http_server/encoder"
 	"github.com/elnormous/contenttype"
 )
 
@@ -32,7 +33,15 @@ type Parameter[Req, Res, Data any] struct {
 	// and must be manually managed
 	Data Data
 
-	RequestHttp *http.Request
+	HttpRequest *http.Request
+	StatusCode  int
+
+	Encoder ParameterEncoder[Res]
+}
+
+type ParameterEncoder[Res any] struct {
+	Headers     []encoder.Encoder[Res]
+	Body        encoder.Encoder[Res]
 	ContentType contenttype.MediaType
 }
 
@@ -42,6 +51,6 @@ func (this *Parameter[Req, Res, Data]) WithData[NewData any](data NewData) *Para
 		Request:     this.Request,
 		Response:    this.Response,
 		Data:        data,
-		RequestHttp: this.RequestHttp,
+		HttpRequest: this.HttpRequest,
 	}
 }

@@ -10,7 +10,7 @@ type ComposeFromTyped[Type any] struct {
 
 func (this *ComposeFromTyped[Req]) EncodeAny(p Parameter[any]) error {
 
-	asserted, ok := p.Data.(Req)
+	asserted, ok := p.Response.(Req)
 	if !ok {
 		return errors.NewTypeFromValue(*new(Parameter[Req]), p)
 	}

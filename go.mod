@@ -31,11 +31,13 @@ require (
 	github.com/alumigo/function v1.0.0
 	github.com/alumigo/http_binder v0.0.0-00010101000000-000000000000
 	github.com/alumigo/translator v0.0.0-00010101000000-000000000000
+	github.com/bytedance/sonic v1.15.4
 	github.com/elnormous/contenttype v1.0.4
 	github.com/goccy/go-json v0.11.2
 	github.com/gookit/goutil v0.8.6
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
+	github.com/valyala/bytebufferpool v1.0.0
 	golang.org/x/text v0.43.0
 )
 
@@ -44,12 +46,10 @@ require (
 	github.com/alumigo/conversion v1.0.0 // indirect
 	github.com/alumigo/number v1.0.0 // indirect
 	github.com/alumigo/schema v0.0.0-00010101000000-000000000000 // indirect
-	github.com/alumigo/sonic v0.0.0-00010101000000-000000000000 // indirect
 	github.com/alumigo/template v0.0.0-00010101000000-000000000000 // indirect
 	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
 	github.com/alumigo/validator v1.0.0-00010101000000-000000000000 // indirect
 	github.com/bytedance/gopkg v0.1.4 // indirect
-	github.com/bytedance/sonic v1.15.4 // indirect
 	github.com/bytedance/sonic/loader v0.5.2 // indirect
 	github.com/cloudwego/base64x v0.1.7 // indirect
 	github.com/fatih/structtag v1.2.0 // indirect

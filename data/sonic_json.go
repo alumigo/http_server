@@ -11,6 +11,20 @@ type Json struct {
 	errorLog func(error)
 }
 
+func NewJsonFromValueDefault(
+	value any,
+) (*Json, error) {
+
+	return NewJsonFromValue(value,
+		ast.SearchOptions{
+			ValidateJSON:   false,
+			ConcurrentRead: false,
+		},
+		// no operation error log
+		// it is just input error, treat as empty assignment
+		func(error) {})
+}
+
 func NewJsonFromValue(
 	value any,
 	option ast.SearchOptions,
@@ -36,6 +50,21 @@ func NewJson(
 		return nil, err
 	}
 	return NewJsonSonic(&result, errorLog), nil
+
+}
+func NewJsonDefault(
+	json []byte,
+) (*Json, error) {
+
+	return NewJson(json,
+		ast.SearchOptions{
+			ValidateJSON:   false,
+			ConcurrentRead: false,
+		},
+		// no operation error log
+		// it is just input error, treat as empty assignment
+		func(error) {},
+	)
 
 }
 

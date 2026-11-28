@@ -14,8 +14,7 @@ replace (
 	github.com/alumigo/number => ../number
 	github.com/alumigo/openapi => ../openapi
 	github.com/alumigo/schema => ../schema
-	github.com/alumigo/sonic => ../sonic
-	github.com/alumigo/strings => ../strings
+
 	github.com/alumigo/template => ../template
 	github.com/alumigo/translator => ../translator
 	github.com/alumigo/types => ../types
@@ -37,7 +36,6 @@ require (
 	github.com/gookit/goutil v0.8.6
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
-	github.com/valyala/bytebufferpool v1.0.0
 	golang.org/x/text v0.43.0
 )
 

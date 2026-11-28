@@ -27,7 +27,7 @@ require (
 	github.com/alumigo/schema v0.0.2 // indirect
 	github.com/alumigo/template v0.0.2 // indirect
 	github.com/alumigo/types v0.0.2 // indirect
-	github.com/alumigo/validator v1.0.2 // indirect
+	github.com/alumigo/validator v0.0.2 // indirect
 	github.com/bytedance/gopkg v0.1.4 // indirect
 	github.com/bytedance/sonic/loader v0.5.2 // indirect
 	github.com/cloudwego/base64x v0.1.7 // indirect

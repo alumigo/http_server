@@ -15,6 +15,7 @@ type Standard[Req any, Res any, Err error, Data any] struct {
 
 	transaction.ComposeDecoder[Req]
 	transaction.ComposeRequest[Req]
+	transaction.ComposeData[Data]
 
 	transaction.ComposeEncoder[Res]
 	transaction.ComposeResponse[Res]
@@ -64,7 +65,7 @@ func (this *Standard[Req, Res, Err, Custom]) Handle(httpRequest *http.Request, w
 	}
 
 	handlerParam := &handler.Parameter[Req, Res, Err, Custom]{
-
+		Data:     this.ComposeData.Data(),
 		Request:  this.ComposeRequest.Request(),
 		Response: this.ComposeResponse.Response(),
 

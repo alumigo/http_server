@@ -6,6 +6,7 @@ import (
 	"github.com/alumigo/function"
 	"github.com/alumigo/http_server/decoder"
 	"github.com/alumigo/http_server/encoder"
+	errors2 "github.com/alumigo/http_server/errors"
 	"github.com/alumigo/http_server/transaction/handler"
 )
 
@@ -14,6 +15,7 @@ type Standard[Req, Res, Custom any] struct {
 	ComposeMethod
 	ComposePath
 
+	ComposeRequestValidator[Req]
 	ComposeDecoder[Req]
 	ComposeRequest[Req]
 	ComposeData[Custom]
@@ -92,6 +94,11 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 	handlerParam.Request, err = this.ComposeDecoder.Decode(handlerParam.Request, httpRequest)
 	if err != nil {
 		return err
+	}
+
+	err = this.ComposeRequestValidator.ValidateRequest(handlerParam.Request)
+	if err != nil {
+		return errors2.NewInput(err)
 	}
 
 	handlerParam.Encoder, err = this.ComposeEncoder.GetEncoderForRequest(httpRequest)

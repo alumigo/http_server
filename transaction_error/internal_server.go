@@ -18,7 +18,7 @@ func InternalServer(logger func(*http.Request, error)) TransactionError[struct{}
 		nil,
 		function2.MakeMap[string, any],
 		[]encoder2.Encoder[map[string]any]{
-			encoder2.NewJsonNative[map[string]any](),
+			encoder2.NewJsonSonicDefault[map[string]any](),
 		},
 
 		func(h *handler.ParameterS[struct{}, map[string]any, error]) (bool, error) {

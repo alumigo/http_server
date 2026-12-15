@@ -49,9 +49,16 @@ func (this *ComposeDecoder[Req]) Decode(result Req, req *http.Request) (Req, err
 	var decoders []decoder.Decoder[Req]
 	var err error
 
-	if this.decoderBody != nil {
+	for _, value := range []*decoder.Cached[Req]{
+		this.decoderBody,
+		this.decoderComponent,
+	} {
 
-		decoders, err = this.decoderBody.FilterRequest(req)
+		if value == nil {
+			continue
+		}
+
+		decoders, err = value.FilterRequest(req)
 		if err != nil {
 			return result, err
 		}
@@ -61,26 +68,8 @@ func (this *ComposeDecoder[Req]) Decode(result Req, req *http.Request) (Req, err
 		}
 
 		result, err = decoder.Decodes[Req](decoders, req, result)
-
 		if err != nil {
 			return result, err
-
-		}
-	}
-
-	if this.decoderComponent != nil {
-
-		decoders, err = this.decoderComponent.FilterRequest(req)
-		if err != nil {
-			return result, err
-
-		}
-
-		result, err = decoder.Decodes[Req](decoders, req, result)
-
-		if err != nil {
-			return result, err
-
 		}
 	}
 

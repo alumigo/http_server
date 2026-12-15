@@ -65,13 +65,13 @@ func (this *JsonSonic) Decode(
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {
-		return nil, errors.NewInput(err)
+		return nil, errors.NewInputOrNil(err)
 	}
 
 	var src *data.Json
 	src, err = data.NewJson(bytes, this.Option, this.errorLog)
 	if err != nil {
-		return nil, errors.NewInput(err)
+		return nil, errors.NewInputOrNil(err)
 	}
 
 	return Data, Data(src)

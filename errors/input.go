@@ -10,11 +10,16 @@ type Input struct {
 	errors.PreviousError
 }
 
-func NewInput(previous error) error {
+func NewInputOrNil(previous error) error {
 
 	if previous == nil {
 		return nil
 	}
+
+	return NewInput(previous)
+}
+
+func NewInput(previous error) error {
 
 	result := &Input{}
 	result.Previous = previous

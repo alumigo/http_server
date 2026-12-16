@@ -13,6 +13,7 @@ import (
 type Standard[Req any, Res any, Err error, Data any] struct {
 	transaction.ComposeStatus
 
+	transaction.ComposeInitialize
 	transaction.ComposeDecoder[Req]
 	transaction.ComposeRequest[Req]
 	transaction.ComposeData[Data]
@@ -62,6 +63,13 @@ func (this *Standard[Req, Res, Err, Custom]) Handle(httpRequest *http.Request, w
 	// ctx check
 	if err = httpRequest.Context().Err(); err != nil {
 		return
+	}
+
+	for _, f := range this.ComposeInitialize.Initialize() {
+		err = f(httpRequest)
+		if err != nil {
+			return
+		}
 	}
 
 	handlerParam := &handler.Parameter[Req, Res, Err, Custom]{

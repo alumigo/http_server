@@ -15,6 +15,7 @@ type Standard[Req, Res, Custom any] struct {
 	ComposeMethod
 	ComposePath
 
+	ComposeInitialize
 	ComposeRequestValidator[Req]
 	ComposeDecoder[Req]
 	ComposeRequest[Req]
@@ -80,6 +81,13 @@ func (this *Standard[Req, Res, Custom]) Handle(httpRequest *http.Request, writer
 	// ctx check
 	if err = httpRequest.Context().Err(); err != nil {
 		return err
+	}
+
+	for _, f := range this.ComposeInitialize.Initialize() {
+		err = f(httpRequest)
+		if err != nil {
+			return err
+		}
 	}
 
 	handlerParam := &handler.Parameter[Req, Res, Custom]{

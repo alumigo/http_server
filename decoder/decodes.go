@@ -20,5 +20,5 @@ func Decodes[Target any](decoders []Decoder[Target], req *http.Request, target T
 		}
 	}
 
-	return target, errors2.NewInputOrNil(errors.NewMap(errs))
+	return target, errors2.NewInputOrNil(errors.NewMapOrNil(errs))
 }

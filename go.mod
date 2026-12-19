@@ -6,11 +6,11 @@ require (
 	github.com/IBM/fp-go v1.1.84
 	github.com/alumigo/container v0.0.2
 	github.com/alumigo/content_type v0.0.2
-	github.com/alumigo/errors v0.0.2
-	github.com/alumigo/function v0.0.2
-	github.com/alumigo/http_binder v0.0.6
+	github.com/alumigo/errors v0.0.4
+	github.com/alumigo/function v0.0.3
+	github.com/alumigo/http_binder v0.0.7
 	github.com/alumigo/translator v0.0.2
-	github.com/alumigo/validator v0.0.5
+	github.com/alumigo/validator v0.0.8
 	github.com/bytedance/sonic v1.16.0
 	github.com/elnormous/contenttype v1.0.4
 	github.com/goccy/go-json v0.12.0

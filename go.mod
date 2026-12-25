@@ -17,6 +17,7 @@ require (
 	github.com/gookit/goutil v0.10.0
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
+	github.com/zaytracom/qs/v2 v2.0.0
 	golang.org/x/text v0.45.0
 )
 

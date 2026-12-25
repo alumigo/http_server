@@ -8,16 +8,10 @@ github.com/alumigo/content_type v0.0.2 h1:fJspMDN7NLVaZJUrta6dE7F3uUS0ONHKoDvtzT
 github.com/alumigo/content_type v0.0.2/go.mod h1:LAuuUvsGMgjSZgPAIGxFW/jiwY6e7Vsf3yBxH0E0/dk=
 github.com/alumigo/conversion v0.0.3 h1:nPrECRQXjYhrIcFDRzL26glRpGBBmqscQCq/hnFrAzc=
 github.com/alumigo/conversion v0.0.3/go.mod h1:IU15GohodRzkK01LSaebKvg6phMNmZzxzy80LuZ9c1s=
-github.com/alumigo/errors v0.0.2 h1:A2afvWOk0JP7uY2jpDV8XTcKcpgto4kNC3KtHCoP0Nc=
-github.com/alumigo/errors v0.0.2/go.mod h1:UTQcceZMlPZpy4TazZLHn8hFw7YjH7nNzsE36WBq2ms=
 github.com/alumigo/errors v0.0.4 h1:C4pSMtGXE5Uf+1FxJmL6uNucHDJUzdQmHcDxz07TgyA=
 github.com/alumigo/errors v0.0.4/go.mod h1:sIsqGV2k1047e2+YJNPmmMYwFpstgg9ZTNDfuiB4e/8=
-github.com/alumigo/function v0.0.2 h1:p9myV+Sh1u6ZJI/MUZHNkDTxXoOy07Cxy+AJY7e08sQ=
-github.com/alumigo/function v0.0.2/go.mod h1:I+Fdl0BaMoFcG6QkD5bYeeWlgNWr8J5asKEt3ilu2Aw=
 github.com/alumigo/function v0.0.3 h1:U6UbHEvCjxmUtO93ghFDfN6DFE8uI7meAtdZjCFp+HU=
 github.com/alumigo/function v0.0.3/go.mod h1:I+Fdl0BaMoFcG6QkD5bYeeWlgNWr8J5asKEt3ilu2Aw=
-github.com/alumigo/http_binder v0.0.6 h1:ue3R1NZGKUk6Cz/eDHC0HvY3P6G94ajJ14AsEZdf018=
-github.com/alumigo/http_binder v0.0.6/go.mod h1:6ptyJgP5zQ6ES+TEgf+VlZr3wcp7oD/omWHWLMXO7Ag=
 github.com/alumigo/http_binder v0.0.7 h1:4+t8EOMFAHy+I9y004a/CKDoTxYlrC5wIZYEBkiifm4=
 github.com/alumigo/http_binder v0.0.7/go.mod h1:Zqm3pvsVPno++QfsjuLygloi2GZWs653tGwxh9D16mI=
 github.com/alumigo/number v0.0.2 h1:yJ9Lf2fBjMbjlLUt3Lqnfs2tyyudKvmSweEzMTYBuU0=
@@ -30,8 +24,6 @@ github.com/alumigo/translator v0.0.2 h1:z+duv7DUg72gxbzxxWBjBpE4g6I6dTmHkCOSBW1C
 github.com/alumigo/translator v0.0.2/go.mod h1:n7XSECMj/PbDOAWavcbiDgeksr3Viu8a6XnHWIMdIZg=
 github.com/alumigo/types v0.0.2 h1:jUnooZB4G92pA/N4kDesmcucYy/Hs0YngkzJBH8bnJc=
 github.com/alumigo/types v0.0.2/go.mod h1:f99D8tjbL48SFQs0W1jDc6glcNDnUQRdPcS2LV6Ndas=
-github.com/alumigo/validator v0.0.5 h1:BQo3w5pDqo0UlTpku9ukOvp1Elwd9hIVkzNmnFGK4yU=
-github.com/alumigo/validator v0.0.5/go.mod h1:Evu81O9iKhE9xkbbB2fYhnQ/ur2qegPN+hxdkhrXy/4=
 github.com/alumigo/validator v0.0.8 h1:ZDV546x7HvCnD7VHOrkh9WXkzzgvc3qmCHy/YCW6NBQ=
 github.com/alumigo/validator v0.0.8/go.mod h1:Evu81O9iKhE9xkbbB2fYhnQ/ur2qegPN+hxdkhrXy/4=
 github.com/asaskevich/govalidator/v12 v12.0.0 h1:AiTFC1ZWG/16bcgVZ8zXDJmMQhMovYztWFlj4I9iyUQ=
@@ -76,6 +68,8 @@ github.com/twitchyliquid64/golang-asm v0.15.1 h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS
 github.com/twitchyliquid64/golang-asm v0.15.1/go.mod h1:a1lVb/DtPvCB8fslRZhAngC2+aY1QWCk3Cedj/Gdt08=
 github.com/xhit/go-str2duration/v2 v2.2.0 h1:SofrD1D+8IuhhkP+OiG1ij4Zq+FiiYSEY/sORBanDG0=
 github.com/xhit/go-str2duration/v2 v2.2.0/go.mod h1:ohY8p+0f07DiV6Em5LKB0s2YpLtXVyJfNt1+BlmyAsU=
+github.com/zaytracom/qs/v2 v2.0.0 h1:GB7pS3caMpgG657ltdp6eM7Nf4brIGYC8fEH5bQ3wv4=
+github.com/zaytracom/qs/v2 v2.0.0/go.mod h1:67YwjyitkowHivQNfhc41hjUDjoYqb99h3oWGnMpCPg=
 go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
 go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
 golang.org/x/arch v0.34.0 h1:xrsiAyvqRB0j/NlH5WE9dpMqT8QknaLWhIXLWYCSHa8=

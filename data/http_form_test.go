@@ -134,8 +134,8 @@ func TestNestedMap(t *testing.T) {
 			},
 			result: map[string]any{
 				"name": []any{"john"},
-				"phone": map[string]any{
-					"": []any{
+				"phone": []any{
+					[]any{
 						"081",
 						"082",
 						"083",
@@ -155,8 +155,8 @@ func TestNestedMap(t *testing.T) {
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					assert.Equal(t,
-						map[string]any{
-							"": []any{
+						[]any{
+							[]any{
 								"081",
 								"082",
 								"083",
@@ -166,7 +166,7 @@ func TestNestedMap(t *testing.T) {
 					)
 
 					{
-						result1, ok1, err1 := result.(container.MapGetAny).GetItemAny("")
+						result1, ok1, err1 := result.(container.MapGetAny).GetItemAny("0")
 						assert.True(t, ok1)
 						assert.NoError(t, err1)
 						assert.Equal(t,
@@ -221,12 +221,12 @@ func TestNestedMap(t *testing.T) {
 			},
 			result: map[string]any{
 				"name": []any{"john"},
-				"postcode": map[string]any{
-					"0": []any{
+				"postcode": []any{
+					[]any{
 						"081",
 						"082",
 					},
-					"1": []any{
+					[]any{
 						"083",
 						"084",
 					},
@@ -243,9 +243,9 @@ func TestNestedMap(t *testing.T) {
 					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
-					assert.Equal(t, map[string]any{
-						"0": []any{"081", "082"},
-						"1": []any{"083", "084"},
+					assert.Equal(t, []any{
+						[]any{"081", "082"},
+						[]any{"083", "084"},
 					}, result.GetAny())
 				}
 			},
@@ -312,19 +312,19 @@ func TestNestedMap(t *testing.T) {
 					"081",
 					"082",
 				},
-				"postcode[1][1]": []string{
+				"postcode[1][0]": []string{
 					"083",
 					"084",
 				},
 			},
 			result: map[string]any{
 				"name": []any{"john"},
-				"postcode": map[string]any{
-					"0": map[string]any{
-						"0": []any{"081", "082"},
+				"postcode": []any{
+					[]any{
+						[]any{"081", "082"},
 					},
-					"1": map[string]any{
-						"1": []any{"083", "084"},
+					[]any{
+						[]any{"083", "084"},
 					},
 				},
 			},
@@ -339,12 +339,12 @@ func TestNestedMap(t *testing.T) {
 					result, ok, err := container.GetItem(get, "postcode")
 					assert.True(t, ok)
 					assert.NoError(t, err)
-					assert.Equal(t, map[string]any{
-						"0": map[string]any{
-							"0": []any{"081", "082"},
+					assert.Equal(t, []any{
+						[]any{
+							[]any{"081", "082"},
 						},
-						"1": map[string]any{
-							"1": []any{"083", "084"},
+						[]any{
+							[]any{"083", "084"},
 						},
 					}, result.GetAny())
 				}
@@ -424,10 +424,14 @@ func TestNestedMap(t *testing.T) {
 			},
 			result: map[string]any{
 				"name": []any{"john"},
-				"postcode": map[string]any{
-					"": map[string]any{
+				"postcode": []any{
+					map[string]any{
 						"A": []any{"071", "072"},
+					},
+					map[string]any{
 						"B": []any{"081", "082"},
+					},
+					map[string]any{
 						"C": []any{"083", "084"},
 					},
 				},
@@ -445,10 +449,14 @@ func TestNestedMap(t *testing.T) {
 					assert.True(t, ok)
 					assert.NoError(t, err)
 					value := result.GetAny()
-					assert.Equal(t, map[string]any{
-						"": map[string]any{
+					assert.Equal(t, []any{
+						map[string]any{
 							"A": []any{"071", "072"},
+						},
+						map[string]any{
 							"B": []any{"081", "082"},
+						},
+						map[string]any{
 							"C": []any{"083", "084"},
 						},
 					}, value)
@@ -488,12 +496,7 @@ func TestNestedMap(t *testing.T) {
 				"postcode": []string{"john"},
 			},
 			result: map[string]any{
-				"postcode": map[string]any{
-					"A": []any{
-						"071",
-						"072",
-					},
-				},
+				"postcode": []any{"john"},
 			},
 		},
 	}
@@ -503,7 +506,7 @@ func TestNestedMap(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 
 			{
-				value := NewHttpForm(NewHttpAffixes(tt.affixes), UrlValue(tt.param))
+				value := NewHttpForm(NewHttpAffixes(tt.affixes...), UrlValue(tt.param))
 				result := value.GetAny()
 				expect := tt.result
 				assert.Equal(t, expect, result)
@@ -517,9 +520,11 @@ func TestNestedMap(t *testing.T) {
 					tt.resultFn(value)
 				}
 
-				for k, v := range value.IterateAny {
+				for k, v := range value.(container.IterateKeyValueAny).IterateAny {
 
-					assert.Equal(t, v.(container.GetAny).GetAny(), tt.result[k.(string)])
+					actual := v.(container.GetAny).GetAny()
+					expected := tt.result[k.(string)]
+					assert.Equal(t, expected, actual)
 				}
 
 			}

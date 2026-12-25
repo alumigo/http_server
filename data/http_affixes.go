@@ -10,12 +10,17 @@ type HttpAffixesResult struct {
 }
 
 type HttpAffixes struct {
-	affix [][2]string
+	affix        [][2]string
+	affixRune    [][2]rune
+	affixRuneMap map[rune]rune
 }
 
-func NewHttpAffixes(affixes [][2]rune) *HttpAffixes {
+func NewHttpAffixes(affixes ...[2]rune) *HttpAffixes {
 
-	result := &HttpAffixes{}
+	result := &HttpAffixes{
+		affixRune:    affixes,
+		affixRuneMap: make(map[rune]rune, len(affixes)),
+	}
 
 	for _, affix := range affixes {
 
@@ -23,136 +28,61 @@ func NewHttpAffixes(affixes [][2]rune) *HttpAffixes {
 			0: string(affix[0]),
 			1: string(affix[1]),
 		})
+
+		result.affixRuneMap[affix[0]] = affix[1]
+
 	}
 
 	result.affix = slices.Clip(result.affix)
 	return result
 }
 
-func (this *HttpAffixes) Match(key string, sources map[string][]any) HttpAffixesResult {
+func (this *HttpAffixes) Split(key string) []string {
 
-	results := make(map[string][]any, len(sources))
+	var suffix rune
+	var posLast int
+	var char rune
+	var pos int
 
-	// search equal
-	for k, child := range sources {
+	results := make([]string, 0, 4)
 
-		if key == k && len(results) == 0 {
-			return HttpAffixesResult{
-				Slices: child,
+	for pos, char = range key {
+
+		if suffix != 0 {
+
+			if suffix == char {
+
+				suffix = 0
+				result := key[posLast:pos]
+				posLast = pos + 1
+				results = append(results, result)
+
 			}
+
+			continue
 		}
 
-		for _, pairs := range this.affix {
+		var ok bool
+		suffix, ok = this.affixRuneMap[char]
+		if ok {
 
-			current, next := this.Prefix(k, pairs)
+			if pos == posLast {
 
-			if key != current {
-				continue
+				posLast++
+
+			} else {
+				result := key[posLast:pos]
+				posLast = pos + 1
+				results = append(results, result)
 			}
-
-			if len(next) == 0 && len(results) == 0 {
-				return HttpAffixesResult{
-					Slices: child,
-				}
-			}
-			if len(next) > 0 {
-				results[next] = child
-				break
-			}
-		}
-	}
-
-	if len(results) == 0 {
-		return HttpAffixesResult{}
-	}
-
-	return HttpAffixesResult{
-		Map: results,
-	}
-}
-
-func (this *HttpAffixes) Prefix(key string, pairs [2]string) (string, string) {
-
-	prePosition := 0
-	postPosition := len(key)
-
-	// remove prefix from key
-	if key[0:1] == pairs[0] {
-
-		prePosition = 1
-	}
-
-	key = key[prePosition:]
-
-	pos, ok := this.Indexes(key, pairs)
-	if ok {
-		postPosition = pos
-	}
-
-	// zero length pre key
-	if postPosition == 0 {
-		return "", key[prePosition:]
-	}
-
-	preKey := key[0:postPosition]
-	postKey := key[postPosition:]
-
-	if len(postKey) > 0 && string(postKey[0]) == pairs[1] {
-		postKey = postKey[1:]
-	}
-
-	return preKey, postKey
-}
-
-func (this *HttpAffixes) Indexes(haystack string, needles [2]string) (int, bool) {
-
-	prefix := needles[0][0]
-	suffix := needles[1][0]
-	length := len(haystack)
-
-	for i := 0; i < length; i++ {
-
-		switch haystack[i] {
-		case prefix:
-			return i, true
-		case suffix:
-			return i, true
 		}
 	}
 
-	return 0, false
-
-}
-
-func (this *HttpAffixes) Prefixes(sources map[string][]any) []string {
-
-	unique := make(map[string]struct{}, len(sources))
-	result := make([]string, 0, len(sources))
-
-	for k := range sources {
-
-		for _, pairs := range this.affix {
-
-			preKey := k
-			// remove prefix from key
-			if preKey[0:1] == pairs[0] {
-
-				preKey = preKey[1:]
-			}
-
-			pos, ok := this.Indexes(preKey, pairs)
-			if ok {
-				preKey = preKey[0:pos]
-			}
-
-			_, ok = unique[preKey]
-			if !ok {
-				unique[preKey] = struct{}{}
-				result = append(result, preKey)
-			}
-			break
-		}
+	if pos > posLast {
+		result := key[posLast:]
+		results = append(results, result)
 	}
 
-	return result
+	return results
+
 }

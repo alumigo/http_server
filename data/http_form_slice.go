@@ -8,34 +8,125 @@ import (
 )
 
 type HttpFormSlice struct {
-	slice []container.GetAny
+	values []container.GetAny
 }
 
-func NewHttpFormSlice(maps []container.GetAny) *HttpFormSlice {
+func NewHttpFormSlice(values []HttpFormPair) (result *HttpFormSlice, ok bool) {
 
-	return &HttpFormSlice{
-		slice: maps,
+	result, ok = NewHttpFormSliceSequence(values)
+	if ok {
+		return
 	}
+
+	return NewHttpFormSliceBlankKey(values)
 }
 
-func (this *HttpFormSlice) GetItem(key string) (container.GetAny, bool, error) {
+func NewHttpFormSliceSequence(values []HttpFormPair) (*HttpFormSlice, bool) {
 
-	k, err := strconv.Atoi(key)
-	if err != nil {
+	mapped := map[string][]HttpFormPair{}
+
+	for _, value := range values {
+
+		if len(value.Key) == 0 {
+
+			return nil, false
+		}
+
+		if value.Key[0] == "" {
+
+			return nil, false
+		}
+
+		mapped[value.Key[0]] = append(mapped[value.Key[0]], HttpFormPair{
+			Key:   value.Key[1:],
+			Value: value.Value,
+		})
+	}
+
+	result := &HttpFormSlice{}
+
+	i := 0
+	for {
+
+		key := strconv.Itoa(i)
+		res, ok := mapped[key]
+		if !ok {
+			break
+		}
+
+		delete(mapped, key)
+		parsed := NewHttpFormAuto(res)
+		result.values = append(result.values, parsed)
+		i++
+	}
+
+	if len(mapped) > 0 {
+
+		return nil, false
+	}
+
+	return result, true
+}
+
+func NewHttpFormSliceBlankKey(values []HttpFormPair) (*HttpFormSlice, bool) {
+
+	results := make([]HttpFormPair, 0, len(values))
+
+	for _, value := range values {
+
+		if len(value.Key) == 0 {
+
+			return nil, false
+		}
+
+		if value.Key[0] != "" {
+
+			return nil, false
+		}
+
+		results = append(results, HttpFormPair{
+			Key:   value.Key[1:],
+			Value: value.Value,
+		})
+	}
+
+	result := &HttpFormSlice{}
+	for _, value := range results {
+		parsed := NewHttpFormAuto([]HttpFormPair{value})
+		result.values = append(result.values, parsed)
+	}
+	return result, true
+}
+
+func (this *HttpFormSlice) GetItem(key any) (container.GetAny, bool, error) {
+
+	switch asserted := key.(type) {
+
+	case string:
+
+		intKey, err := strconv.Atoi(asserted)
+		if err == nil {
+			return this.GetItem(intKey)
+		}
+
+	case int:
+
+		if asserted < len(this.values) {
+
+			return this.values[asserted], true, nil
+		}
+
 		return nil, false, nil
 	}
 
-	if k < len(this.slice) {
-		return this.slice[k], true, nil
-	}
+	return nil, false, errors2.NewTypeFromValue(0, key)
 
-	return nil, false, nil
 }
 
-func (this *HttpFormSlice) Iterate(yield func(string, container.GetAny) bool) {
+func (this *HttpFormSlice) Iterate(yield func(int, container.GetAny) bool) {
 
-	for key, value := range this.slice {
-		if !yield(strconv.Itoa(key), value) {
+	for key, value := range this.values {
+		if !yield(key, value) {
 			return
 		}
 	}
@@ -43,24 +134,20 @@ func (this *HttpFormSlice) Iterate(yield func(string, container.GetAny) bool) {
 
 func (this *HttpFormSlice) GetItemAny(key any) (any, bool, error) {
 
-	asserted, ok := key.(string)
-	if !ok {
-		return nil, false, errors2.NewTypeFromValue(asserted, key)
-	}
+	return this.GetItem(key)
 
-	return this.GetItem(asserted)
 }
 
 func (this *HttpFormSlice) IterateAny(yield func(any, any) bool) {
 
-	this.Iterate(func(s string, get container.GetAny) bool {
+	this.Iterate(func(s int, get container.GetAny) bool {
 		return yield(s, get)
 	})
 }
 
 func (this *HttpFormSlice) IsEmpty() bool {
 
-	return len(this.slice) == 0
+	return len(this.values) == 0
 }
 
 func (this *HttpFormSlice) GetAny() any {
@@ -70,11 +157,11 @@ func (this *HttpFormSlice) GetAny() any {
 
 func (this *HttpFormSlice) Get() []any {
 
-	results := make([]any, len(this.slice))
+	results := make([]any, 0, len(this.values))
 
-	for i, value := range this.slice {
+	for _, value := range this.values {
 
-		results[i] = value.GetAny()
+		results = append(results, value.GetAny())
 	}
 
 	return results

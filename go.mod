@@ -17,12 +17,11 @@ require (
 	github.com/gookit/goutil v0.10.0
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
-	github.com/zaytracom/qs/v2 v2.0.0
 	golang.org/x/text v0.45.0
 )
 
 require (
-	github.com/alumigo/binder v0.0.5 // indirect
+	github.com/alumigo/binder v0.0.7 // indirect
 	github.com/alumigo/conversion v0.0.3 // indirect
 	github.com/alumigo/number v0.0.2 // indirect
 	github.com/alumigo/schema v0.0.4 // indirect

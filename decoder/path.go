@@ -10,7 +10,7 @@ import (
 )
 
 type Path struct {
-	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeDecoder[func(container.GetAny) error]
 }
 
 func NewPath() (result *Path) {
@@ -34,9 +34,9 @@ func (receiver *Path) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Path) Decode(
 	req *http.Request,
-	Data func(container.MapGetValue) error,
+	Data func(container.GetAny) error,
 ) (
-	func(container.MapGetValue) error,
+	func(container.GetAny) error,
 	error,
 ) {
 

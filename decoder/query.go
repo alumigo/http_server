@@ -12,20 +12,20 @@ import (
 type Query struct {
 	affixes *data.HttpAffixes
 
-	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeDecoder[func(container.GetAny) error]
 }
 
 func NewQueryDefault() (result *Query) {
 
-	return NewQuery([][2]rune{{'[', ']'}})
+	return NewQuery([2]rune{'[', ']'})
 }
 
 func NewQuery(
-	affixes [][2]rune,
+	affixes ...[2]rune,
 ) (result *Query) {
 
 	result = &Query{
-		affixes: data.NewHttpAffixes(affixes),
+		affixes: data.NewHttpAffixes(affixes...),
 	}
 
 	result.ComposeDecoder.Decoder = result
@@ -46,9 +46,9 @@ func (receiver *Query) ContentTypes() []contenttype.MediaType {
 
 func (receiver *Query) Decode(
 	req *http.Request,
-	Data func(container.MapGetValue) error,
+	Data func(container.GetAny) error,
 ) (
-	func(container.MapGetValue) error,
+	func(container.GetAny) error,
 	error,
 ) {
 

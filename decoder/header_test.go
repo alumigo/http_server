@@ -8,5 +8,5 @@ import (
 
 func TestHeaderCompatibility(t *testing.T) {
 
-	var _ Decoder[func(container.MapGetValue) error] = NewHeader()
+	var _ Decoder[func(container.GetAny) error] = NewHeader()
 }

@@ -14,7 +14,7 @@ import (
 )
 
 type JsonSonic struct {
-	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeDecoder[func(container.GetAny) error]
 	ComposeContentTypes
 
 	Option   ast.SearchOptions
@@ -60,8 +60,8 @@ func (this *JsonSonic) Component() component.Component {
 
 func (this *JsonSonic) Decode(
 	req *http.Request,
-	Data func(container.MapGetValue) error,
-) (func(container.MapGetValue) error, error) {
+	Data func(container.GetAny) error,
+) (func(container.GetAny) error, error) {
 
 	bytes, err := io2.ReadAll(req.Body)
 	if err != nil {

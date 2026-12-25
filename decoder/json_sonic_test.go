@@ -11,7 +11,7 @@ import (
 
 func TestJsonSonicCompatibility(t *testing.T) {
 
-	var _ Decoder[func(container.MapGetValue) error] = NewJsonSonicDefault()
+	var _ Decoder[func(container.GetAny) error] = NewJsonSonicDefault()
 }
 
 func TestJsonSonic(t *testing.T) {
@@ -48,11 +48,11 @@ func TestJsonSonic(t *testing.T) {
 
 			req := httptest.NewRequest("POST", "/", strings.NewReader(Test.json))
 
-			var getter container.MapGetValue
+			var getter container.GetAny
 			{
 				_, err := instance.Decode(
 					req,
-					func(value container.MapGetValue) error {
+					func(value container.GetAny) error {
 						getter = value
 						return nil
 					},
@@ -62,7 +62,7 @@ func TestJsonSonic(t *testing.T) {
 
 			for k, v := range Test.expectValue {
 
-				result, ok, err := getter.GetItemAny(k)
+				result, ok, err := getter.(container.MapGetValue).GetItemAny(k)
 				assert.NoError(t, err)
 				assert.True(t, ok)
 				assert.Equal(t, v, result.(container.GetAny).GetAny())
@@ -70,7 +70,7 @@ func TestJsonSonic(t *testing.T) {
 			}
 			for k, v := range Test.expectOk {
 
-				_, ok, err := getter.GetItemAny(k)
+				_, ok, err := getter.(container.MapGetValue).GetItemAny(k)
 				assert.NoError(t, err)
 				assert.Equal(t, v, ok)
 

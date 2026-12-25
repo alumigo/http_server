@@ -14,11 +14,11 @@ import (
 
 type MultipartOption func(*Multipart)
 
-func MultipartOptionAffixes(affixes [][2]rune) MultipartOption {
+func MultipartOptionAffixes(affixes ...[2]rune) MultipartOption {
 
 	return func(m *Multipart) {
 
-		m.Affixes = data.NewHttpAffixes(affixes)
+		m.Affixes = data.NewHttpAffixes(affixes...)
 	}
 }
 
@@ -34,7 +34,7 @@ type Multipart struct {
 	Affixes   *data.HttpAffixes
 	MaxMemory int64
 
-	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeDecoder[func(container.GetAny) error]
 }
 
 func NewMultipart(
@@ -42,7 +42,7 @@ func NewMultipart(
 ) *Multipart {
 
 	option = append([]MultipartOption{
-		MultipartOptionAffixes([][2]rune{{'[', ']'}}),
+		MultipartOptionAffixes([2]rune{'[', ']'}),
 		MultipartOptionMaxMemory(2 << 20 /* default to 2MB*/),
 	}, option...)
 
@@ -71,8 +71,8 @@ func (this *Multipart) Component() component.Component {
 
 func (this *Multipart) Decode(
 	req *http.Request,
-	Data func(container.MapGetValue) error,
-) (func(container.MapGetValue) error, error) {
+	Data func(container.GetAny) error,
+) (func(container.GetAny) error, error) {
 
 	err := req.ParseMultipartForm(this.MaxMemory)
 	if err != nil {

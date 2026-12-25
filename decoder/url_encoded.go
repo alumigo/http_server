@@ -13,18 +13,18 @@ import (
 type UrlEncoded struct {
 	affixes *data.HttpAffixes
 
-	ComposeDecoder[func(container.MapGetValue) error]
+	ComposeDecoder[func(container.GetAny) error]
 }
 
 func NewUrlEncodedDefault() *UrlEncoded {
-	return NewUrlEncoded([][2]rune{{'[', ']'}})
+	return NewUrlEncoded([2]rune{'[', ']'})
 }
 
 func NewUrlEncoded(
-	affixes [][2]rune,
+	affixes ...[2]rune,
 ) *UrlEncoded {
 	result := &UrlEncoded{
-		affixes: data.NewHttpAffixes(affixes),
+		affixes: data.NewHttpAffixes(affixes...),
 	}
 
 	result.ComposeDecoder.Decoder = result
@@ -46,8 +46,8 @@ func (receiver *UrlEncoded) Component() component.Component {
 
 func (receiver *UrlEncoded) Decode(
 	req *http.Request,
-	Data func(container.MapGetValue) error,
-) (func(container.MapGetValue) error, error) {
+	Data func(container.GetAny) error,
+) (func(container.GetAny) error, error) {
 
 	err := req.ParseForm()
 	if err != nil {

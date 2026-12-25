@@ -24,18 +24,18 @@ func BenchmarkJsonSonic(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 
-		var getter container.MapGetValue
+		var getter container.GetAny
 		req := httptest.NewRequest("POST", "/", strings.NewReader(json))
 
 		_, _ = instance.Decode(
 			req,
-			func(value container.MapGetValue) error {
+			func(value container.GetAny) error {
 				getter = value
 				return nil
 			},
 		)
-		_, _, _ = getter.GetItemAny("data")
-		_, _, _ = getter.GetItemAny("name")
+		_, _, _ = getter.(container.MapGetValue).GetItemAny("data")
+		_, _, _ = getter.(container.MapGetValue).GetItemAny("name")
 
 	}
 	b.StopTimer()

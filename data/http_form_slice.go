@@ -13,6 +13,10 @@ type HttpFormSlice struct {
 
 func NewHttpFormSlice(values []HttpFormPair) (result *HttpFormSlice, ok bool) {
 
+	if len(values) == 0 {
+		return nil, false
+	}
+
 	result, ok = NewHttpFormSliceSequence(values)
 	if ok {
 		return
@@ -109,6 +113,9 @@ func (this *HttpFormSlice) GetItem(key any) (container.GetAny, bool, error) {
 			return this.GetItem(intKey)
 		}
 
+		// treat as attempting to access non existance key
+		return nil, false, nil
+
 	case int:
 
 		if asserted < len(this.values) {
@@ -119,7 +126,7 @@ func (this *HttpFormSlice) GetItem(key any) (container.GetAny, bool, error) {
 		return nil, false, nil
 	}
 
-	return nil, false, errors2.NewTypeFromValue(0, key)
+	return nil, false, errors2.NewKey(key, errors2.NewTypeFromValue(0, key))
 
 }
 

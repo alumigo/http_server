@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestNestedMap(t *testing.T) {
+func TestHttpForm(t *testing.T) {
 
 	tests := []struct {
 		name        string
